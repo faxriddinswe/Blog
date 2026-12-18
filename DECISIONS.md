@@ -10,7 +10,7 @@ Spetsifikatsiyada aniq yozilmagan joylarda qabul qilingan qarorlar.
 - **Navbar breakpoint**: havolalar `≥1280px` da; undan pastda burger menyu (7 ta havola 768–1279 da sig'maydi). Spetsifikatsiyadagi `<768` qoidasi mobil uchun saqlanadi, planshetda ham burger.
 - **Hero H1** desktopda `clamp(56px, 5.4vw, 80px)` (spetsifikatsiyada 100px gacha): ikki ustunli maketda "Saytlar, tizimlar" bir qatorga sig'ishi uchun. Mobilda asl `clamp(46px, 7.4vw, 100px)`.
 - **Kontent lokalizatsiyasi**: UI matnlari `messages/*.json`, kontent `content/*.ts` ichida `{uz, ru, en}`; `zod` sxemalar `content/schema.ts` da, `tests/content.test.ts` da tekshiriladi.
-- **Placeholder rasmlar** (`me.png`, loyiha/sertifikat muqovalari, `resume.pdf`) PIL bilan generatsiya qilingan; hammasi `CONTENT_TODO.md` da.
+- **Placeholder rasmlar** (loyiha/sertifikat muqovalari, `resume.pdf`) PIL bilan generatsiya qilingan; hammasi `CONTENT_TODO.md` da.
 - **Texnologiya logolari**: `simple-icons` (OpenAI, LinkedIn, aiogram, SQL, REST, Webhooks, RAG, Vector DB, Prompt engineering — rasmiy ikonka yo'q → `lucide`). LinkedIn (ijtimoiy) uchun inline SVG. Qora logolar (Next.js, Vercel, Cursor) `currentColor`.
 - **Sariq matn kontrasti**: `--y` ni matn sifatida ishlatganda `color-mix(--y 55%, --fg)` (light temada AA uchun).
 - **CSP**: statik sahifalar nonce'siz, shuning uchun `script-src 'unsafe-inline'`; `unsafe-eval` faqat dev'da.

@@ -4,7 +4,7 @@ Har bir qator: `fayl:qator` — nima almashtirish kerak. (Avtomatik topilgan `[.
 
 ## Fayllar (rasm / hujjat)
 
-- `public/images/me.png` — hozir silhouette placeholder. Fonsiz portret PNG (4:5, kamida 800×1000) qo'ying.
+- `public/images/me.jpg` — hozirgi profil rasm (640×640, fonli). Xohlasangiz yuqori sifatli (≥800×1000) fonsiz portret bilan almashtiring.
 - `public/resume.pdf` — placeholder CV. O'zingizning CV'ingizni qo'ying.
 - `public/images/projects/blogen.png`, `helpernote.png`, `placeholder.png` — generatsiya qilingan muqova. Haqiqiy skrinshotlar (16:10) bilan almashtiring.
 - `public/images/certificates/placeholder-{1,2,3}.png` — haqiqiy sertifikat rasmlari (4:3).

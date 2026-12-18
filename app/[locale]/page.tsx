@@ -35,7 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     name: site.name,
     url: `${site.url}/${locale}`,
     jobTitle: pick(site.role, locale),
-    image: `${site.url}/images/me.png`,
+    image: `${site.url}/images/me.jpg`,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Tashkent",

@@ -93,15 +93,15 @@ export function Hero() {
             }}
           />
           <Image
-            src="/images/me.png"
+            src="/images/me.jpg"
             alt={t("photoAlt")}
-            width={800}
-            height={1000}
+            width={640}
+            height={640}
             preload
             fetchPriority="high"
             loading="eager"
             sizes="(min-width: 1024px) 480px, (min-width: 420px) 420px, 90vw"
-            className="relative aspect-[4/5] w-full rounded-[32px] object-cover object-top"
+            className="relative aspect-[4/5] w-full rounded-[32px] object-cover object-[50%_15%]"
           />
         </div>
       </div>

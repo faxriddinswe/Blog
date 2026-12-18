@@ -48,7 +48,6 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block"
-                  aria-label={`${s.label} (${tc("external")})`}
                 >
                   <Card className="flex min-h-[72px] items-center gap-4 p-4">
                     <span className="bg-g/15 text-g inline-flex size-11 items-center justify-center rounded-xl">
@@ -57,6 +56,7 @@ export function Contact() {
                     <span>
                       <span className="block font-semibold">{s.label}</span>
                       <span className="text-mute block text-sm">{s.handle}</span>
+                      <span className="sr-only">({tc("external")})</span>
                     </span>
                   </Card>
                 </a>

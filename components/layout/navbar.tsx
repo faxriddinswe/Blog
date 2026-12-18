@@ -15,7 +15,6 @@ import { useActiveSection } from "./use-active-section";
 
 export function Navbar() {
   const t = useTranslations("nav");
-  const tc = useTranslations("common");
   const pathname = usePathname();
   const isHome = pathname === "/";
   const active = useActiveSection(navItems, isHome);
@@ -42,11 +41,11 @@ export function Navbar() {
             scrolled ? "h-16" : "h-[76px]",
           )}
         >
-          <Link href="/" aria-label={tc("home")} className="rounded-full">
+          <Link href="/" className="rounded-full">
             <Logo size={34} />
           </Link>
 
-          <nav aria-label={t("main")} className="hidden lg:block">
+          <nav aria-label={t("main")} className="hidden xl:block">
             <ul className="flex items-center gap-1">
               {navItems.map((id) => (
                 <li key={id}>
@@ -54,7 +53,7 @@ export function Navbar() {
                     href={`/#${id}`}
                     aria-current={active === id ? "location" : undefined}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium transition-colors",
+                      "inline-flex min-h-11 items-center rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors",
                       active === id ? "bg-g/12 text-g" : "text-mute hover:text-fg",
                     )}
                   >
@@ -66,22 +65,22 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <LangSwitch className="hidden md:inline-flex" />
+            <div className="hidden md:block">
+              <LangSwitch />
+            </div>
             <ThemeToggle />
-            <Button
-              href="/#contact"
-              internal
-              className="hidden !min-h-11 !px-5 md:inline-flex"
-            >
-              {t("contact")}
-            </Button>
+            <div className="hidden md:block">
+              <Button href="/#contact" internal className="!min-h-11 !px-5">
+                {t("contact")}
+              </Button>
+            </div>
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={t("openMenu")}
               aria-expanded={open}
               aria-haspopup="dialog"
-              className="border-line inline-flex size-11 items-center justify-center rounded-full border md:hidden"
+              className="border-line inline-flex size-11 items-center justify-center rounded-full border xl:hidden"
             >
               <Menu size={20} aria-hidden />
             </button>

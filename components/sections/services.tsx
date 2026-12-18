@@ -53,7 +53,7 @@ export function Services() {
               <p className="font-display text-3xl font-bold tracking-tight md:text-4xl">
                 {t("ctaTitle")}
               </p>
-              <p className="mt-3 text-base opacity-85 md:text-lg">{t("ctaText")}</p>
+              <p className="mt-3 text-base md:text-lg">{t("ctaText")}</p>
             </div>
             <Button href="#contact" className="!bg-onG !text-g shrink-0 !shadow-none">
               {t("ctaButton")} →

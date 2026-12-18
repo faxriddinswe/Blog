@@ -1,9 +1,19 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { CertificateGallery } from "@/components/sections/certificate-gallery";
 import { certificates } from "@/content/certificates";
 import { Link } from "@/i18n/navigation";
 import { pick } from "@/lib/i18n";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/certificates">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "sections.certificates" });
+  return pageMetadata(locale, "/certificates", t("pageTitle"), t("pageSub"));
+}
 
 export default async function CertificatesPage({
   params,

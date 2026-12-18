@@ -20,7 +20,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden pt-8 pb-16 md:pt-16 md:pb-24"
     >
-      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
         <div className="flex flex-col items-start">
           <Reveal>
             <p className="label-mono mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 tracking-wide normal-case">
@@ -35,7 +35,7 @@ export function Hero() {
             </p>
           </Reveal>
           <Reveal index={1}>
-            <h1 id="hero-title" className="h1-display">
+            <h1 id="hero-title" className="h1-display lg:text-[clamp(56px,5.4vw,80px)]">
               {t("h1a")}
               <br />
               <Outline>{t("h1b")}</Outline>
@@ -72,7 +72,7 @@ export function Hero() {
                   <dt className="text-mute order-2 text-[13px] leading-snug">
                     {s.label}
                   </dt>
-                  <dd className="font-display text-4xl font-bold tracking-tight md:text-5xl">
+                  <dd className="font-display mb-1.5 text-4xl leading-none font-bold tracking-tight md:text-5xl">
                     <CountUp value={s.value} suffix="+" />
                   </dd>
                 </div>
@@ -82,7 +82,7 @@ export function Hero() {
         </div>
 
         {/* Photo comes first on mobile, right column on desktop */}
-        <div className="relative order-first mx-auto w-full max-w-[420px] lg:order-last lg:max-w-none">
+        <div className="relative order-first mx-auto w-full max-w-[340px] lg:order-last lg:max-w-none">
           <div
             aria-hidden
             className="absolute inset-[-8%] rounded-full blur-[60px]"

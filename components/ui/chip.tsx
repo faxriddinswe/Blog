@@ -15,7 +15,7 @@ export function Chip({
     g: "border-g/40 text-g",
     b: "border-b/40 text-b",
     r: "border-r/40 text-r",
-    y: "border-y/40 text-y",
+    y: "border-y/40 text-[color-mix(in_srgb,var(--y)_55%,var(--fg))]",
   } as const;
   return (
     <span

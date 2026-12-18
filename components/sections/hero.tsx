@@ -97,7 +97,9 @@ export function Hero() {
             alt={t("photoAlt")}
             width={800}
             height={1000}
-            priority
+            preload
+            fetchPriority="high"
+            loading="eager"
             sizes="(min-width: 1024px) 480px, (min-width: 420px) 420px, 90vw"
             className="relative aspect-[4/5] w-full rounded-[32px] object-cover object-top"
           />

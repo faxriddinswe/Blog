@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
@@ -65,7 +65,7 @@ export function ContactForm() {
           aria-hidden
           className="text-g mb-6"
         >
-          <motion.circle
+          <m.circle
             cx="26"
             cy="26"
             r="24"
@@ -76,7 +76,7 @@ export function ContactForm() {
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.6 }}
           />
-          <motion.path
+          <m.path
             d="M15 27l8 8 14-16"
             fill="none"
             stroke="currentColor"

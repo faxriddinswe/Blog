@@ -1,6 +1,5 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 /** Animates 0 → value when scrolled into view. Non-numeric values (placeholders) render as-is. */
@@ -12,20 +11,35 @@ export function CountUp({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  const reduce = useReducedMotion();
   const numeric = typeof value === "number";
-  const [n, setN] = useState(numeric ? (reduce ? value : 0) : 0);
+  const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!numeric || !inView || reduce) return;
-    const controls = animate(0, value, {
-      duration: 1.4,
-      ease: "easeOut",
-      onUpdate: (v) => setN(Math.round(v)),
+    const el = ref.current;
+    if (!numeric || !el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setN(value);
+      return;
+    }
+    let raf = 0;
+    const obs = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      obs.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / 1400, 1);
+        setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
     });
-    return () => controls.stop();
-  }, [inView, numeric, reduce, value]);
+    obs.observe(el);
+    return () => {
+      obs.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [numeric, value]);
 
   return (
     <span ref={ref}>

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -22,7 +23,7 @@ export function ThemeToggle() {
       className="border-line text-fg hover:border-g hover:text-g relative inline-flex size-11 items-center justify-center rounded-full border transition-colors"
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={isDark ? "moon" : "sun"}
           initial={{ rotate: -80, opacity: 0, scale: 0.6 }}
           animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -31,7 +32,7 @@ export function ThemeToggle() {
           className="inline-flex"
         >
           {isDark ? <Moon size={19} aria-hidden /> : <Sun size={19} aria-hidden />}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </button>
   );

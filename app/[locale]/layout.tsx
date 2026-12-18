@@ -6,6 +6,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/content/site";
+import { RevealObserver } from "@/components/reveal-observer";
+import { MotionProvider } from "@/components/motion-provider";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
 import { Footer } from "@/components/layout/footer";
@@ -71,19 +73,31 @@ export default async function LocaleLayout({
       className={`${space.variable} ${inter.variable} ${mono.variable}`}
     >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <NextIntlClientProvider>
           <ThemeProvider>
-            <a href="#main" className="skip-link">
-              {t("skip")}
-            </a>
-            <Navbar />
-            <main id="main">{children}</main>
-            <Footer />
-            <MobileBar />
+            <MotionProvider>
+              <RevealObserver />
+              <a href="#main" className="skip-link">
+                {t("skip")}
+              </a>
+              <Navbar />
+              <main id="main">{children}</main>
+              <Footer />
+              <MobileBar />
+            </MotionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );

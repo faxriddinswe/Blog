@@ -1,13 +1,15 @@
-"use client";
+import type { CSSProperties, ReactNode } from "react";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
-
+/**
+ * Scroll-reveal wrapper. Server component: it only renders a data attribute;
+ * the animation is CSS (see globals.css) and is triggered by <RevealObserver />.
+ * Respects prefers-reduced-motion (CSS) — elements show instantly.
+ */
 export function Reveal({
   children,
   index = 0,
   className,
-  as = "div",
+  as: Tag = "div",
 }: {
   children: ReactNode;
   /** Stagger position — each step adds 60ms */
@@ -15,25 +17,13 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "section" | "article";
 }) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
   return (
-    <Comp
+    <Tag
+      data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{
-        duration: 0.6,
-        delay: Math.min(index, 8) * 0.06,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      style={{ "--i": Math.min(index, 8) } as CSSProperties}
     >
       {children}
-    </Comp>
+    </Tag>
   );
 }

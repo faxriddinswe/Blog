@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Fakhriddin Bakhtiyorov — Software Engineer & AI specialist",
+    "description": "I build websites, systems and AI agents. Tashkent, Uzbekistan."
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Tech stack",
+    "projects": "Projects",
+    "services": "Services",
+    "articles": "Articles",
+    "lessons": "Lessons",
+    "certificates": "Certificates",
+    "contact": "Contact"
+  }
+}

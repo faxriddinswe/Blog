@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "Фахриддин Бахтиёров — Software Engineer и AI-специалист",
+    "description": "Создаю сайты, системы и AI-агентов. Ташкент, Узбекистан."
+  },
+  "nav": {
+    "about": "Обо мне",
+    "skills": "Технологии",
+    "projects": "Проекты",
+    "services": "Услуги",
+    "articles": "Статьи",
+    "lessons": "Уроки",
+    "certificates": "Сертификаты",
+    "contact": "Связаться"
+  }
+}

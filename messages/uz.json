@@ -1,7 +1,20 @@
 {
   "meta": {
     "title": "Faxriddin Baxtiyorov — Software Engineer va AI specialist",
-    "description": "Saytlar, tizimlar va AI agentlar quraman. Toshkent, O'zbekiston."
+    "description": "Landing page, veb-sayt, Telegram bot va AI agentlar quraman. Toshkent, O'zbekiston.",
+    "ogTitle": "Faxriddin Baxtiyorov",
+    "ogRole": "Software Engineer · AI specialist"
+  },
+  "common": {
+    "skip": "Asosiy kontentga o'tish",
+    "themeToLight": "Yorug' rejimga o'tish",
+    "themeToDark": "Qorong'i rejimga o'tish",
+    "language": "Til",
+    "home": "Bosh sahifa",
+    "external": "yangi tabda ochiladi",
+    "close": "Yopish",
+    "startProject": "Loyiha boshlash",
+    "telegram": "Telegram"
   },
   "nav": {
     "about": "Men haqimda",
@@ -11,6 +24,158 @@
     "articles": "Maqolalar",
     "lessons": "Darsliklar",
     "certificates": "Sertifikatlar",
-    "contact": "Bog'lanish"
+    "contact": "Bog'lanish",
+    "main": "Asosiy navigatsiya",
+    "openMenu": "Menyuni ochish",
+    "closeMenu": "Menyuni yopish",
+    "mobile": "Mobil menyu"
+  },
+  "hero": {
+    "location": "Toshkent, O'zbekiston",
+    "available": "Yangi loyihalarga ochiq",
+    "h1a": "Saytlar, tizimlar",
+    "h1b": "va AI agentlar",
+    "h1c": "quraman",
+    "intro": "Men Faxriddin Baxtiyorov — Software Engineer va AI specialist. Bizneslar uchun zamonaviy landing page, veb-sayt, Telegram bot va AI yechimlarini noldan ishga tushiraman.",
+    "ctaStart": "Loyiha boshlash",
+    "ctaWork": "Ishlarimni ko'rish",
+    "ctaCv": "CV yuklab olish",
+    "photoAlt": "Faxriddin Baxtiyorov portreti",
+    "statYears": "yillik tajriba",
+    "statProjects": "tugallangan loyiha",
+    "statClients": "mamnun mijoz"
+  },
+  "marquee": {
+    "label": "Ishlatadigan texnologiyalarim"
+  },
+  "sections": {
+    "about": {
+      "label": "Men haqimda",
+      "a": "Kod orqali ",
+      "o": "muammo",
+      "b": " hal qilaman",
+      "cv": "CV yuklab olish",
+      "contact": "Bog'lanish",
+      "journey": "Mening yo'lim",
+      "fLocation": "Joylashuv",
+      "fEducation": "Ta'lim",
+      "fExperience": "Tajriba",
+      "fLanguages": "Tillar"
+    },
+    "skills": {
+      "label": "Texnologiyalar",
+      "a": "Men ishlatadigan ",
+      "o": "texnologiyalar",
+      "b": "",
+      "sub": "Har kuni ishlatadigan tillar, freymvorklar, DevOps va AI vositalari.",
+      "count": "{n} ta texnologiya"
+    },
+    "projects": {
+      "label": "Loyihalar",
+      "a": "Tanlangan ",
+      "o": "ishlar",
+      "b": "",
+      "all": "Barcha loyihalar",
+      "live": "Live",
+      "github": "GitHub",
+      "open": "Saytni ochish",
+      "repo": "GitHub",
+      "pageTitle": "Barcha loyihalar",
+      "pageSub": "Web, AI, bot va tizimlar bo'yicha qilgan ishlarim.",
+      "fAll": "Barchasi",
+      "fWeb": "Web",
+      "fAi": "AI",
+      "fBot": "Bot",
+      "fSystem": "Tizim",
+      "empty": "Bu toifada hali loyiha yo'q.",
+      "back": "Bosh sahifa"
+    },
+    "services": {
+      "label": "Xizmatlar",
+      "a": "Biznesingiz uchun ",
+      "o": "yechimlar",
+      "b": "",
+      "sub": "G'oyadan ishga tushirishgacha: dizayn, dasturlash, joylashtirish va qo'llab-quvvatlash.",
+      "ctaTitle": "Loyihangiz bormi?",
+      "ctaText": "Narx loyihaga qarab kelishiladi — yozing, 24 soat ichida javob beraman.",
+      "ctaButton": "Bog'lanish"
+    },
+    "articles": {
+      "label": "Maqolalar",
+      "a": "Yozganlarim",
+      "o": "",
+      "b": "",
+      "sub": "Maqolalar asl manbada ochiladi.",
+      "medium": "Medium",
+      "linkedin": "LinkedIn",
+      "telegram": "Telegram"
+    },
+    "lessons": {
+      "label": "Darsliklar",
+      "a": "Video ",
+      "o": "darslar",
+      "b": "",
+      "play": "Videoni ishga tushirish: {title}"
+    },
+    "certificates": {
+      "label": "Sertifikatlar",
+      "a": "Yutuqlar",
+      "o": "",
+      "b": "",
+      "view": "Ko'rish",
+      "verify": "Tasdiqlash",
+      "zoom": "Kattalashtirish",
+      "close": "Yopish",
+      "prev": "Oldingi",
+      "next": "Keyingi",
+      "all": "Barcha sertifikatlar",
+      "pageTitle": "Sertifikatlar",
+      "pageSub": "Olgan sertifikatlarim va yutuqlarim.",
+      "dialog": "Sertifikat ko'rish oynasi"
+    },
+    "testimonials": {
+      "label": "Fikrlar",
+      "a": "Ular ",
+      "o": "nima",
+      "b": " deydi"
+    },
+    "contact": {
+      "label": "Aloqa",
+      "l1": "Keling, birga",
+      "l2": "quramiz.",
+      "sub": "Formani to'ldiring — xabaringiz to'g'ridan-to'g'ri Telegram'imga keladi.",
+      "name": "Ismingiz",
+      "phone": "Telefon raqam",
+      "need": "Sizga nima kerak?",
+      "details": "Batafsil yozing",
+      "submit": "Yuborish",
+      "sending": "Yuborilmoqda…",
+      "note": "Xabar Telegram bot orqali darhol yetib boradi",
+      "successTitle": "Rahmat! Xabaringiz yuborildi",
+      "successText": "Tez orada siz bilan bog'lanaman.",
+      "again": "Yana yuborish",
+      "errorGeneric": "Xatolik yuz berdi. Qayta urinib ko'ring yoki Telegram'ga yozing.",
+      "errorRate": "Juda ko'p urinish. Birozdan so'ng qayta urinib ko'ring.",
+      "errName": "Ismingizni kiriting (kamida 2 belgi)",
+      "errPhone": "Telefon raqamni to'liq kiriting",
+      "errMessage": "Xabar juda uzun (ko'pi bilan 1500 belgi)",
+      "s_landing": "Landing page",
+      "s_website": "Veb-sayt",
+      "s_system": "Tizim",
+      "s_crm": "CRM",
+      "s_bot": "Telegram bot",
+      "s_ai": "AI agent",
+      "s_other": "Boshqa",
+      "social": "Ijtimoiy tarmoqlar"
+    }
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "text": "Siz izlagan sahifa mavjud emas yoki ko'chirilgan.",
+    "home": "Bosh sahifaga qaytish"
+  },
+  "footer": {
+    "rights": "© 2026 Faxriddin Baxtiyorov · faxriddinswe.uz",
+    "languages": "Tillar"
   }
 }

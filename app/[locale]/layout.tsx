@@ -7,6 +7,9 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
+import { Footer } from "@/components/layout/footer";
+import { MobileBar } from "@/components/layout/mobile-bar";
+import { Navbar } from "@/components/layout/navbar";
 import "../globals.css";
 
 const space = Space_Grotesk({
@@ -45,6 +48,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "common" });
 
   return (
     <html
@@ -54,7 +58,15 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <a href="#main" className="skip-link">
+              {t("skip")}
+            </a>
+            <Navbar />
+            <main id="main">{children}</main>
+            <Footer />
+            <MobileBar />
+          </ThemeProvider>
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />

@@ -1,7 +1,20 @@
 {
   "meta": {
     "title": "Fakhriddin Bakhtiyorov — Software Engineer & AI specialist",
-    "description": "I build websites, systems and AI agents. Tashkent, Uzbekistan."
+    "description": "I build landing pages, websites, Telegram bots and AI agents. Tashkent, Uzbekistan.",
+    "ogTitle": "Fakhriddin Bakhtiyorov",
+    "ogRole": "Software Engineer · AI specialist"
+  },
+  "common": {
+    "skip": "Skip to main content",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "language": "Language",
+    "home": "Home",
+    "external": "opens in a new tab",
+    "close": "Close",
+    "startProject": "Start a project",
+    "telegram": "Telegram"
   },
   "nav": {
     "about": "About",
@@ -11,6 +24,158 @@
     "articles": "Articles",
     "lessons": "Lessons",
     "certificates": "Certificates",
-    "contact": "Contact"
+    "contact": "Contact",
+    "main": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobile": "Mobile menu"
+  },
+  "hero": {
+    "location": "Tashkent, Uzbekistan",
+    "available": "Open to new projects",
+    "h1a": "I build websites,",
+    "h1b": "systems & AI agents",
+    "h1c": "for you",
+    "intro": "I'm Fakhriddin Bakhtiyorov — a Software Engineer and AI specialist. I launch modern landing pages, websites, Telegram bots and AI solutions for businesses from scratch.",
+    "ctaStart": "Start a project",
+    "ctaWork": "See my work",
+    "ctaCv": "Download CV",
+    "photoAlt": "Portrait of Fakhriddin Bakhtiyorov",
+    "statYears": "years of experience",
+    "statProjects": "completed projects",
+    "statClients": "happy clients"
+  },
+  "marquee": {
+    "label": "Technologies I work with"
+  },
+  "sections": {
+    "about": {
+      "label": "About me",
+      "a": "Solving ",
+      "o": "problems",
+      "b": " with code",
+      "cv": "Download CV",
+      "contact": "Get in touch",
+      "journey": "My journey",
+      "fLocation": "Location",
+      "fEducation": "Education",
+      "fExperience": "Experience",
+      "fLanguages": "Languages"
+    },
+    "skills": {
+      "label": "Tech stack",
+      "a": "The ",
+      "o": "technologies",
+      "b": " I use",
+      "sub": "Languages, frameworks, DevOps and AI tools I work with every day.",
+      "count": "{n} technologies"
+    },
+    "projects": {
+      "label": "Projects",
+      "a": "Selected ",
+      "o": "work",
+      "b": "",
+      "all": "All projects",
+      "live": "Live",
+      "github": "GitHub",
+      "open": "Open site",
+      "repo": "GitHub",
+      "pageTitle": "All projects",
+      "pageSub": "Web, AI, bot and system projects I've built.",
+      "fAll": "All",
+      "fWeb": "Web",
+      "fAi": "AI",
+      "fBot": "Bots",
+      "fSystem": "Systems",
+      "empty": "No projects in this category yet.",
+      "back": "Home"
+    },
+    "services": {
+      "label": "Services",
+      "a": "",
+      "o": "Solutions",
+      "b": " for your business",
+      "sub": "From idea to launch: design, development, deployment and support.",
+      "ctaTitle": "Got a project?",
+      "ctaText": "Pricing depends on the project — write to me and I'll reply within 24 hours.",
+      "ctaButton": "Get in touch"
+    },
+    "articles": {
+      "label": "Articles",
+      "a": "What I've ",
+      "o": "written",
+      "b": "",
+      "sub": "Articles open on their original platform.",
+      "medium": "Medium",
+      "linkedin": "LinkedIn",
+      "telegram": "Telegram"
+    },
+    "lessons": {
+      "label": "Lessons",
+      "a": "Video ",
+      "o": "lessons",
+      "b": "",
+      "play": "Play video: {title}"
+    },
+    "certificates": {
+      "label": "Certificates",
+      "a": "My ",
+      "o": "achievements",
+      "b": "",
+      "view": "View",
+      "verify": "Verify",
+      "zoom": "Zoom in",
+      "close": "Close",
+      "prev": "Previous",
+      "next": "Next",
+      "all": "All certificates",
+      "pageTitle": "Certificates",
+      "pageSub": "Certificates and achievements I've earned.",
+      "dialog": "Certificate viewer"
+    },
+    "testimonials": {
+      "label": "Testimonials",
+      "a": "What ",
+      "o": "they",
+      "b": " say"
+    },
+    "contact": {
+      "label": "Contact",
+      "l1": "Let's build",
+      "l2": "together.",
+      "sub": "Fill in the form — your message goes straight to my Telegram.",
+      "name": "Your name",
+      "phone": "Phone number",
+      "need": "What do you need?",
+      "details": "Tell me more",
+      "submit": "Send",
+      "sending": "Sending…",
+      "note": "Your message reaches me instantly via a Telegram bot",
+      "successTitle": "Thank you! Message sent",
+      "successText": "I'll get back to you soon.",
+      "again": "Send another",
+      "errorGeneric": "Something went wrong. Please try again or message me on Telegram.",
+      "errorRate": "Too many attempts. Please try again a bit later.",
+      "errName": "Enter your name (at least 2 characters)",
+      "errPhone": "Enter the full phone number",
+      "errMessage": "Message is too long (max 1500 characters)",
+      "s_landing": "Landing page",
+      "s_website": "Website",
+      "s_system": "System",
+      "s_crm": "CRM",
+      "s_bot": "Telegram bot",
+      "s_ai": "AI agent",
+      "s_other": "Other",
+      "social": "Social links"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Back to home"
+  },
+  "footer": {
+    "rights": "© 2026 Fakhriddin Bakhtiyorov · faxriddinswe.uz",
+    "languages": "Languages"
   }
 }

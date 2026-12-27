@@ -2,14 +2,14 @@
 title: "N+1 Queries in FastAPI and SQLAlchemy: How to Spot Them and Fix Them"
 description: "How to spot N+1 queries in FastAPI and SQLAlchemy, and load relationships in bulk."
 date: 2026-12-01T11:30:44+00:00
-lang: en
 cover: nplus1
-medium: https://medium.com/@faxriddinswe/n-1-queries-in-fastapi-and-sqlalchemy-how-to-spot-them-and-fix-them-0fa547f71b77
 ---
 
 ## The problem
 
 Your endpoint works fine with 10 rows in the database. With 5,000 rows it takes seconds. The code looks innocent, but behind the scenes the ORM is sending one query to load the parent rows and then one extra query for every parent to load its children. That is the **N+1 query problem**.
+
+![Two queries in total instead of one per user](/art/nplus1.svg)
 
 ## What it looks like
 

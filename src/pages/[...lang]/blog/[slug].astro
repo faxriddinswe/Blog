@@ -1,46 +1,56 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Cover from "@/components/Cover.astro";
 import Icon from "@/components/Icon.astro";
+import LangSwitch from "@/components/LangSwitch.astro";
+import Support from "@/components/Support.astro";
 import { formatDate, href, langPaths, type Lang } from "@/lib/i18n";
+import { getPosts } from "@/lib/posts";
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return langPaths().flatMap(({ params, props }) => posts.map((post) => ({ params: { ...params, slug: post.id }, props: { ...props, post } })));
+  const paths = await Promise.all(langPaths().map(async ({ params, props }) =>
+    (await getPosts(props.lang)).map(({ entry, slug }) => ({ params: { ...params, slug }, props: { ...props, entry, slug } }))));
+  return paths.flat();
 }
-const { lang, post } = Astro.props as { lang: Lang; post: CollectionEntry<"blog"> };
-const { Content } = await render(post);
-const { title, description, date, cover, medium } = post.data;
+const { lang, entry, slug } = Astro.props as { lang: Lang; entry: CollectionEntry<"blog">; slug: string };
+const { Content } = await render(entry);
+const { title, description, date, cover } = entry.data;
 const iso = date.toISOString().slice(0, 10);
-const mins = Math.max(1, Math.round((post.body ?? "").split(/\s+/).length / 200));
+const mins = Math.max(1, Math.round((entry.body ?? "").split(/\s+/).length / 200));
 const uz = lang === "uz";
-const url = encodeURIComponent(new URL(href("uz", `blog/${post.id}`), Astro.site).href);
+const path = `blog/${slug}`;
+const url = encodeURIComponent(new URL(href(lang, path), Astro.site).href);
 const share = [
   { id: "x", label: "X", href: `https://x.com/intent/post?url=${url}&text=${encodeURIComponent(title)}` },
   { id: "linkedin", label: "LinkedIn", href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
   { id: "telegram", label: "Telegram", href: `https://t.me/share/url?url=${url}&text=${encodeURIComponent(title)}` },
 ];
 ---
-<Base lang={lang} path={`blog/${post.id}`} title={title} description={description} article>
+<Base lang={lang} path={path} title={title} description={description} article>
   <div class="wash" aria-hidden="true"><Cover name={cover} width={1280} eager /></div>
   <article class="page col post">
-    <a class="back" href={href(lang, "blog")}>{uz ? "Barcha maqolalar" : "All writing"}</a>
-    <h1 lang={post.data.lang}>{title}</h1>
+    <div class="post-top">
+      <a class="back" href={href(lang, "blog")}>{uz ? "Barcha maqolalar" : "All writing"}</a>
+      <LangSwitch lang={lang} path={path} />
+    </div>
+    <h1>{title}</h1>
     <div class="meta">
-      <p><time datetime={iso}>{formatDate(iso, lang)}</time>, {uz ? `${mins} daqiqalik oʻqish` : `${mins} min read`}</p>
+      <p><time datetime={iso}>{formatDate(iso, lang)}</time><span aria-hidden="true"> · </span>{uz ? `${mins} daqiqa oʻqish` : `${mins} min read`}</p>
       <div class="share">
+        <span>{uz ? "Ulashish:" : "Share:"}</span>
         {share.map((s) => <a href={s.href} target="_blank" rel="noopener" aria-label={uz ? `${s.label} orqali ulashish` : `Share on ${s.label}`}><Icon name={s.id} size={16} /></a>)}
         <button type="button" id="copy" data-done={uz ? "Nusxalandi" : "Copied"} aria-label={uz ? "Havolani nusxalash" : "Copy link"}><Icon name="link" size={16} /></button>
         <span id="copied" role="status"></span>
       </div>
     </div>
-    <div class="prose" lang={post.data.lang}><Content /></div>
-    {medium && <p class="src"><a href={medium}>{uz ? "Medium’da oʻqish" : "Read on Medium"}</a></p>}
+    <div class="prose"><Content /></div>
+    <Support lang={lang} />
   </article>
   <script>
-    const b = document.getElementById("copy")!;
-    const s = document.getElementById("copied")!;
-    b.addEventListener("click", async () => {
+    document.addEventListener("click", async (e) => {
+      const b = (e.target as Element).closest<HTMLElement>("#copy");
+      const s = document.getElementById("copied");
+      if (!b || !s) return;
       try { await navigator.clipboard.writeText(location.href); s.textContent = b.dataset.done!; }
       catch { s.textContent = location.href; }
       setTimeout(() => (s.textContent = ""), 2000);

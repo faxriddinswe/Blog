@@ -37,13 +37,3 @@ export const journey: { title: L10n; date: L10n }[] = [
   { title: { uz: "PDP University, Software Engineering", en: "PDP University, BSc Software Engineering" }, date: { uz: "2025–2029", en: "2025–2029" } },
   { title: { uz: "Frilans va masofaviy backend ishlar", en: "Freelance and remote backend work" }, date: { uz: "2024-yildan", en: "Since 2024" } },
 ];
-
-/** Articles that live elsewhere. Full posts go in src/content/blog instead. */
-export const externalArticles: { title: L10n; url: string; date: string; cover: string; platform: "Medium" | "LinkedIn" }[] = [
-  { platform: "LinkedIn", date: "2026-09-09", cover: "ai-thinking", title: { uz: "AI inson tafakkuriga qanday taʼsir qilmoqda", en: "How AI is affecting the way we think" }, url: "https://www.linkedin.com/posts/faxriddinswe_httpslnkding7xwbxrj-bu-postda-open-activity-7503313697482801152-9yAD" },
-  { platform: "LinkedIn", date: "2026-09-05", cover: "andrew-ng", title: { uz: "Andrew Ng: AI haqida vahimaga berilmang", en: "Andrew Ng: don’t panic about AI" }, url: "https://www.linkedin.com/posts/faxriddinswe_aimastava-ai-ainews-activity-7502014445179600896-b31B" },
-  { platform: "LinkedIn", date: "2026-09-04", cover: "https", title: { uz: "HTTPS qanday ishlaydi, komiks koʻrinishida", en: "How HTTPS works, explained as a comic" }, url: "https://www.linkedin.com/posts/faxriddinswe_how-https-works-activity-7501526190885679104-6M7W" },
-  { platform: "LinkedIn", date: "2026-07-25", cover: "fundamentals", title: { uz: "AI davrida fundamental bilimlar nega muhim", en: "Why fundamentals matter in the AI era" }, url: "https://www.linkedin.com/posts/faxriddinswe_hozirgi-ai-davrida-koproq-kod-yozish-muhim-activity-7486718005616373760-1EV4" },
-  { platform: "LinkedIn", date: "2026-06-28", cover: "start-doing", title: { uz: "Start doing and keep going!", en: "Start doing and keep going!" }, url: "https://www.linkedin.com/posts/faxriddinswe_start-doing-and-keep-going-activity-7476957739622154240-TcqI" },
-  { platform: "Medium", date: "2026-04-17", cover: "naval", title: { uz: "The Almanack of Naval Ravikant", en: "The Almanack of Naval Ravikant" }, url: "https://medium.com/@faxriddinswe/the-almanack-of-naval-ravikant-bdb655ccf528" },
-];

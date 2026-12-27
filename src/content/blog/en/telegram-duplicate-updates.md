@@ -2,14 +2,14 @@
 title: "Telegram Bot Handling Messages Twice? Fixing Duplicate Updates and Race Conditions"
 description: "Why a bot replies twice in production, and how to stop duplicate updates and lost writes."
 date: 2026-12-01T11:37:51+00:00
-lang: en
 cover: telegram
-medium: https://medium.com/@faxriddinswe/telegram-bot-handling-messages-twice-fixing-duplicate-updates-and-race-conditions-4db58484415c
 ---
 
 ## The problem
 
 A Telegram bot works in testing, then in production it replies twice, saves the same record two times, or applies a payment twice. These bugs are hard to reproduce because they depend on timing. Most of them come from three causes.
+
+![The bot returns 200 OK at once and the heavy work goes to a queue](/art/telegram.svg)
 
 ## Cause 1: slow webhook responses
 
@@ -23,7 +23,7 @@ With long polling, running two copies of the bot at once causes conflicts. Teleg
 
 ## Cause 3: no idempotency
 
-Every update has a unique update\_id. Store the IDs you have handled and skip repeats. A unique constraint in the database is the safest way, because it works even when two workers race.
+Every update has a unique `update_id`. Store the IDs you have handled and skip repeats. A unique constraint in the database is the safest way, because it works even when two workers race.
 
 ```python
 from sqlalchemy.dialects.postgresql import insert
@@ -50,5 +50,5 @@ For simple counters, a single atomic UPDATE ... SET value = value + 1 is even 
 
 - Respond to Telegram quickly and process in the background.
 - Run exactly one polling process per bot token.
-- Record update\_id with a unique constraint.
+- Record `update_id` with a unique constraint.
 - Use row locks or atomic updates for shared state.

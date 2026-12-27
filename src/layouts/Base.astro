@@ -1,19 +1,20 @@
 ---
 import "@fontsource-variable/figtree";
 import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import LangSwitch from "@/components/LangSwitch.astro";
 import Icon from "@/components/Icon.astro";
 import { nav, site } from "@/data/site";
 import { href, type Lang } from "@/lib/i18n";
 
-interface Props { lang: Lang; path?: string; title?: string; description?: string; contentLang?: Lang; article?: boolean }
-const { lang, path = "", title, description, contentLang, article = false } = Astro.props;
+interface Props { lang: Lang; path?: string; title?: string; description?: string; article?: boolean }
+const { lang, path = "", title, description, article = false } = Astro.props;
 const uz = lang === "uz";
 const full = title ? `${title} | ${site.name}` : `${site.name}, Software Engineer`;
 const desc = description ?? (uz
   ? "Faxriddin Baxtiyorovning shaxsiy sayti: backend, Telegram botlar va AI agentlar haqida maqolalar va loyihalar."
   : "Personal site of Faxriddin Baxtiyorov: writing and projects about backend, Telegram bots and AI agents.");
 const abs = (p: string) => new URL(p, Astro.site).href;
-const other: Lang = uz ? "en" : "uz";
 const more = nav.some((n) => n.path === path);
 ---
 <!doctype html>
@@ -23,20 +24,26 @@ const more = nav.some((n) => n.path === path);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{full}</title>
     <meta name="description" content={desc} />
-    <link rel="canonical" href={abs(article ? href("uz", path) : href(lang, path))} />
-    {!article && <link rel="alternate" hreflang="uz" href={abs(href("uz", path))} />}
-    {!article && <link rel="alternate" hreflang="en" href={abs(href("en", path))} />}
+    <link rel="canonical" href={abs(href(lang, path))} />
+    <link rel="alternate" hreflang="uz" href={abs(href("uz", path))} />
+    <link rel="alternate" hreflang="en" href={abs(href("en", path))} />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       {
-        let t = null;
-        try { t = localStorage.getItem("theme"); } catch {}
-        document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const apply = (doc) => {
+          let t = null;
+          try { t = localStorage.getItem("theme"); } catch {}
+          doc.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        };
+        apply(document);
+        // Client-side navigation swaps <html> attributes, so set the theme on the incoming page too.
+        document.addEventListener("astro:before-swap", (e) => apply(e.newDocument));
       }
     </script>
+    <ClientRouter fallback="swap" />
   </head>
   <body>
     <a class="skip" href="#main">{uz ? "Asosiy qismga oʻtish" : "Skip to content"}</a>
@@ -51,10 +58,10 @@ const more = nav.some((n) => n.path === path);
             {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={path === n.path ? "page" : undefined}>{n.label[lang]}</a></li>)}
           </ul>
         </div>
-        <a class="lang" href={href(other, path)} hreflang={other} lang={other} aria-label={other === "en" ? "EN, switch to English" : "UZ, oʻzbekchaga oʻtish"}>{other.toUpperCase()}</a>
+        {!article && <LangSwitch lang={lang} path={path} />}
       </nav>
     </header>
-    <main id="main" lang={contentLang}><slot /></main>
+    <main id="main"><slot /></main>
     <footer>© 2026 {site.name}</footer>
 
     <div class="mail">
@@ -83,42 +90,55 @@ const more = nav.some((n) => n.path === path);
     </div>
     <script>
       const root = document.documentElement;
-      const $ = (id: string) => document.getElementById(id)!;
-      $("theme").addEventListener("click", () => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch {}
-      });
+      const $ = (id: string) => document.getElementById(id);
+      const setMenu = (open: boolean) => $("more-btn")?.setAttribute("aria-expanded", String(open));
+      const setNote = (open: boolean) => {
+        const note = $("note");
+        if (note) note.hidden = !open;
+        $("envelope")?.setAttribute("aria-expanded", String(open));
+      };
+      const isOpen = (id: string) => $(id)?.getAttribute("aria-expanded") === "true";
 
-      const menu = $("more-btn");
-      const setMenu = (open: boolean) => menu.setAttribute("aria-expanded", String(open));
-      menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-      const note = $("note");
-      const env = $("envelope");
-      const setNote = (open: boolean) => { note.hidden = !open; env.setAttribute("aria-expanded", String(open)); };
-      env.addEventListener("click", () => setNote(Boolean(note.hidden)));
-      note.querySelector(".note-x")!.addEventListener("click", () => { setNote(false); env.focus(); });
-      document.addEventListener("click", (e) => {
-        const t = e.target as Element;
-        if (!t.closest(".more")) setMenu(false);
-        if (!t.closest(".mail")) setNote(false);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key !== "Escape") return;
-        if (!note.hidden) { setNote(false); env.focus(); }
-        if (menu.getAttribute("aria-expanded") === "true") { setMenu(false); menu.focus(); }
-      });
-
-      const up = $("up");
-      const bar = document.querySelector<HTMLElement>(".progress");
       const onScroll = () => {
-        up.classList.toggle("show", scrollY > 500);
+        $("up")?.classList.toggle("show", scrollY > 500);
+        const bar = document.querySelector<HTMLElement>(".progress");
         const max = root.scrollHeight - innerHeight;
         if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       };
+
+      // Delegated once: the listeners survive client-side navigation.
+      document.addEventListener("click", (e) => {
+        const t = e.target as Element;
+        if (t.closest("#theme")) {
+          const next = root.dataset.theme === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try { localStorage.setItem("theme", next); } catch {}
+        }
+        if (t.closest("#up")) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (t.closest("#more-btn")) setMenu(!isOpen("more-btn"));
+        else if (!t.closest(".more")) setMenu(false);
+        if (t.closest("#envelope")) setNote(!isOpen("envelope"));
+        else if (t.closest(".note-x")) { setNote(false); $("envelope")?.focus(); }
+        else if (!t.closest(".mail")) setNote(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (isOpen("envelope")) { setNote(false); $("envelope")?.focus(); }
+        if (isOpen("more-btn")) { setMenu(false); $("more-btn")?.focus(); }
+      });
       addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-      up.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+
+      // Switching language keeps the reader at the same relative place on the page.
+      let keep: number | null = null;
+      document.addEventListener("astro:before-preparation", (e) => {
+        const from = (e as Event & { sourceElement?: Element }).sourceElement;
+        keep = from?.closest("[data-lang]") ? scrollY / Math.max(1, root.scrollHeight - innerHeight) : null;
+      });
+      document.addEventListener("astro:page-load", () => {
+        if (keep !== null) scrollTo({ top: keep * (root.scrollHeight - innerHeight), behavior: "instant" });
+        keep = null;
+        onScroll();
+      });
     </script>
   </body>
 </html>

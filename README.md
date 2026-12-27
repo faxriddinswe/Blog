@@ -9,6 +9,7 @@ pnpm build
 pnpm test:e2e   # avval pnpm build
 ```
 
-- Yangi maqola: `src/content/blog/<slug>.md` (namuna sifatida mavjud faylni oling). Muqova: `public/covers/<nom>.svg` yoki `src/assets/covers/<nom>.jpg`.
-- Tashqi maqolalar, menyu, ijtimoiy tarmoqlar: `src/data/site.ts`.
+- Yangi maqola: `src/content/blog/uz/<slug>.md` va `en/<slug>.md`, ikkalasida ham bir xil slug. Muqova: `public/covers/<nom>.svg` yoki `src/assets/covers/<nom>.jpg`.
+- Maqola ichidagi rasmlar: `public/art/` yoki `src/assets/`.
+- Menyu, ijtimoiy tarmoqlar: `src/data/site.ts`.
 - Loyihalar, sertifikatlar, takliflar, maʼruzalar: `src/data/*.json`. Sanasi bor yozuvlar bosh sahifadagi kataklarga oʻzi qoʻshiladi.

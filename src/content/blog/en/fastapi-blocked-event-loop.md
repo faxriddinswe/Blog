@@ -2,14 +2,14 @@
 title: "Why async def Doesn't Make Your FastAPI App Fast: Fixing a Blocked Event Loop"
 description: "One blocking call can make every other request wait. Three ways to free the event loop."
 date: 2026-12-01T11:35:11+00:00
-lang: en
 cover: eventloop
-medium: https://medium.com/@faxriddinswe/why-async-def-doesnt-make-your-fastapi-app-fast-fixing-a-blocked-event-loop-1b2083cf6de0
 ---
 
 ## The problem
 
 You switched your endpoints to async def and expected better performance. Instead, one slow request makes every other request wait. The cause is almost always a **blocked event loop**.
+
+![One blocking request holds up the rest, await lets them through](/art/eventloop.svg)
 
 ## Why it happens
 

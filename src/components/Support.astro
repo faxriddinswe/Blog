@@ -1,0 +1,15 @@
+---
+import Icon from "@/components/Icon.astro";
+import { site } from "@/data/site";
+import { href, type Lang } from "@/lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+---
+<aside class="support" aria-label={uz ? "Aloqada qoling" : "Stay in touch"}>
+  <h2>{uz ? "Foydali boʻldimi?" : "Was this useful?"}</h2>
+  <p>{uz ? "Suhbatni davom ettiramiz." : "Let’s keep talking."}</p>
+  <div>
+    <a href={site.channel}><span class="ic tg"><Icon name="telegram" size={24} /></span><span><strong>Telegram</strong>{uz ? "Yangi fikrlarni kanalda ulashaman" : "I share new thoughts on my channel"}</span></a>
+    <a href={href(lang, "coffee")}><span class="ic cf"><Icon name="cup" size={24} /></span><span><strong>{uz ? "Qahva" : "Coffee"}</strong>{uz ? "Uchrashib, gaplashib olaylik" : "Pick a time and let’s talk"}</span></a>
+  </div>
+</aside>

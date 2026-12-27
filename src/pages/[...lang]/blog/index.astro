@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Cover from "@/components/Cover.astro";
+import Support from "@/components/Support.astro";
 import Icon from "@/components/Icon.astro";
 import { formatDate, langPaths, type Lang } from "@/lib/i18n";
 import { getItems } from "@/lib/posts";
@@ -16,7 +17,7 @@ const uz = lang === "uz";
     <h1 class="h-sm">{uz ? "Soʻnggi maqolalar" : "Latest writing"}</h1>
     <div class="fan">
       {recent.map((p, i) => (
-        <a href={p.url} class:list={["card", { on: i === 0 }]} data-i={i} aria-label={p.title}><Cover name={p.cover} eager /></a>
+        <a href={p.url} class:list={["card", { on: i === 0 }]} data-i={i} aria-label={p.title}><Cover name={p.cover} eager /><span class="cap" aria-hidden="true"><b>{p.title}</b><time datetime={p.date}>{formatDate(p.date, lang)}</time></span></a>
       ))}
     </div>
     <div class="details col">
@@ -38,20 +39,23 @@ const uz = lang === "uz";
     <h2 class="h-sm">{uz ? "Barchasi" : "Everything else"}</h2>
     <ul class="rows">
       {rest.map((p) => (
-        <li><a href={p.url}><span>{p.title}{p.platform && <small>{p.platform}<Icon name="out" size={13} /></small>}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
+        <li><a href={p.url}><span>{p.title}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
       ))}
     </ul>
   </section>
+  <Support lang={lang} />
   <script>
-    const cards = [...document.querySelectorAll<HTMLElement>(".card")];
-    const details = [...document.querySelectorAll<HTMLElement>(".detail")];
-    const pick = (i: number) => {
-      cards.forEach((c, n) => c.classList.toggle("on", n === i));
-      details.forEach((d, n) => (d.hidden = n !== i));
-    };
-    cards.forEach((c, i) => {
-      c.addEventListener("mouseenter", () => pick(i));
-      c.addEventListener("focus", () => pick(i));
+    document.addEventListener("astro:page-load", () => {
+      const cards = [...document.querySelectorAll<HTMLElement>(".card")];
+      const details = [...document.querySelectorAll<HTMLElement>(".detail")];
+      const pick = (i: number) => {
+        cards.forEach((c, n) => c.classList.toggle("on", n === i));
+        details.forEach((d, n) => (d.hidden = n !== i));
+      };
+      cards.forEach((c, i) => {
+        c.addEventListener("mouseenter", () => pick(i));
+        c.addEventListener("focus", () => pick(i));
+      });
     });
   </script>
 </Base>

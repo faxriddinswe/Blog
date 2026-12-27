@@ -26,13 +26,16 @@ const uz = lang === "uz";
     </form>
   </section>
   <script>
-    const f = document.getElementById("coffee") as HTMLFormElement;
-    f.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const d = new FormData(f);
-      const l: string[] = JSON.parse(f.dataset.labels!);
-      const body = [`${l[0]}: ${d.get("name")}`, `${l[1]}: ${String(d.get("when")).replace("T", " ")}`, "", `${l[2]}:`, d.get("topic")].join("\r\n");
-      location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(f.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+    document.addEventListener("astro:page-load", () => {
+      const f = document.querySelector<HTMLFormElement>("#coffee");
+      if (!f) return;
+      f.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const d = new FormData(f);
+        const l: string[] = JSON.parse(f.dataset.labels!);
+        const body = [`${l[0]}: ${d.get("name")}`, `${l[1]}: ${String(d.get("when")).replace("T", " ")}`, "", `${l[2]}:`, d.get("topic")].join("\r\n");
+        location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(f.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+      });
     });
   </script>
 </Base>

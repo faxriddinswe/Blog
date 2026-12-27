@@ -2,14 +2,14 @@
 title: "Slow PostgreSQL Query? Read EXPLAIN ANALYZE and Add the Right Index"
 description: "Read the query plan first, then add the one index that matches the query."
 date: 2026-12-01T11:36:39+00:00
-lang: en
 cover: postgres
-medium: https://medium.com/@faxriddinswe/slow-postgresql-query-read-explain-analyze-and-add-the-right-index-7adda821c5cc
 ---
 
 ## The problem
 
 An API endpoint that was fast in development becomes slow in production. The database table has grown, and a query that once touched a few rows now scans millions. Guessing which index to add rarely works. Reading the query plan does.
+
+![Seq Scan reads every row, Index Scan reads only the ones it needs](/art/postgres.svg)
 
 ## A typical slow query
 

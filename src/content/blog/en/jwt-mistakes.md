@@ -2,14 +2,14 @@
 title: "5 JWT Authentication Mistakes That Quietly Break Your API Security"
 description: "Five mistakes that pass every test and still leave an API open."
 date: 2026-12-01T11:33:15+00:00
-lang: en
 cover: jwt
-medium: https://medium.com/@faxriddinswe/5-jwt-authentication-mistakes-that-quietly-break-your-api-security-d07e7b1570a9
 ---
 
 ## The problem
 
 JWT authentication is easy to get working and easy to get wrong. A login endpoint that returns a token and a dependency that checks it can pass every test and still leave your API open to attack. Here are five common mistakes and how to avoid them.
+
+![A JWT has three parts: header, payload and signature](/art/jwt.svg)
 
 ## 1. Not pinning the algorithm when decoding
 

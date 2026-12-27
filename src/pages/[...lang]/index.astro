@@ -33,15 +33,18 @@ const intro = lang === "uz" ? "Software Engineer, Toshkent. Backend, Telegram bo
     ))}
   </div>
   <script>
-    const title = document.getElementById("cap-title")!;
-    const text = document.getElementById("cap-text")!;
-    const home = [title.textContent!, text.textContent!];
-    const show = ([a, b]: string[]) => { title.textContent = a; text.textContent = b; };
-    for (const t of document.querySelectorAll<HTMLElement>("a.tile")) {
-      const on = () => show([t.dataset.title!, t.dataset.text!]);
-      const off = () => show(home);
-      t.addEventListener("mouseenter", on); t.addEventListener("focus", on);
-      t.addEventListener("mouseleave", off); t.addEventListener("blur", off);
-    }
+    document.addEventListener("astro:page-load", () => {
+      const title = document.getElementById("cap-title");
+      const text = document.getElementById("cap-text");
+      if (!title || !text) return;
+      const home = [title.textContent!, text.textContent!];
+      const show = ([a, b]: string[]) => { title.textContent = a; text.textContent = b; };
+      for (const t of document.querySelectorAll<HTMLElement>("a.tile")) {
+        const on = () => show([t.dataset.title!, t.dataset.text!]);
+        const off = () => show(home);
+        t.addEventListener("mouseenter", on); t.addEventListener("focus", on);
+        t.addEventListener("mouseleave", off); t.addEventListener("blur", off);
+      }
+    });
   </script>
 </Base>

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const paths = ["", "blog", "blog/jwt-mistakes", "about", "projects", "talks", "certificates", "coffee"];
+const paths = ["", "blog", "blog/jwt-mistakes", "blog/andrew-ng", "about", "projects", "talks", "certificates", "coffee"];
 const all = paths.flatMap((p) => [`/${p}`, p ? `/en/${p}` : "/en"]);
 
 for (const url of all)
@@ -26,7 +26,7 @@ for (const url of all)
 test("interactions", async ({ page }) => {
   await page.goto("/");
   await page.locator("a.tile").first().hover();
-  await expect(page.locator("#cap-title")).toContainText("Telegram Bot");
+  await expect(page.locator("#cap-title")).toContainText("Telegram bot");
   await page.locator("#theme").click();
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.reload();
@@ -43,4 +43,36 @@ test("interactions", async ({ page }) => {
   await page.goto("/blog");
   await page.locator(".card").nth(3).focus();
   await expect(page.locator(".detail:visible p").first()).toContainText("JWT");
+});
+
+test("every article is on this site, in both languages, with an image inside", async ({ page }) => {
+  for (const [list, prefix] of [["/blog", "/blog/"], ["/en/blog", "/en/blog/"]]) {
+    await page.goto(list);
+    const hrefs = await page.locator(".card, .rows a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
+    expect(hrefs).toHaveLength(12);
+    for (const h of hrefs) {
+      expect(h.startsWith(prefix), h).toBe(true);
+      const html = await (await page.request.get(h)).text();
+      const src = html.match(/class="prose"[\s\S]*?<img[^>]*src="([^"]+)"/)?.[1];
+      expect(src, h).toBeTruthy();
+      expect((await page.request.get(src!)).status(), src).toBe(200);
+    }
+  }
+});
+
+test("language switches in place without a reload", async ({ page }) => {
+  await page.goto("/blog/jwt-mistakes");
+  await page.evaluate(() => { (window as any).same = true; scrollTo(0, 900); });
+  await page.evaluate(() => document.querySelector<HTMLElement>(".langs [hreflang=en]")!.click());
+  await expect(page).toHaveURL(/\/en\/blog\/jwt-mistakes$/);
+  await expect(page.locator("h1")).toContainText("5 JWT Authentication Mistakes");
+  expect(await page.evaluate(() => (window as any).same)).toBe(true);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
+  await page.locator("#theme").click();
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.evaluate(() => document.querySelector<HTMLElement>(".langs [hreflang=uz]")!.click());
+  await expect(page.locator("h1")).toContainText("JWT xatosi");
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
+  await page.locator("#more-btn").click();
+  await expect(page.locator("#more-btn")).toHaveAttribute("aria-expanded", "true");
 });

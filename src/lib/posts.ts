@@ -1,20 +1,22 @@
 import { getCollection } from "astro:content";
-import { externalArticles } from "@/data/site";
 import certificates from "@/data/certificates.json";
 import offers from "@/data/offers.json";
 import { href, type L10n, type Lang } from "./i18n";
 
-export interface Item { title: string; description?: string; url: string; date: string; cover: string; platform?: string }
+export interface Item { title: string; description: string; url: string; date: string; cover: string }
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
+/** Posts in one language, newest first. Ids are "<lang>/<slug>". */
+export async function getPosts(lang: Lang) {
+  const posts = await getCollection("blog", (p) => p.id.startsWith(`${lang}/`));
+  return posts.sort((a, b) => +b.data.date - +a.data.date).map((entry) => ({ entry, slug: entry.id.slice(3) }));
+}
+
 export async function getItems(lang: Lang): Promise<Item[]> {
-  const posts = (await getCollection("blog")).sort((a, b) => +b.data.date - +a.data.date).map((p) => ({
-    title: p.data.title, description: p.data.description, url: href(lang, `blog/${p.id}`), date: day(p.data.date), cover: p.data.cover,
+  return (await getPosts(lang)).map(({ entry: { data }, slug }) => ({
+    title: data.title, description: data.description, url: href(lang, `blog/${slug}`), date: day(data.date), cover: data.cover,
   }));
-  const external = externalArticles.map((a) => ({ title: a.title[lang], url: a.url, date: a.date, cover: a.cover, platform: a.platform }));
-  // Stable sort keeps same-day posts in publish order.
-  return [...posts, ...external].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export type Kind = "article" | "certificate" | "offer";

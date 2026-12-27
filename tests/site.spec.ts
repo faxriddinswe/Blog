@@ -14,7 +14,7 @@ for (const url of all)
       await page.goto(url);
       expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${theme} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target + " " + n.failureSummary?.slice(0, 160)).join(" | ")}`)).toEqual([]);
     }
-    for (const width of [360, 768]) {
+    for (const width of [320, 360, 430, 600, 768]) {
       await page.setViewportSize({ width, height: 800 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow ${width}`).toBeLessThanOrEqual(0);
     }
@@ -98,4 +98,17 @@ test("home has blog and resume buttons and the brand", async ({ page, request })
   await expect(resume).toHaveAttribute("target", "_blank");
   const pdf = await request.get((await resume.getAttribute("href"))!);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
+
+test("phone: floating buttons step aside while scrolling down", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/blog/jwt-mistakes");
+  await expect(page.locator(".mail")).toHaveCSS("opacity", "1");
+  await page.mouse.move(180, 400);
+  await page.mouse.wheel(0, 900);
+  await expect(page.locator(".mail")).toHaveCSS("opacity", "0");
+  await page.mouse.wheel(0, -200);
+  await expect(page.locator(".mail")).toHaveCSS("opacity", "1");
+  await page.locator("#envelope").click();
+  await expect(page.locator("#note")).toBeInViewport({ ratio: 1 });
 });

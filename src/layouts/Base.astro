@@ -21,7 +21,7 @@ const more = nav.some((n) => n.path === path);
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{full}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={abs(href(lang, path))} />
@@ -98,7 +98,13 @@ const more = nav.some((n) => n.path === path);
       };
       const isOpen = (id: string) => $(id)?.getAttribute("aria-expanded") === "true";
 
+      // On phones the floating buttons step aside while reading down and return on the way up.
+      let lastY = 0;
       const onScroll = () => {
+        if (Math.abs(scrollY - lastY) > 6) {
+          document.documentElement.classList.toggle("away", scrollY > lastY && scrollY > 60 && !isOpen("envelope"));
+          lastY = scrollY;
+        }
         $("up")?.classList.toggle("show", scrollY > 500);
         const bar = document.querySelector<HTMLElement>(".progress");
         const max = root.scrollHeight - innerHeight;

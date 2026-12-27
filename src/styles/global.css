@@ -174,7 +174,6 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 #zoom { max-width: 94vw; max-height: 94vh; padding: 0; border: 0; border-radius: 18px; background: var(--raise); overflow: hidden; } #zoom::backdrop { background: rgb(0 0 0 / .75); }
 #zoom img { max-width: 94vw; max-height: 94vh; } #zoom form { position: absolute; right: 11px; top: 11px; margin: 0; }
 .cup { display: block; margin: 0 auto 30px; }
-.saucer { fill: #cfd8f5; } .mug { fill: var(--seal); } .mug-h { fill: none; stroke: #1f43cc; stroke-width: 11; } .mug-in { fill: #1f43cc; } .brew { fill: #5a3420; }
 .steam { fill: none; stroke: #aab4d6; stroke-width: 5; stroke-linecap: round; }
 form { display: grid; margin-top: 40px; }
 label { margin-bottom: 6px; font-weight: 550; }
@@ -287,3 +286,30 @@ time { white-space: nowrap; }
 .hero-social .x { --b: var(--ink); } .hero-social .x, .hero-social .x:hover { color: var(--bg); }
 #sent:empty { display: none; }
 @media (max-width: 680px) { main:has(#coffee) ~ .mail { display: none; } }
+
+/* follow block and coffee form */
+.follow { margin-top: 90px; text-align: center; } .follow h2 { margin-bottom: 18px; font-size: 24px; line-height: 35px; font-weight: 600; }
+.coffee h1 { text-align: left; margin-bottom: 12px; } .coffee > p { color: var(--ink); }
+.c-saucer { fill: #b9ced3; } .c-dish { fill: #eef3f4; } .c-body, .c-rim { fill: #e4e6e8; } .c-rim { stroke: #f7f8f9; stroke-width: 3; } .c-ear { fill: none; stroke: #d3d9dc; stroke-width: 11; }
+.c-shine { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; } .c-brew { fill: #6b4433; } .c-foam { fill: none; stroke: #c39a78; stroke-width: 4; stroke-linecap: round; }
+#coffee label { font-size: 18px; } #coffee label i { margin-left: 5px; color: #d42a2a; font-style: normal; } [data-theme="dark"] #coffee label i { color: #ff6b6b; }
+#coffee input, #coffee textarea { margin-bottom: 26px; background: var(--field); border: 2px solid var(--line); border-radius: 15px; } #coffee textarea { margin-bottom: 0; }
+:root { --field: #fafafa; --dim: #6b6b75; } :root[data-theme="dark"] { --field: #212124; --dim: #94949f; }
+#coffee ::placeholder { color: var(--dim); opacity: 1; }
+#coffee input:focus, #coffee textarea:focus { outline: 0; border-color: var(--accent); }
+#coffee #c-when { margin-bottom: 10px; cursor: default; }
+.err { color: #c81e1e; font-size: 17px; } [data-theme="dark"] .err { color: #ff8080; } .err:not(:empty) { margin-bottom: 8px; }
+.steps { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 17px; color: var(--dim); } .steps button { min-height: 32px; font-weight: 550; color: var(--dim); } .steps [aria-pressed="true"] { color: var(--ink); }
+.picker { margin-bottom: 28px; padding: 22px; background: var(--field); border: 2px solid var(--line); border-radius: 15px; }
+.cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; } .cal-top button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; } .cal-top button:disabled { opacity: .35; cursor: default; }
+.cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; } .cal-week { margin-bottom: 8px; font-size: 15px; color: var(--soft); }
+.cal-days { row-gap: 10px; } .cal-days button { width: min(52px, 100%); aspect-ratio: 1; border-radius: 50%; font-size: 17px; font-weight: 600; } .cal-days button:disabled { color: var(--dim); opacity: .6; font-weight: 400; cursor: default; }
+.cal-days .today:not(:disabled) { box-shadow: inset 0 0 0 2px var(--line); }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; } .slots button { min-height: 46px; border-radius: 10px; background: var(--slot); font-size: 17px; font-weight: 550; } .slots button:disabled { opacity: .4; cursor: default; }
+:root { --slot: #e9e9ec; } :root[data-theme="dark"] { --slot: #3a3a40; }
+@media (hover: hover) { .cal-days button:enabled:hover, .slots button:enabled:hover, .cal-top button:enabled:hover { background: var(--line); } }
+.cal-days [aria-pressed="true"], .slots button[aria-pressed="true"], .cal-days button[aria-pressed="true"]:hover, .slots button[aria-pressed="true"]:hover { background: var(--ink) !important; color: var(--bg); }
+.change { min-height: 40px; color: var(--soft); font-size: 17px; }
+#coffee .under { margin: 8px 0 26px; font-size: 17px; color: var(--soft); } #coffee #c-place { margin-bottom: 0; } .count { display: flex; justify-content: space-between; } .count .low { color: #c81e1e; } [data-theme="dark"] .count .low { color: #ff8080; }
+@media (max-width: 680px) { .follow { margin-top: 64px; } .picker { padding: 14px 10px; } #pick-time { padding: 18px 14px; } .cal-days { row-gap: 4px; } .slots { gap: 8px; } #coffee .btn { padding-inline: 10px; } }
+@media (max-width: 380px) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } #coffee .btn { font-size: 17px; } }

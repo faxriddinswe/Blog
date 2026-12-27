@@ -2,28 +2,65 @@
 import Base from "@/layouts/Base.astro";
 import Icon from "@/components/Icon.astro";
 import { site } from "@/data/site";
-import { langPaths, type Lang } from "@/lib/i18n";
+import { langPaths, months, type Lang } from "@/lib/i18n";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const uz = lang === "uz";
+const t = uz
+  ? {
+      title: "Qahva ustida suhbat", lead: "Bir piyola qahva ustida gaplashsak, xursand boʻlaman. Gʻoya, loyiha, karyera yoki shunchaki tanishuv: vaqt va joyni tanlang, taklifingiz Telegramda menga yetib keladi.",
+      name: "Ismingiz", nameEx: "Ali Valiyev", email: "Email manzilingiz", emailEx: "ali@example.com",
+      when: "Qulay kun va vaqt", whenEx: "Kun va vaqtni tanlang", step1: "1. Kunni tanlang", step2: "2. Vaqtni tanlang", times: "Vaqtni tanlang (Toshkent vaqti)", back: "Kunni oʻzgartirish", prev: "Oldingi oy", next: "Keyingi oy", missing: "Kun va vaqtni tanlang.",
+      place: "Uchrashuv joyi", placeEx: "https://maps.google.com/?q=Qahvaxona", placeHint: "Google Maps havolasi, manzil yoki “onlayn” deb yozing",
+      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "20–600 ta belgi", send: "Taklifni Telegramda yuborish",
+      sent: "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi.",
+      days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Email", "Vaqt", "Joy", "Mavzu"],
+    }
+  : {
+      title: "Coffee chat", lead: "I'm always happy to talk over a cup of coffee. An idea, a project, a career question or just a hello: choose a time and a place, and your invitation reaches me on Telegram.",
+      name: "Your name", nameEx: "Jane Smith", email: "Email address", emailEx: "jane@example.com",
+      when: "Date and time", whenEx: "Choose a date and time", step1: "1. Choose a date", step2: "2. Choose a time", times: "Choose a time (Tashkent time)", back: "Change date", prev: "Previous month", next: "Next month", missing: "Choose a date and time.",
+      place: "Where to meet", placeEx: "https://maps.google.com/?q=Cafe", placeHint: "A Google Maps link, an address, or “online”",
+      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "20–600 characters", send: "Send the invitation on Telegram",
+      sent: "Telegram is open. If the message box is empty, press START and paste: the text is copied.",
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Email", "Time", "Place", "Topic"],
+    };
+const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
 ---
-<Base lang={lang} path="coffee" title={uz ? "Qahva ustida suhbat" : "Coffee chat"}>
-  <section class="page col about">
-    <svg class="cup" viewBox="0 0 160 130" width="150" height="122" aria-hidden="true">
-      <ellipse class="saucer" cx="76" cy="116" rx="68" ry="11" />
-      <path class="mug-h" d="M116 58c34-6 32 38-8 34" />
-      <path class="mug" d="M28 46h96c0 40-14 66-48 66S28 86 28 46Z" />
-      <ellipse class="mug-in" cx="76" cy="46" rx="48" ry="11" /><ellipse class="brew" cx="76" cy="48" rx="40" ry="7" />
-      <path class="steam" d="M60 30c-8-9 8-13 0-24M88 30c-8-9 8-13 0-24" />
+<Base lang={lang} path="coffee" title={t.title}>
+  <section class="page col about coffee">
+    <svg class="cup" viewBox="0 0 170 150" width="150" height="132" aria-hidden="true">
+      <ellipse class="c-saucer" cx="78" cy="124" rx="72" ry="18" /><ellipse class="c-dish" cx="78" cy="120" rx="56" ry="11" />
+      <path class="c-ear" d="M118 66c38-8 38 38-8 34" />
+      <path class="c-body" d="M26 54h104c0 42-14 70-52 70S26 96 26 54Z" /><path class="c-shine" d="M38 72c2 18 8 30 16 38" />
+      <ellipse class="c-rim" cx="78" cy="54" rx="52" ry="16" /><ellipse class="c-brew" cx="78" cy="56" rx="43" ry="11" />
+      <path class="c-foam" d="M52 56c10-7 16 5 26-1s16 4 26-1" />
+      <path class="steam" d="M66 32c-9-9 9-14 0-26M92 32c-9-9 9-14 0-26" />
     </svg>
-    <h1>{uz ? "Qahva ustida suhbat" : "Coffee chat"}</h1>
-    <p>{uz ? "Gʻoya, loyiha yoki karyera haqida gaplashmoqchimisiz? Formani toʻldiring, Telegram tayyor xabar bilan ochiladi." : "Got an idea, a project or a career question? Fill this in and Telegram opens with the message ready."}</p>
-    <form id="coffee" data-to={site.telegramBot} data-labels={JSON.stringify(uz ? ["Qahva ustida suhbat", "Ism", "Vaqt", "Mavzu"] : ["Coffee chat", "Name", "Time", "Topic"])}>
-      <label for="c-name">{uz ? "Ismingiz" : "Your name"}</label><input id="c-name" name="name" autocomplete="name" required />
-      <label for="c-when">{uz ? "Qulay vaqt" : "A time that suits you"}</label><input id="c-when" name="when" type="datetime-local" required />
-      <label for="c-topic">{uz ? "Nima haqida gaplashamiz?" : "What should we talk about?"}</label><textarea id="c-topic" name="topic" rows="4" required></textarea>
-      <button class="btn" type="submit"><Icon name="telegram" size={18} />{uz ? "Telegramda yuborish" : "Send on Telegram"}</button>
-      <p class="hint" id="sent" role="status" data-text={uz ? "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi." : "Telegram is open. If the message box is empty, press START and paste: the text is copied."}></p>
+    <h1>{t.title}</h1>
+    <p>{t.lead}</p>
+    <form id="coffee" data-to={site.telegramBot} data-t={JSON.stringify({ months: months[lang], labels: t.labels, missing: t.missing, sent: t.sent, uz })}>
+      <label for="c-name">{t.name}<i aria-hidden="true">*</i></label><input id="c-name" name="name" autocomplete="name" placeholder={t.nameEx} required />
+      <label for="c-email">{t.email}<i aria-hidden="true">*</i></label><input id="c-email" name="email" type="email" autocomplete="email" placeholder={t.emailEx} required />
+      <label for="c-when">{t.when}<i aria-hidden="true">*</i></label><input id="c-when" name="when" placeholder={t.whenEx} readonly aria-describedby="when-err" />
+      <p class="err" id="when-err" role="alert"></p>
+      <div class="steps"><button type="button" id="step-date" aria-pressed="true">{t.step1}</button><span aria-hidden="true">→</span><button type="button" id="step-time" aria-pressed="false" disabled>{t.step2}</button></div>
+      <div class="picker" id="pick-date">
+        <div class="cal-top"><button type="button" id="cal-prev" aria-label={t.prev}><Icon name="left" /></button><strong id="cal-title" aria-live="polite"></strong><button type="button" id="cal-next" aria-label={t.next}><Icon name="right" /></button></div>
+        <div class="cal-week" aria-hidden="true">{t.days.map((d) => <span>{d}</span>)}</div>
+        <div class="cal-days" id="cal-days"></div>
+      </div>
+      <div class="picker" id="pick-time" hidden>
+        <strong>{t.times}</strong>
+        <div class="slots">{slots.map((s) => <button type="button" data-slot={s} aria-pressed="false">{s}</button>)}</div>
+        <button type="button" class="change" id="cal-back">← {t.back}</button>
+      </div>
+      <label for="c-place">{t.place}<i aria-hidden="true">*</i></label><input id="c-place" name="place" placeholder={t.placeEx} aria-describedby="place-hint" required />
+      <p class="under" id="place-hint">{t.placeHint}</p>
+      <label for="c-topic">{t.topic}<i aria-hidden="true">*</i></label><textarea id="c-topic" name="topic" rows="5" minlength="20" maxlength="600" placeholder={t.topicEx} aria-describedby="topic-hint" required></textarea>
+      <p class="under count"><span id="topic-hint">{t.limit}</span><span id="count" class="low">0/600</span></p>
+      <button class="btn" type="submit"><Icon name="telegram" size={18} />{t.send}</button>
+      <p class="hint" id="sent" role="status"></p>
       <p class="hint">Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </form>
   </section>
@@ -31,20 +68,98 @@ const uz = lang === "uz";
     document.addEventListener("astro:page-load", () => {
       const f = document.querySelector<HTMLFormElement>("#coffee");
       if (!f) return;
+      const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+      const t: { months: string[]; labels: string[]; missing: string; sent: string; uz: boolean } = JSON.parse(f.dataset.t!);
+      const two = (n: number) => String(n).padStart(2, "0");
+      const iso = (y: number, m: number, d: number) => `${y}-${two(m + 1)}-${two(d)}`;
+      // Meetings are in Tashkent (UTC+5, no daylight saving), whatever the visitor's clock says.
+      const now = new Date(Date.now() + 5 * 3600e3);
+      const today = now.toISOString().slice(0, 10);
+      const clock = now.toISOString().slice(11, 16);
+      const first = { y: now.getUTCFullYear(), m: now.getUTCMonth() };
+      let { y, m } = first;
+      let day = "";
+      let time = "";
+      const slots = [...f.querySelectorAll<HTMLButtonElement>("[data-slot]")];
+      const isPast = (s: string) => day === today && s <= clock;
+      const nice = (d: string) => {
+        const [yy, mm, dd] = d.split("-").map(Number);
+        return t.uz ? `${yy}-yil ${dd}-${t.months[mm - 1]}` : `${t.months[mm - 1]} ${dd}, ${yy}`;
+      };
+
+      const draw = () => {
+        el("cal-title").textContent = `${t.months[m][0].toUpperCase()}${t.months[m].slice(1)} ${y}`;
+        el<HTMLButtonElement>("cal-prev").disabled = y === first.y && m === first.m;
+        const blanks = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+        const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        el("cal-days").replaceChildren(...Array.from({ length: total }, (_, i) => {
+          const b = document.createElement("button");
+          const d = iso(y, m, i + 1);
+          b.type = "button";
+          b.textContent = String(i + 1);
+          b.dataset.day = d;
+          b.setAttribute("aria-label", nice(d));
+          b.setAttribute("aria-pressed", String(d === day));
+          b.disabled = d < today || (d === today && clock >= "20:00");
+          if (d === today) b.classList.add("today");
+          if (!i) b.style.gridColumnStart = String(blanks + 1);
+          return b;
+        }));
+      };
+      const step = (n: 1 | 2) => {
+        el("pick-date").hidden = n === 2;
+        el("pick-time").hidden = n === 1;
+        el("step-date").setAttribute("aria-pressed", String(n === 1));
+        el("step-time").setAttribute("aria-pressed", String(n === 2));
+      };
+      const show = () => {
+        el<HTMLInputElement>("c-when").value = day ? `${nice(day)}${time ? `, ${time}` : ""}` : "";
+        el<HTMLButtonElement>("step-time").disabled = !day;
+        for (const s of slots) { s.disabled = isPast(s.dataset.slot!); s.setAttribute("aria-pressed", String(s.dataset.slot === time)); }
+        if (day && time) el("when-err").textContent = "";
+      };
+      const move = (by: number) => { const d = new Date(Date.UTC(y, m + by, 1)); y = d.getUTCFullYear(); m = d.getUTCMonth(); draw(); };
+      const toDates = () => { step(1); draw(); el("cal-days").querySelector<HTMLElement>('[aria-pressed="true"], button:enabled')?.focus(); };
+
+      el("cal-prev").addEventListener("click", () => move(-1));
+      el("cal-next").addEventListener("click", () => move(1));
+      el("step-date").addEventListener("click", toDates);
+      el("cal-back").addEventListener("click", toDates);
+      el("step-time").addEventListener("click", () => step(2));
+      el("cal-days").addEventListener("click", (e) => {
+        const b = (e.target as Element).closest<HTMLElement>("[data-day]");
+        if (!b) return;
+        day = b.dataset.day!;
+        if (isPast(time)) time = "";
+        show(); draw(); step(2);
+        slots.find((s) => !s.disabled)?.focus({ preventScroll: true });
+      });
+      for (const s of slots) s.addEventListener("click", () => { time = s.dataset.slot!; show(); });
+
+      const topic = el<HTMLTextAreaElement>("c-topic");
+      const count = () => { el("count").textContent = `${topic.value.length}/600`; el("count").classList.toggle("low", topic.value.length < 20); };
+      topic.addEventListener("input", count);
+
       f.addEventListener("submit", (e) => {
         e.preventDefault();
+        if (!day || !time) {
+          el("when-err").textContent = t.missing;
+          el("c-when").scrollIntoView({ block: "center" });
+          el("c-when").focus({ preventScroll: true });
+          return;
+        }
         const d = new FormData(f);
-        const l: string[] = JSON.parse(f.dataset.labels!);
-        const text = [l[0], "", `${l[1]}: ${d.get("name")}`, `${l[2]}: ${String(d.get("when")).replace("T", " ")}`, `${l[3]}: ${d.get("topic")}`].join("\n");
+        const l = t.labels;
+        const text = [l[0], "", `${l[1]}: ${d.get("name")}`, `${l[2]}: ${d.get("email")}`, `${l[3]}: ${day} ${time}`, `${l[4]}: ${d.get("place")}`, `${l[5]}: ${d.get("topic")}`].join("\n");
         // A bot that was never started may ignore the draft, so the text is copied as well.
         navigator.clipboard?.writeText(text).catch(() => {});
         const url = `${f.dataset.to}?text=${encodeURIComponent(text)}`;
         const tab = window.open(url, "_blank");
         if (!tab) { location.href = url; return; }
         tab.opener = null;
-        const sent = document.getElementById("sent")!;
-        sent.textContent = sent.dataset.text!;
+        el("sent").textContent = t.sent;
       });
+      draw(); show(); count();
     });
   </script>
 </Base>

@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait.jpg";
+import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
 import Icon from "@/components/Icon.astro";
-import { journey, site, socials, stack } from "@/data/site";
+import { journey, site, stack } from "@/data/site";
 import { href, langPaths, type Lang } from "@/lib/i18n";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -24,7 +25,6 @@ const uz = lang === "uz";
     <h2>{uz ? "Nimalar bilan ishlayman" : "What I work with"}</h2>
     <dl>{stack.map((s) => <div><dt>{s.label[lang]}</dt><dd>{s.items}</dd></div>)}</dl>
     <p><a class="btn" href={site.resume} target="_blank" rel="noopener">{uz ? "Rezyumeni koʻrish" : "View my CV"}<Icon name="arrow" size={16} /></a></p>
-    <h2 class="center">{uz ? "Meni kuzating" : "Find me online"}</h2>
-    <ul class="socials">{socials.map((s) => <li><a class={s.id} href={s.href} aria-label={s.label}><Icon name={s.id} size={24} /></a></li>)}</ul>
+    <Follow lang={lang} />
   </section>
 </Base>

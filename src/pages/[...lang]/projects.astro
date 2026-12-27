@@ -1,4 +1,5 @@
 ---
+import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
 import Cover from "@/components/Cover.astro";
 import projects from "@/data/projects.json";
@@ -27,6 +28,7 @@ const count = (t: string) => projects.filter((p) => p.type === t).length;
         </a></li>
       ))}
     </ul>
+    <Follow lang={lang} />
   </section>
   <script>import "@/lib/filter";</script>
 </Base>

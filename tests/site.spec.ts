@@ -183,3 +183,24 @@ test("activity panel shows on desktop only", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 760 });
   await expect(page.locator(".panel")).toBeHidden();
 });
+
+test("coffee form opens Telegram with the message ready", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await context.route("https://t.me/**", (r) => r.fulfill({ body: "ok", contentType: "text/html" }));
+  await page.goto("/coffee");
+  await expect(page.locator("form .hint a")).toHaveAttribute("href", "mailto:faxriddinswe@gmail.com");
+  await page.setViewportSize({ width: 393, height: 660 });
+  await expect(page.locator(".mail")).toBeHidden();
+  await page.fill("#c-name", "Ali & Vali");
+  await page.fill("#c-when", "2027-01-05T15:30");
+  await page.fill("#c-topic", "Backend #1");
+  const popup = page.waitForEvent("popup");
+  await page.locator("form button").click();
+  const url = new URL((await popup).url());
+  expect(url.pathname).toBe("/faxriddin_askbot");
+  const text = "Qahva ustida suhbat\n\nIsm: Ali & Vali\nVaqt: 2027-01-05 15:30\nMavzu: Backend #1";
+  expect(url.searchParams.get("text")).toBe(text);
+  await expect(page.locator("#sent")).toBeVisible();
+  await page.bringToFront();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+});

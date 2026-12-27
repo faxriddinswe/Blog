@@ -285,3 +285,5 @@ time { white-space: nowrap; }
 .hero-social a, .hero-social a:hover { background: var(--b); color: #fff; }
 .hero-social .telegram { --b: #1b8fc9; } .hero-social .linkedin { --b: #0a66c2; } .hero-social .github { --b: #6e40c9; } .hero-social .medium { --b: #1a8917; }
 .hero-social .x { --b: var(--ink); } .hero-social .x, .hero-social .x:hover { color: var(--bg); }
+#sent:empty { display: none; }
+@media (max-width: 680px) { main:has(#coffee) ~ .mail { display: none; } }

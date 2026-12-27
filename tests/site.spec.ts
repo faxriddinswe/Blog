@@ -272,7 +272,7 @@ test("coffee form sends in one press when the bot is set up", async ({ page }) =
 test("site icons and the home screen manifest load", async ({ page, request }) => {
   await page.goto("/");
   const links = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').evaluateAll((l) => l.map((e) => e.getAttribute("href")!));
-  expect(links).toHaveLength(4);
+  expect(links).toHaveLength(5);
   const { icons } = await (await request.get("/site.webmanifest")).json();
   for (const url of [...links, ...icons.map((i: { src: string }) => i.src)]) expect((await request.get(url)).status(), url).toBe(200);
 });

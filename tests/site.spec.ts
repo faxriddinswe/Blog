@@ -5,6 +5,8 @@ const all = paths.flatMap((p) => [`/${p}`, p ? `/en/${p}` : "/en"]);
 
 for (const url of all)
   test(`page ${url}`, async ({ page }) => {
+    // The function runs on Vercel only; the local preview serves static files.
+    await page.route("**/api/coffee", (r) => r.fulfill({ json: { ready: false } }));
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("response", (r) => { if (r.status() >= 400 && r.url().includes("localhost")) errors.push(`${r.status()} ${r.url()}`); });
@@ -214,4 +216,34 @@ test("coffee form opens Telegram with the message ready", async ({ page, context
   await expect(page.locator("#sent")).toBeVisible();
   await page.bringToFront();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+});
+
+test("coffee form sends in one press when the bot is set up", async ({ page }) => {
+  let ok = false;
+  const posts: Record<string, string>[] = [];
+  await page.route("**/api/coffee", (r) => {
+    if (r.request().method() === "GET") return r.fulfill({ json: { ready: true } });
+    posts.push(r.request().postDataJSON());
+    return r.fulfill({ status: ok ? 200 : 502, json: {} });
+  });
+  await page.goto("/coffee");
+  await expect(page.locator("#send")).toHaveText("Taklifni yuborish");
+  await page.fill("#c-name", "Ali");
+  await page.fill("#c-email", "ali@example.com");
+  await page.fill("#c-place", "onlayn");
+  await page.fill("#c-topic", "Backend haqida maslahat kerak");
+  await page.locator("#cal-next").click();
+  await page.locator("#cal-days button").nth(4).click();
+  await page.locator('[data-slot="15:30"]').click();
+  await page.locator("form .btn").click();
+  await expect(page.locator("#sent a")).toHaveAttribute("href", /t\.me\/faxriddin_askbot\?text=/);
+  await expect(page.locator("#c-name")).toHaveValue("Ali");
+  ok = true;
+  await page.locator("form .btn").click();
+  await expect(page.locator("#sent")).toContainText("Yuborildi");
+  await expect(page.locator("#c-name")).toHaveValue("");
+  expect(page.context().pages()).toHaveLength(1);
+  expect(posts).toHaveLength(2);
+  expect(posts[1]).toMatchObject({ name: "Ali", email: "ali@example.com", place: "onlayn", website: "" });
+  expect(posts[1].when).toMatch(/^\d{4}-\d{2}-05 15:30$/);
 });

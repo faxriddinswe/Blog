@@ -13,3 +13,12 @@ pnpm test:e2e   # avval pnpm build
 - Maqola ichidagi rasmlar: `public/art/` yoki `src/assets/`.
 - Menyu, ijtimoiy tarmoqlar: `src/data/site.ts`.
 - Loyihalar, sertifikatlar, takliflar, maʼruzalar: `src/data/*.json`. Sanasi bor yozuvlar bosh sahifadagi faoliyat panelida oʻzi koʻrinadi; GitHub hissalari har build paytida yangilanadi.
+
+## Qahva formasi
+
+`api/coffee.ts` (Vercel funksiyasi) taklifni bot orqali Telegramga yuboradi. Vercel → Settings → Environment Variables:
+
+- `TELEGRAM_BOT_TOKEN`: @BotFather bergan token
+- `TELEGRAM_CHAT_ID`: xabar keladigan Telegram ID (oldin botga `/start` bosilgan boʻlishi kerak)
+
+Qoʻshgach, qayta deploy qiling. Ular boʻlmasa, forma Telegramni tayyor matn bilan ochadi.

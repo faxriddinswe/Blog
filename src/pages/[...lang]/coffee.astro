@@ -12,7 +12,7 @@ const t = uz
       name: "Ismingiz", nameEx: "Ali Valiyev", email: "Email manzilingiz", emailEx: "ali@example.com",
       when: "Qulay kun va vaqt", whenEx: "Kun va vaqtni tanlang", step1: "1. Kunni tanlang", step2: "2. Vaqtni tanlang", times: "Vaqtni tanlang (Toshkent vaqti)", back: "Kunni oʻzgartirish", prev: "Oldingi oy", next: "Keyingi oy", missing: "Kun va vaqtni tanlang.",
       place: "Uchrashuv joyi", placeEx: "https://maps.google.com/?q=Qahvaxona", placeHint: "Google Maps havolasi, manzil yoki “onlayn” deb yozing",
-      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "20–600 ta belgi", send: "Taklifni Telegramda yuborish",
+      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "20–600 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada javob beraman.", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
       sent: "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi.",
       days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Email", "Vaqt", "Joy", "Mavzu"],
     }
@@ -21,7 +21,7 @@ const t = uz
       name: "Your name", nameEx: "Jane Smith", email: "Email address", emailEx: "jane@example.com",
       when: "Date and time", whenEx: "Choose a date and time", step1: "1. Choose a date", step2: "2. Choose a time", times: "Choose a time (Tashkent time)", back: "Change date", prev: "Previous month", next: "Next month", missing: "Choose a date and time.",
       place: "Where to meet", placeEx: "https://maps.google.com/?q=Cafe", placeHint: "A Google Maps link, an address, or “online”",
-      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "20–600 characters", send: "Send the invitation on Telegram",
+      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "20–600 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will reply soon.", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
       sent: "Telegram is open. If the message box is empty, press START and paste: the text is copied.",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Email", "Time", "Place", "Topic"],
     };
@@ -39,7 +39,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
     </svg>
     <h1>{t.title}</h1>
     <p>{t.lead}</p>
-    <form id="coffee" data-to={site.telegramBot} data-t={JSON.stringify({ months: months[lang], labels: t.labels, missing: t.missing, sent: t.sent, uz })}>
+    <form id="coffee" data-to={site.telegramBot} data-t={JSON.stringify({ months: months[lang], labels: t.labels, missing: t.missing, sent: t.sent, direct: t.direct, sending: t.sending, done: t.done, failed: t.failed, open: t.open, uz })}>
       <label for="c-name">{t.name}<i aria-hidden="true">*</i></label><input id="c-name" name="name" autocomplete="name" placeholder={t.nameEx} required />
       <label for="c-email">{t.email}<i aria-hidden="true">*</i></label><input id="c-email" name="email" type="email" autocomplete="email" placeholder={t.emailEx} required />
       <label for="c-when">{t.when}<i aria-hidden="true">*</i></label><input id="c-when" name="when" placeholder={t.whenEx} readonly aria-describedby="when-err" />
@@ -59,7 +59,8 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       <p class="under" id="place-hint">{t.placeHint}</p>
       <label for="c-topic">{t.topic}<i aria-hidden="true">*</i></label><textarea id="c-topic" name="topic" rows="5" minlength="20" maxlength="600" placeholder={t.topicEx} aria-describedby="topic-hint" required></textarea>
       <p class="under count"><span id="topic-hint">{t.limit}</span><span id="count" class="low">0/600</span></p>
-      <button class="btn" type="submit"><Icon name="telegram" size={18} />{t.send}</button>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn" type="submit"><Icon name="telegram" size={18} /><span id="send">{t.send}</span></button>
       <p class="hint" id="sent" role="status"></p>
       <p class="hint">Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </form>
@@ -69,7 +70,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       const f = document.querySelector<HTMLFormElement>("#coffee");
       if (!f) return;
       const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-      const t: { months: string[]; labels: string[]; missing: string; sent: string; uz: boolean } = JSON.parse(f.dataset.t!);
+      const t: { months: string[]; labels: string[]; missing: string; sent: string; direct: string; sending: string; done: string; failed: string; open: string; uz: boolean } = JSON.parse(f.dataset.t!);
       const two = (n: number) => String(n).padStart(2, "0");
       const iso = (y: number, m: number, d: number) => `${y}-${two(m + 1)}-${two(d)}`;
       // Meetings are in Tashkent (UTC+5, no daylight saving), whatever the visitor's clock says.
@@ -140,8 +141,17 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       const count = () => { el("count").textContent = `${topic.value.length}/600`; el("count").classList.toggle("low", topic.value.length < 20); };
       topic.addEventListener("input", count);
 
-      f.addEventListener("submit", (e) => {
+      // One-press sending works once the bot is configured on the server; until then Telegram opens with the text.
+      let direct = false;
+      let busy = false;
+      fetch("/api/coffee").then((r) => (r.ok ? r.json() : null)).then((r) => {
+        direct = r?.ready === true;
+        if (direct) el("send").textContent = t.direct;
+      }).catch(() => {});
+
+      f.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (busy) return;
         if (!day || !time) {
           el("when-err").textContent = t.missing;
           el("c-when").scrollIntoView({ block: "center" });
@@ -151,9 +161,32 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
         const d = new FormData(f);
         const l = t.labels;
         const text = [l[0], "", `${l[1]}: ${d.get("name")}`, `${l[2]}: ${d.get("email")}`, `${l[3]}: ${day} ${time}`, `${l[4]}: ${d.get("place")}`, `${l[5]}: ${d.get("topic")}`].join("\n");
+        const url = `${f.dataset.to}?text=${encodeURIComponent(text)}`;
+        if (direct) {
+          busy = true;
+          el("send").textContent = t.sending;
+          el("sent").textContent = "";
+          const ok = await fetch("/api/coffee", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ ...Object.fromEntries(d), when: `${day} ${time}` }),
+          }).then((r) => r.ok, () => false);
+          busy = false;
+          el("send").textContent = t.direct;
+          if (ok) {
+            f.reset();
+            day = time = "";
+            step(1); draw(); show(); count();
+            el("sent").textContent = t.done;
+          } else {
+            const a = document.createElement("a");
+            Object.assign(a, { href: url, target: "_blank", rel: "noopener", textContent: t.open });
+            el("sent").replaceChildren(`${t.failed} `, a);
+          }
+          return;
+        }
         // A bot that was never started may ignore the draft, so the text is copied as well.
         navigator.clipboard?.writeText(text).catch(() => {});
-        const url = `${f.dataset.to}?text=${encodeURIComponent(text)}`;
         const tab = window.open(url, "_blank");
         if (!tab) { location.href = url; return; }
         tab.opener = null;

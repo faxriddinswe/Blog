@@ -33,7 +33,7 @@ export const stack: { label: L10n; items: string }[] = [
 ];
 
 export const journey: { title: L10n; date: L10n }[] = [
-  { title: { uz: "Software Engineer", en: "Software Engineer" }, date: { uz: "2026-yil oktabrdan", en: "Since October 2026" } },
+  { title: { uz: "Forward Deployed Engineer", en: "Forward Deployed Engineer" }, date: { uz: "2026-yil oktabrdan", en: "Since October 2026" } },
   { title: { uz: "PDP University, Software Engineering", en: "PDP University, BSc Software Engineering" }, date: { uz: "2025–2029", en: "2025–2029" } },
   { title: { uz: "Frilans va masofaviy backend ishlar", en: "Freelance and remote backend work" }, date: { uz: "2024-yildan", en: "Since 2024" } },
 ];

@@ -10,7 +10,7 @@ import { href, type Lang } from "@/lib/i18n";
 interface Props { lang: Lang; path?: string; title?: string; description?: string; article?: boolean }
 const { lang, path = "", title, description, article = false } = Astro.props;
 const uz = lang === "uz";
-const full = title ? `${title} | ${site.name}` : `${site.name}, Software Engineer`;
+const full = title ? `${title} | ${site.name}` : `${site.name}, Forward Deployed Engineer`;
 const desc = description ?? (uz
   ? "Faxriddin Baxtiyorovning shaxsiy sayti: backend, Telegram botlar va AI agentlar haqida maqolalar va loyihalar."
   : "Personal site of Faxriddin Baxtiyorov: writing and projects about backend, Telegram bots and AI agents.");

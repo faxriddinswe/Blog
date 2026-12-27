@@ -3,6 +3,7 @@ title: "How AI is affecting the way we think"
 description: "AI is a tool that makes work easier. Don't hand your thinking over to it."
 date: 2026-09-09T04:49:50+00:00
 cover: ai-thinking
+category: thoughts
 ---
 
 In [this post](https://lnkd.in/g7xwBxRj), a former employee of OpenAI and Anthropic highlights that AI (artificial intelligence) poses a major threat to humanity.

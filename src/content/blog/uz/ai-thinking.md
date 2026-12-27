@@ -3,6 +3,7 @@ title: "AI inson tafakkuriga qanday taʼsir qilmoqda"
 description: "AI ishni osonlashtiradigan vosita. Fikrlashni unga topshirib qoʻymang."
 date: 2026-09-09T04:49:50+00:00
 cover: ai-thinking
+category: thoughts
 ---
 
 [Bu postda](https://lnkd.in/g7xwBxRj) OpenAI va Anthropic kompaniyasida ishlagan odam AI, yaʼni sunʼiy intellekt insoniyatga katta xavf ekanligini taʼkidlamoqda.

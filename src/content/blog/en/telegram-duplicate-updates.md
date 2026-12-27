@@ -3,6 +3,7 @@ title: "Telegram Bot Handling Messages Twice? Fixing Duplicate Updates and Race 
 description: "Why a bot replies twice in production, and how to stop duplicate updates and lost writes."
 date: 2026-12-01T11:37:51+00:00
 cover: telegram
+category: code
 ---
 
 ## The problem

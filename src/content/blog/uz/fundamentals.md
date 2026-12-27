@@ -3,6 +3,7 @@ title: "AI davrida fundamental bilimlar nega muhim"
 description: "Kod yozish endi asosiy jihat emas. CS, Software Engineering va IT boʻyicha nimalarni oʻrganish kerak."
 date: 2026-07-25T09:44:29+00:00
 cover: fundamentals
+category: code
 ---
 
 Hozirgi AI davrida koʻproq kod yozish muhim jihat boʻlmay qoldi. Katta tajribali dasturchilardan "hozirgi zamonda fundamental bilimlarni koʻproq oʻrganish kerak, ana shunda yaxshi mutaxassis boʻlasiz" degan maslahat olganman.

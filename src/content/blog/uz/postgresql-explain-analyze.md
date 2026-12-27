@@ -3,6 +3,7 @@ title: "PostgreSQL soʻrovi sekinmi? EXPLAIN ANALYZEʼni oʻqing va toʻgʻri in
 description: "Avval soʻrov rejasini oʻqing, keyin soʻrovga mos bitta indeks qoʻshing."
 date: 2026-12-01T11:36:39+00:00
 cover: postgres
+category: code
 ---
 
 ## Muammo

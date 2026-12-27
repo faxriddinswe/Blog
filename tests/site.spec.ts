@@ -52,7 +52,7 @@ test("interactions", async ({ page }) => {
 test("every article is on this site, in both languages, with an image inside", async ({ page }) => {
   for (const [list, prefix] of [["/blog", "/blog/"], ["/en/blog", "/en/blog/"]]) {
     await page.goto(list);
-    const hrefs = await page.locator(".card, .rows a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
+    const hrefs = await page.locator(".rows a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
     expect(hrefs).toHaveLength(12);
     for (const h of hrefs) {
       expect(h.startsWith(prefix), h).toBe(true);
@@ -273,4 +273,19 @@ test("site icons and the home screen manifest load", async ({ page, request }) =
   expect(links).toHaveLength(4);
   const { icons } = await (await request.get("/site.webmanifest")).json();
   for (const url of [...links, ...icons.map((i: { src: string }) => i.src)]) expect((await request.get(url)).status(), url).toBe(200);
+});
+
+test("blog sections filter the article list in both languages", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 700 });
+  for (const [url, sections] of [["/blog", { "Dasturlash": 7, "Shaxsiy rivojlanish": 3, "Fikrlarim": 2, "Barchasi": 12 }], ["/en/blog", { "Programming": 7, "Personal growth": 3, "My thoughts": 2, "All": 12 }]] as const) {
+    await page.goto(url);
+    await expect(page.locator(".rows li:visible")).toHaveCount(12);
+    for (const [name, count] of Object.entries(sections)) {
+      const button = page.getByRole("button", { name, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".rows li:visible"), name).toHaveCount(count);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
 });

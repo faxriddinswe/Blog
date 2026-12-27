@@ -3,7 +3,15 @@ import certificates from "@/data/certificates.json";
 import offers from "@/data/offers.json";
 import { href, type L10n, type Lang } from "./i18n";
 
-export interface Item { title: string; description: string; url: string; date: string; cover: string }
+export interface Item { title: string; description: string; url: string; date: string; cover: string; category: Category }
+
+/** Blog sections, in the order they are shown. */
+export const categories = {
+  code: { uz: "Dasturlash", en: "Programming" },
+  growth: { uz: "Shaxsiy rivojlanish", en: "Personal growth" },
+  thoughts: { uz: "Fikrlarim", en: "My thoughts" },
+} satisfies Record<string, L10n>;
+export type Category = keyof typeof categories;
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -15,7 +23,7 @@ export async function getPosts(lang: Lang) {
 
 export async function getItems(lang: Lang): Promise<Item[]> {
   return (await getPosts(lang)).map(({ entry: { data }, slug }) => ({
-    title: data.title, description: data.description, url: href(lang, `blog/${slug}`), date: day(data.date), cover: data.cover,
+    title: data.title, description: data.description, url: href(lang, `blog/${slug}`), date: day(data.date), cover: data.cover, category: data.category,
   }));
 }
 

@@ -4,12 +4,11 @@ import Cover from "@/components/Cover.astro";
 import Support from "@/components/Support.astro";
 import Icon from "@/components/Icon.astro";
 import { formatDate, langPaths, type Lang } from "@/lib/i18n";
-import { getItems } from "@/lib/posts";
+import { categories, getItems } from "@/lib/posts";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const items = await getItems(lang);
 const recent = items.slice(0, 4);
-const rest = items.slice(4);
 const uz = lang === "uz";
 ---
 <Base lang={lang} path="blog" title="Blog">
@@ -35,16 +34,20 @@ const uz = lang === "uz";
       ))}
     </div>
   </section>
-  <section class="col rest">
-    <h2 class="h-sm">{uz ? "Barchasi" : "Everything else"}</h2>
+  <section class="col rest" aria-label={uz ? "Barcha maqolalar" : "All articles"}>
+    <div class="filters" data-filters role="group" aria-label={uz ? "Boʻlimlar" : "Sections"}>
+      <button type="button" aria-pressed="true" data-f="">{uz ? "Barchasi" : "All"}</button>
+      {Object.entries(categories).map(([id, name]) => <button type="button" aria-pressed="false" data-f={id}>{name[lang]}</button>)}
+    </div>
     <ul class="rows">
-      {rest.map((p) => (
-        <li><a href={p.url}><span>{p.title}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
+      {items.map((p) => (
+        <li data-k={p.category}><a href={p.url}><span>{p.title}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
       ))}
     </ul>
   </section>
   <Support lang={lang} />
   <script>
+    import "@/lib/filter";
     document.addEventListener("astro:page-load", () => {
       const cards = [...document.querySelectorAll<HTMLElement>(".card")];
       const details = [...document.querySelectorAll<HTMLElement>(".detail")];

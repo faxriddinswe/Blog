@@ -3,6 +3,7 @@ title: "Consume less. Create more."
 description: "Why creating does you more good than consuming."
 date: 2026-07-29T14:07:14+00:00
 cover: consume-less
+category: growth
 ---
 
 Big corporations use marketing to convince us that solving every problem means buying more of their products.

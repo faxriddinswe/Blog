@@ -3,6 +3,7 @@ title: "Why async def Doesn't Make Your FastAPI App Fast: Fixing a Blocked Event
 description: "One blocking call can make every other request wait. Three ways to free the event loop."
 date: 2026-12-01T11:35:11+00:00
 cover: eventloop
+category: code
 ---
 
 ## The problem

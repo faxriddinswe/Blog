@@ -3,6 +3,7 @@ title: "Kamroq isteʼmol qiling. Koʻproq yarating."
 description: "Nega yaratish isteʼmol qilishdan foydaliroq."
 date: 2026-07-29T14:07:14+00:00
 cover: consume-less
+category: growth
 ---
 
 Katta korporatsiyalar marketingdan foydalanib, barcha muammolarimizni hal qilish ularning koʻproq narsalarini sotib olish bilan bogʻliq deb oʻylashadi.

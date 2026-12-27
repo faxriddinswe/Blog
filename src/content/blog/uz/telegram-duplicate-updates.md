@@ -3,6 +3,7 @@ title: "Telegram bot xabarni ikki marta qayta ishlayaptimi? Takroriy update va r
 description: "Nega bot productionʼda ikki marta javob beradi va takroriy update hamda yoʻqolgan yozuvlarni qanday toʻxtatish mumkin."
 date: 2026-12-01T11:37:51+00:00
 cover: telegram
+category: code
 ---
 
 ## Muammo

@@ -3,6 +3,7 @@ title: "5 JWT Authentication Mistakes That Quietly Break Your API Security"
 description: "Five mistakes that pass every test and still leave an API open."
 date: 2026-12-01T11:33:15+00:00
 cover: jwt
+category: code
 ---
 
 ## The problem

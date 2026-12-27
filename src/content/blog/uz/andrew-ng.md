@@ -3,6 +3,7 @@ title: "Andrew Ng: AI haqida vahimaga berilmang"
 description: "Andrew Ng suhbatlaridan olgan xulosalarim: ish, taʼlim, dasturchilar va AIʼning chegaralari."
 date: 2026-09-05T14:47:04+00:00
 cover: andrew-ng
+category: thoughts
 ---
 
 AI va MLʼdagi TOP professorlardan hisoblangan Andrew Ng koʻpgina narsalarni overhype hisoblayapti. AI haqida vahima qilmanglar, deyapti. Quyida uning suhbatlaridan qilgan xulosalarim.

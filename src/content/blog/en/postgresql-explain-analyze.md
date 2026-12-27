@@ -3,6 +3,7 @@ title: "Slow PostgreSQL Query? Read EXPLAIN ANALYZE and Add the Right Index"
 description: "Read the query plan first, then add the one index that matches the query."
 date: 2026-12-01T11:36:39+00:00
 cover: postgres
+category: code
 ---
 
 ## The problem

@@ -3,6 +3,7 @@ title: "FastAPI va SQLAlchemyʼda N+1 soʻrovlar: qanday topish va tuzatish"
 description: "N+1 soʻrovlarni qanday payqash va bogʻlangan maʼlumotlarni birdaniga yuklash."
 date: 2026-12-01T11:30:44+00:00
 cover: nplus1
+category: code
 ---
 
 ## Muammo

@@ -3,6 +3,7 @@ title: "Nega async def FastAPIʼni tezlashtirmaydi: bloklangan event loopʼni tu
 description: "Bitta bloklovchi chaqiruv boshqa hamma soʻrovni kuttiradi. Event loopʼni boʻshatishning uch yoʻli."
 date: 2026-12-01T11:35:11+00:00
 cover: eventloop
+category: code
 ---
 
 ## Muammo

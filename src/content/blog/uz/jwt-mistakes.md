@@ -3,6 +3,7 @@ title: "API xavfsizligini sezdirmay buzadigan 5 ta JWT xatosi"
 description: "Hamma testdan oʻtadigan, lekin APIʼni ochiq qoldiradigan beshta xato."
 date: 2026-12-01T11:33:15+00:00
 cover: jwt
+category: code
 ---
 
 ## Muammo

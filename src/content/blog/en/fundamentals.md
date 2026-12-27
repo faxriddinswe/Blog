@@ -3,6 +3,7 @@ title: "Why fundamentals matter in the AI era"
 description: "Writing more code is no longer the point. What to learn in CS, software engineering and IT."
 date: 2026-07-25T09:44:29+00:00
 cover: fundamentals
+category: code
 ---
 
 In the AI era, writing more code is no longer what matters. Very experienced developers have advised me to spend more time on fundamentals these days, because that is what makes you a good specialist.

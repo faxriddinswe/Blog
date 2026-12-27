@@ -3,6 +3,7 @@ title: "N+1 Queries in FastAPI and SQLAlchemy: How to Spot Them and Fix Them"
 description: "How to spot N+1 queries in FastAPI and SQLAlchemy, and load relationships in bulk."
 date: 2026-12-01T11:30:44+00:00
 cover: nplus1
+category: code
 ---
 
 ## The problem

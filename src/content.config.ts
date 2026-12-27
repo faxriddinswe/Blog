@@ -12,6 +12,8 @@ export const collections = {
       date: z.coerce.date(),
       /** src/assets/covers/<cover>.jpg or public/covers/<cover>.svg */
       cover: z.string(),
+      /** Blog section; names are in src/lib/posts.ts */
+      category: z.enum(["code", "growth", "thoughts"]),
     }),
   }),
 };

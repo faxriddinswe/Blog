@@ -3,6 +3,7 @@ title: "Andrew Ng: don't panic about AI"
 description: "My takeaways from Andrew Ng's talks: jobs, education, developers and the limits of AI."
 date: 2026-09-05T14:47:04+00:00
 cover: andrew-ng
+category: thoughts
 ---
 
 Andrew Ng, one of the top professors in AI and ML, thinks a lot of it is overhyped. Don't panic about AI, he says. Here are the conclusions I drew from his talks.

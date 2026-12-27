@@ -89,14 +89,12 @@ test("certificate images load and enlarge", async ({ page }) => {
   await expect(page.locator("#zoom")).toBeHidden();
 });
 
-test("home has blog and resume buttons and no brand text", async ({ page, request }) => {
+test("home has blog and resume buttons and the brand", async ({ page, request }) => {
   await page.goto("/");
-  await expect(page.locator(".brand")).toHaveCount(0);
+  await expect(page.locator(".brand")).toHaveText("Dasturchi kundaligi");
   await expect(page.locator(".hero-btns a").first()).toHaveAttribute("href", "/blog");
   const resume = page.getByRole("link", { name: "Resume" });
   await expect(resume).toHaveAttribute("target", "_blank");
   const pdf = await request.get((await resume.getAttribute("href"))!);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
-  await page.goto("/blog");
-  await expect(page.locator(".brand")).toBeVisible();
 });

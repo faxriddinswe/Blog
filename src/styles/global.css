@@ -224,3 +224,7 @@ time { white-space: nowrap; }
 @media (max-width: 680px) { #envelope svg { width: 72px; height: 53px; } }
 @media (max-width: 400px) { .top nav > a, .more > button { padding-inline: 8px; } .top .langs a { padding-inline: 8px; } }
 @media (max-width: 520px) { .certs .pic { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.brand { white-space: nowrap; }
+@media (max-width: 520px) { .brand { white-space: normal; width: min-content; font-size: 18px; line-height: 21px; } }
+.btn svg { flex: none; }
+@media (max-width: 400px) { .hero-btns .btn { padding-inline: 8px; gap: 7px; font-size: 16px; } }

@@ -33,7 +33,7 @@ const labels = cells
   .map((c) => ({ col: c.col, name: months[lang][c.month - 1].slice(0, 3) }))
   .filter((l, i, all) => l.col <= weeks - 2 && (!all[i + 1] || all[i + 1].col - l.col > 2));
 ---
-<Base lang={lang} home>
+<Base lang={lang}>
   <section class="hero col">
     <div class="hero-text">
       <h1>{site.name}</h1>

@@ -117,7 +117,7 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 .detail p { color: var(--soft); font-size: 19px; margin-bottom: 24px; }
 .rest { padding-top: 109px; }
 .rows { margin-top: 40px; }
-.rows a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); font-weight: 500; color: var(--soft); }
+.rows a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); font-weight: 500; color: var(--ink); }
 .rows a:hover span { color: var(--accent); }
 .rows time { flex: none; font-size: 18px; font-weight: 400; color: var(--soft); }
 

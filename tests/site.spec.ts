@@ -282,6 +282,8 @@ test("blog sections filter the article list in both languages", async ({ page })
   for (const [url, sections] of [["/blog", { "Dasturlash": 7, "Shaxsiy rivojlanish": 3, "Fikrlarim": 2, "Barchasi": 12 }], ["/en/blog", { "Programming": 7, "Personal growth": 3, "My thoughts": 2, "All": 12 }]] as const) {
     await page.goto(url);
     await expect(page.locator(".rows li:visible")).toHaveCount(12);
+    const [title, date] = await page.locator(".rows li").last().evaluate((li) => ["span", "time"].map((s) => getComputedStyle(li.querySelector(s)!).color));
+    expect(title, "title stands out from the date").not.toBe(date);
     for (const [name, count] of Object.entries(sections)) {
       const button = page.getByRole("button", { name, exact: true });
       await button.click();

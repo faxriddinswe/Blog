@@ -12,7 +12,7 @@ const t = uz
       name: "Ismingiz", nameEx: "Ali Valiyev", email: "Email manzilingiz", emailEx: "ali@example.com",
       when: "Qulay kun va vaqt", whenEx: "Kun va vaqtni tanlang", step1: "1. Kunni tanlang", step2: "2. Vaqtni tanlang", times: "Vaqtni tanlang (Toshkent vaqti)", back: "Kunni oʻzgartirish", prev: "Oldingi oy", next: "Keyingi oy", missing: "Kun va vaqtni tanlang.",
       place: "Uchrashuv joyi", placeEx: "https://maps.google.com/?q=Qahvaxona", placeHint: "Google Maps havolasi, manzil yoki “onlayn” deb yozing",
-      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "20–600 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada javob beraman.", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
+      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "1–500 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada javob beraman.", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
       sent: "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi.",
       days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Email", "Vaqt", "Joy", "Mavzu"],
     }
@@ -21,7 +21,7 @@ const t = uz
       name: "Your name", nameEx: "Jane Smith", email: "Email address", emailEx: "jane@example.com",
       when: "Date and time", whenEx: "Choose a date and time", step1: "1. Choose a date", step2: "2. Choose a time", times: "Choose a time (Tashkent time)", back: "Change date", prev: "Previous month", next: "Next month", missing: "Choose a date and time.",
       place: "Where to meet", placeEx: "https://maps.google.com/?q=Cafe", placeHint: "A Google Maps link, an address, or “online”",
-      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "20–600 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will reply soon.", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
+      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "1–500 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will reply soon.", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
       sent: "Telegram is open. If the message box is empty, press START and paste: the text is copied.",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Email", "Time", "Place", "Topic"],
     };
@@ -57,8 +57,8 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       </div>
       <label for="c-place">{t.place}<i aria-hidden="true">*</i></label><input id="c-place" name="place" placeholder={t.placeEx} aria-describedby="place-hint" required />
       <p class="under" id="place-hint">{t.placeHint}</p>
-      <label for="c-topic">{t.topic}<i aria-hidden="true">*</i></label><textarea id="c-topic" name="topic" rows="5" minlength="20" maxlength="600" placeholder={t.topicEx} aria-describedby="topic-hint" required></textarea>
-      <p class="under count"><span id="topic-hint">{t.limit}</span><span id="count" class="low">0/600</span></p>
+      <label for="c-topic">{t.topic}<i aria-hidden="true">*</i></label><textarea id="c-topic" name="topic" rows="5" maxlength="500" placeholder={t.topicEx} aria-describedby="topic-hint" required></textarea>
+      <p class="under count"><span id="topic-hint">{t.limit}</span><span id="count" class="low">0/500</span></p>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <button class="btn" type="submit"><Icon name="telegram" size={18} /><span id="send">{t.send}</span></button>
       <p class="hint" id="sent" role="status"></p>
@@ -138,7 +138,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       for (const s of slots) s.addEventListener("click", () => { time = s.dataset.slot!; show(); });
 
       const topic = el<HTMLTextAreaElement>("c-topic");
-      const count = () => { el("count").textContent = `${topic.value.length}/600`; el("count").classList.toggle("low", topic.value.length < 20); };
+      const count = () => { el("count").textContent = `${topic.value.length}/500`; el("count").classList.toggle("low", !topic.value.trim()); };
       topic.addEventListener("input", count);
 
       // One-press sending works once the bot is configured on the server; until then Telegram opens with the text.

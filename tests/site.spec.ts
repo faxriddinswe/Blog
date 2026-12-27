@@ -197,7 +197,7 @@ test("coffee form opens Telegram with the message ready", async ({ page, context
   await page.fill("#c-email", "ali@example.com");
   await page.fill("#c-place", "onlayn");
   await page.fill("#c-topic", "Backend #1 haqida maslahat kerak");
-  await expect(page.locator("#count")).toHaveText("32/600");
+  await expect(page.locator("#count")).toHaveText("32/500");
   await page.locator("form .btn").click();
   await expect(page.locator("#when-err")).not.toBeEmpty();
   await page.locator("#cal-next").click();

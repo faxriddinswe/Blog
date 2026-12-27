@@ -22,12 +22,13 @@ test("sends a valid invitation to the owner", async () => {
   expect(await GET().json()).toEqual({ ready: true });
   expect((await ask(good, { "x-forwarded-for": "1.1.1.1" })).status).toBe(200);
   expect(calls).toHaveLength(1);
+  expect((await ask({ ...good, topic: "a" }, { "x-forwarded-for": "4.4.4.4" })).status).toBe(200);
   expect(calls[0].body.chat_id).toBe("42");
   for (const part of ["Ali <b>", "ali@example.com", "2027-01-05 15:30", "onlayn", good.topic]) expect(calls[0].body.text).toContain(part);
 });
 
 test("refuses bad input, other sites, bots and floods", async () => {
-  for (const [k, v] of [["name", " "], ["email", "x"], ["when", "ertaga"], ["place", ""], ["topic", "qisqa"], ["topic", "a".repeat(701)], ["name", 5]]) expect((await ask({ ...good, [k as string]: v })).status, String(k)).toBe(400);
+  for (const [k, v] of [["name", " "], ["email", "x"], ["when", "ertaga"], ["place", ""], ["topic", " "], ["topic", "a".repeat(601)], ["name", 5]]) expect((await ask({ ...good, [k as string]: v })).status, String(k)).toBe(400);
   expect((await ask("{oops")).status).toBe(400);
   expect((await ask("null")).status).toBe(400);
   expect((await ask("x".repeat(9000))).status).toBe(413);

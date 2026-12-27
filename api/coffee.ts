@@ -22,7 +22,7 @@ const rules: Record<string, (v: string) => boolean> = {
   email: (v) => v.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
   when: (v) => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(v),
   place: (v) => v.length >= 1 && v.length <= 300,
-  topic: (v) => v.length >= 20 && v.length <= 700,
+  topic: (v) => v.length >= 1 && v.length <= 600,
 };
 
 /** Tells the page whether direct sending is set up. Never reveals the values. */

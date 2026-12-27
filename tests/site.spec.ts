@@ -96,6 +96,9 @@ test("home has blog and resume buttons and the brand", async ({ page, request })
   await expect(page.locator(".brand")).toHaveText("Dasturchi kundaligi");
   await expect(page.locator(".top nav").getByText("Blog", { exact: true })).toHaveCount(0);
   await expect(page.locator(".hero-btns a").first()).toHaveAttribute("href", "/blog");
+  await expect(page.locator(".roles")).toHaveText("Forward Deployed Engineer");
+  const color = (sel: string) => page.locator(sel).evaluate((e) => getComputedStyle(e).color);
+  expect(await color(".role-text")).toBe(await color(".about-line"));
   const resume = page.getByRole("link", { name: "Resume" });
   await expect(resume).toHaveAttribute("target", "_blank");
   const pdf = await request.get((await resume.getAttribute("href"))!);

@@ -9,7 +9,7 @@ const ask = (body: unknown, headers: Record<string, string> = {}) =>
 
 test.describe.configure({ mode: "serial" });
 const realFetch = globalThis.fetch;
-let calls: { url: string; body: { chat_id: string; text: string } }[] = [];
+let calls: { url: string; body: { chat_id: string; text: string; parse_mode?: string } }[] = [];
 let status = 200;
 test.beforeEach(() => {
   calls = []; status = 200;
@@ -24,11 +24,12 @@ test("sends a valid invitation to the owner", async () => {
   expect(calls).toHaveLength(1);
   expect((await ask({ ...good, topic: "a" }, { "x-forwarded-for": "4.4.4.4" })).status).toBe(200);
   expect(calls[0].body.chat_id).toBe("42");
-  for (const part of ["Ali <b>", "ali@example.com", "2027-01-05 15:30", "onlayn", good.topic]) expect(calls[0].body.text).toContain(part);
+  expect(calls[0].body.parse_mode).toBe("HTML");
+  expect(calls[0].body.text).toBe("☕ <b>Yangi qahva taklifi!</b>\n\n👤 <b>Ism:</b> Ali &lt;b&gt;\n📧 <b>Email:</b> ali@example.com\n\n📅 <b>Kun:</b> 2027-yil 5-yanvar, seshanba\n🕒 <b>Vaqt:</b> 15:30 (Toshkent)\n📍 <b>Joy:</b> onlayn\n\n💬 <b>Mavzu:</b>\n<blockquote>Backend haqida maslahat kerak</blockquote>");
 });
 
 test("refuses bad input, other sites, bots and floods", async () => {
-  for (const [k, v] of [["name", " "], ["email", "x"], ["when", "ertaga"], ["place", ""], ["topic", " "], ["topic", "a".repeat(601)], ["name", 5]]) expect((await ask({ ...good, [k as string]: v })).status, String(k)).toBe(400);
+  for (const [k, v] of [["name", " "], ["email", "x"], ["when", "ertaga"], ["when", "2027-13-05 15:30"], ["when", "2027-01-05 25:30"], ["place", ""], ["topic", " "], ["topic", "a".repeat(601)], ["name", 5]]) expect((await ask({ ...good, [k as string]: v })).status, String(k)).toBe(400);
   expect((await ask("{oops")).status).toBe(400);
   expect((await ask("null")).status).toBe(400);
   expect((await ask("x".repeat(9000))).status).toBe(413);
@@ -48,4 +49,13 @@ test("reports a Telegram failure and a missing setup without leaking the token",
   delete process.env.TELEGRAM_BOT_TOKEN;
   expect(await GET().json()).toEqual({ ready: false });
   expect((await ask(good)).status).toBe(503);
+});
+
+test("falls back to plain text when Telegram rejects the formatting", async () => {
+  status = 400;
+  expect((await ask(good, { "x-forwarded-for": "5.5.5.5" })).status).toBe(502);
+  expect(calls).toHaveLength(2);
+  expect(calls[1].body.parse_mode).toBeUndefined();
+  expect(calls[1].body.text).toContain("👤 Ism: Ali <b>");
+  expect(calls[1].body.text).not.toContain("blockquote");
 });

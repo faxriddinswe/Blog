@@ -20,9 +20,33 @@ const tooMany = (ip: string) => {
 const rules: Record<string, (v: string) => boolean> = {
   name: (v) => v.length >= 1 && v.length <= 100,
   email: (v) => v.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
-  when: (v) => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(v),
+  when: (v) => /^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/.test(v) && !Number.isNaN(Date.parse(`${v.slice(0, 10)}T00:00Z`)),
   place: (v) => v.length >= 1 && v.length <= 300,
   topic: (v) => v.length >= 1 && v.length <= 600,
+};
+
+const months = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+const weekdays = ["yakshanba", "dushanba", "seshanba", "chorshanba", "payshanba", "juma", "shanba"];
+
+const message = (v: Record<string, string>, html: boolean) => {
+  const safe = (s: string) => (html ? s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") : s);
+  const bold = (s: string) => (html ? `<b>${s}</b>` : s);
+  const [day, time] = v.when.split(" ");
+  const [y, m, d] = day.split("-").map(Number);
+  const topic = safe(v.topic.replace(/\r\n/g, "\n"));
+  return [
+    `☕ ${bold("Yangi qahva taklifi!")}`,
+    "",
+    `👤 ${bold("Ism:")} ${safe(v.name)}`,
+    `📧 ${bold("Email:")} ${safe(v.email)}`,
+    "",
+    `📅 ${bold("Kun:")} ${y}-yil ${d}-${months[m - 1]}, ${weekdays[new Date(`${day}T00:00Z`).getUTCDay()]}`,
+    `🕒 ${bold("Vaqt:")} ${time} (Toshkent)`,
+    `📍 ${bold("Joy:")} ${safe(v.place)}`,
+    "",
+    `💬 ${bold("Mavzu:")}`,
+    html ? `<blockquote>${topic}</blockquote>` : topic,
+  ].join("\n");
 };
 
 /** Tells the page whether direct sending is set up. Never reveals the values. */
@@ -53,14 +77,16 @@ export async function POST(request: Request) {
   }
   if (tooMany(request.headers.get("x-forwarded-for")?.split(",")[0] ?? "")) return reply(429, { error: "slow down" });
 
-  const text = `☕ Qahva taklifi\n\nIsm: ${v.name}\nEmail: ${v.email}\nVaqt: ${v.when} (Toshkent)\nJoy: ${v.place}\n\n${v.topic}`;
-  try {
-    const sent = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const send = (text: string, extra: object = {}) =>
+    fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text, link_preview_options: { is_disabled: true } }),
+      body: JSON.stringify({ chat_id: chat, text, link_preview_options: { is_disabled: true }, ...extra }),
       signal: AbortSignal.timeout(8000),
     });
+  try {
+    let sent = await send(message(v, true), { parse_mode: "HTML" });
+    if (sent.status === 400) sent = await send(message(v, false)); // formatting must never cost an invitation
     if (sent.ok) return reply(200, { ok: true });
     console.error("Telegram refused the message:", sent.status);
   } catch {

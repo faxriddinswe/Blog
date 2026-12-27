@@ -160,7 +160,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
         }
         const d = new FormData(f);
         const l = t.labels;
-        const text = [l[0], "", `${l[1]}: ${d.get("name")}`, `${l[2]}: ${d.get("email")}`, `${l[3]}: ${day} ${time}`, `${l[4]}: ${d.get("place")}`, `${l[5]}: ${d.get("topic")}`].join("\n");
+        const text = [`☕ ${l[0]}`, "", `👤 ${l[1]}: ${d.get("name")}`, `📧 ${l[2]}: ${d.get("email")}`, `📅 ${l[3]}: ${nice(day)}, ${time}`, `📍 ${l[4]}: ${d.get("place")}`, "", `💬 ${l[5]}: ${d.get("topic")}`].join("\n");
         const url = `${f.dataset.to}?text=${encodeURIComponent(text)}`;
         if (direct) {
           busy = true;

@@ -206,12 +206,12 @@ test("coffee form opens Telegram with the message ready", async ({ page, context
   await page.locator('[data-slot="15:30"]').click();
   await expect(page.locator("#c-when")).toHaveValue(/5-.*15:30/);
   await expect(page.locator("#when-err")).toBeEmpty();
-  const day = await page.locator("#cal-days [aria-pressed=true]").getAttribute("data-day");
+
   const popup = page.waitForEvent("popup");
   await page.locator("form .btn").click();
   const url = new URL((await popup).url());
   expect(url.pathname).toBe("/faxriddin_askbot");
-  const text = `Qahva ustida suhbat\n\nIsm: Ali & Vali\nEmail: ali@example.com\nVaqt: ${day} 15:30\nJoy: onlayn\nMavzu: Backend #1 haqida maslahat kerak`;
+  const text = `☕ Qahva ustida suhbat\n\n👤 Ism: Ali & Vali\n📧 Email: ali@example.com\n📅 Vaqt: ${await page.locator("#c-when").inputValue()}\n📍 Joy: onlayn\n\n💬 Mavzu: Backend #1 haqida maslahat kerak`;
   expect(url.searchParams.get("text")).toBe(text);
   await expect(page.locator("#sent")).toBeVisible();
   await page.bringToFront();

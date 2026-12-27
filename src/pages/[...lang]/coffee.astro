@@ -9,21 +9,21 @@ const uz = lang === "uz";
 const t = uz
   ? {
       title: "Qahva ustida suhbat", lead: "Bir piyola qahva ustida gaplashsak, xursand boʻlaman. Gʻoya, loyiha, karyera yoki shunchaki tanishuv: vaqt va joyni tanlang, taklifingiz Telegramda menga yetib keladi.",
-      name: "Ismingiz", nameEx: "Ali Valiyev", email: "Email manzilingiz", emailEx: "ali@example.com",
+      name: "Ismingiz", nameEx: "Ali Valiyev", contact: "Telefon raqam yoki Telegram username", contactEx: "+998 90 123 45 67 yoki @username", contactBad: "Telefon raqamingizni yoki Telegram username’ingizni yozing.",
       when: "Qulay kun va vaqt", whenEx: "Kun va vaqtni tanlang", step1: "1. Kunni tanlang", step2: "2. Vaqtni tanlang", times: "Vaqtni tanlang (Toshkent vaqti)", back: "Kunni oʻzgartirish", prev: "Oldingi oy", next: "Keyingi oy", missing: "Kun va vaqtni tanlang.",
       place: "Uchrashuv joyi", placeEx: "https://maps.google.com/?q=Qahvaxona", placeHint: "Google Maps havolasi, manzil yoki “onlayn” deb yozing",
       topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "1–500 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada javob beraman.", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
       sent: "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi.",
-      days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Email", "Vaqt", "Joy", "Mavzu"],
+      days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Aloqa", "Vaqt", "Joy", "Mavzu"],
     }
   : {
       title: "Coffee chat", lead: "I'm always happy to talk over a cup of coffee. An idea, a project, a career question or just a hello: choose a time and a place, and your invitation reaches me on Telegram.",
-      name: "Your name", nameEx: "Jane Smith", email: "Email address", emailEx: "jane@example.com",
+      name: "Your name", nameEx: "Jane Smith", contact: "Phone number or Telegram username", contactEx: "+998 90 123 45 67 or @username", contactBad: "Enter your phone number or Telegram username.",
       when: "Date and time", whenEx: "Choose a date and time", step1: "1. Choose a date", step2: "2. Choose a time", times: "Choose a time (Tashkent time)", back: "Change date", prev: "Previous month", next: "Next month", missing: "Choose a date and time.",
       place: "Where to meet", placeEx: "https://maps.google.com/?q=Cafe", placeHint: "A Google Maps link, an address, or “online”",
       topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "1–500 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will reply soon.", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
       sent: "Telegram is open. If the message box is empty, press START and paste: the text is copied.",
-      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Email", "Time", "Place", "Topic"],
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Contact", "Time", "Place", "Topic"],
     };
 const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "30" : "00"}`);
 ---
@@ -39,9 +39,9 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
     </svg>
     <h1>{t.title}</h1>
     <p>{t.lead}</p>
-    <form id="coffee" data-to={site.telegramBot} data-t={JSON.stringify({ months: months[lang], labels: t.labels, missing: t.missing, sent: t.sent, direct: t.direct, sending: t.sending, done: t.done, failed: t.failed, open: t.open, uz })}>
+    <form id="coffee" data-to={site.telegramBot} data-t={JSON.stringify({ months: months[lang], labels: t.labels, missing: t.missing, sent: t.sent, direct: t.direct, sending: t.sending, done: t.done, failed: t.failed, open: t.open, contactBad: t.contactBad, uz })}>
       <label for="c-name">{t.name}<i aria-hidden="true">*</i></label><input id="c-name" name="name" autocomplete="name" placeholder={t.nameEx} required />
-      <label for="c-email">{t.email}<i aria-hidden="true">*</i></label><input id="c-email" name="email" type="email" autocomplete="email" placeholder={t.emailEx} required />
+      <label for="c-contact">{t.contact}<i aria-hidden="true">*</i></label><input id="c-contact" name="contact" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder={t.contactEx} required />
       <label for="c-when">{t.when}<i aria-hidden="true">*</i></label><input id="c-when" name="when" placeholder={t.whenEx} readonly aria-describedby="when-err" />
       <p class="err" id="when-err" role="alert"></p>
       <div class="steps"><button type="button" id="step-date" aria-pressed="true">{t.step1}</button><span aria-hidden="true">→</span><button type="button" id="step-time" aria-pressed="false" disabled>{t.step2}</button></div>
@@ -70,7 +70,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       const f = document.querySelector<HTMLFormElement>("#coffee");
       if (!f) return;
       const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-      const t: { months: string[]; labels: string[]; missing: string; sent: string; direct: string; sending: string; done: string; failed: string; open: string; uz: boolean } = JSON.parse(f.dataset.t!);
+      const t: { months: string[]; labels: string[]; missing: string; sent: string; direct: string; sending: string; done: string; failed: string; open: string; contactBad: string; uz: boolean } = JSON.parse(f.dataset.t!);
       const two = (n: number) => String(n).padStart(2, "0");
       const iso = (y: number, m: number, d: number) => `${y}-${two(m + 1)}-${two(d)}`;
       // Meetings are in Tashkent (UTC+5, no daylight saving), whatever the visitor's clock says.
@@ -137,6 +137,15 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       });
       for (const s of slots) s.addEventListener("click", () => { time = s.dataset.slot!; show(); });
 
+      // Same rule as api/coffee.ts: a phone number, @username or t.me link.
+      const contact = el<HTMLInputElement>("c-contact");
+      const checkContact = () => {
+        const v = contact.value.trim();
+        const ok = /^\+?\d{9,15}$/.test(v.replace(/[\s()-]/g, "")) || /^(@|(https?:\/\/)?t\.me\/)?[a-z]\w{3,31}$/i.test(v);
+        contact.setCustomValidity(!v || ok ? "" : t.contactBad);
+      };
+      contact.addEventListener("input", checkContact);
+
       const topic = el<HTMLTextAreaElement>("c-topic");
       const count = () => { el("count").textContent = `${topic.value.length}/500`; el("count").classList.toggle("low", !topic.value.trim()); };
       topic.addEventListener("input", count);
@@ -160,7 +169,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
         }
         const d = new FormData(f);
         const l = t.labels;
-        const text = [`☕ ${l[0]}`, "", `👤 ${l[1]}: ${d.get("name")}`, `📧 ${l[2]}: ${d.get("email")}`, `📅 ${l[3]}: ${nice(day)}, ${time}`, `📍 ${l[4]}: ${d.get("place")}`, "", `💬 ${l[5]}: ${d.get("topic")}`].join("\n");
+        const text = [`☕ ${l[0]}`, "", `👤 ${l[1]}: ${d.get("name")}`, `📱 ${l[2]}: ${d.get("contact")}`, `📅 ${l[3]}: ${nice(day)}, ${time}`, `📍 ${l[4]}: ${d.get("place")}`, "", `💬 ${l[5]}: ${d.get("topic")}`].join("\n");
         const url = `${f.dataset.to}?text=${encodeURIComponent(text)}`;
         if (direct) {
           busy = true;

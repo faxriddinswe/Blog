@@ -17,9 +17,12 @@ const tooMany = (ip: string) => {
   return recent.length > 5;
 };
 
+const phone = (v: string) => v.replace(/[\s()-]/g, "").match(/^\+?\d{9,15}$/)?.[0];
+const username = (v: string) => v.match(/^(?:@|(?:https?:\/\/)?t\.me\/)?([a-z]\w{3,31})$/i)?.[1];
+
 const rules: Record<string, (v: string) => boolean> = {
   name: (v) => v.length >= 1 && v.length <= 100,
-  email: (v) => v.length <= 200 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+  contact: (v) => v.length <= 60 && Boolean(phone(v) || username(v)),
   when: (v) => /^\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d$/.test(v) && !Number.isNaN(Date.parse(`${v.slice(0, 10)}T00:00Z`)),
   place: (v) => v.length >= 1 && v.length <= 300,
   topic: (v) => v.length >= 1 && v.length <= 600,
@@ -38,7 +41,7 @@ const message = (v: Record<string, string>, html: boolean) => {
     `☕ ${bold("Yangi qahva taklifi!")}`,
     "",
     `👤 ${bold("Ism:")} ${safe(v.name)}`,
-    `📧 ${bold("Email:")} ${safe(v.email)}`,
+    phone(v.contact) ? `📞 ${bold("Telefon:")} ${phone(v.contact)}` : `✈️ ${bold("Telegram:")} @${username(v.contact)}`,
     "",
     `📅 ${bold("Kun:")} ${y}-yil ${d}-${months[m - 1]}, ${weekdays[new Date(`${day}T00:00Z`).getUTCDay()]}`,
     `🕒 ${bold("Vaqt:")} ${time} (Toshkent)`,

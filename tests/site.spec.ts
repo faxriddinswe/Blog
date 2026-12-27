@@ -194,10 +194,13 @@ test("coffee form opens Telegram with the message ready", async ({ page, context
   await page.setViewportSize({ width: 393, height: 660 });
   await expect(page.locator(".mail")).toBeHidden();
   await page.fill("#c-name", "Ali & Vali");
-  await page.fill("#c-email", "ali@example.com");
+  await page.fill("#c-contact", "@ali_dev");
   await page.fill("#c-place", "onlayn");
   await page.fill("#c-topic", "Backend #1 haqida maslahat kerak");
   await expect(page.locator("#count")).toHaveText("32/500");
+  await page.fill("#c-contact", "ali vali");
+  expect(await page.locator("#c-contact").evaluate((i: HTMLInputElement) => i.validationMessage)).toContain("Telegram username");
+  await page.fill("#c-contact", "@ali_dev");
   await page.locator("form .btn").click();
   await expect(page.locator("#when-err")).not.toBeEmpty();
   await page.locator("#cal-next").click();
@@ -211,7 +214,7 @@ test("coffee form opens Telegram with the message ready", async ({ page, context
   await page.locator("form .btn").click();
   const url = new URL((await popup).url());
   expect(url.pathname).toBe("/faxriddin_askbot");
-  const text = `☕ Qahva ustida suhbat\n\n👤 Ism: Ali & Vali\n📧 Email: ali@example.com\n📅 Vaqt: ${await page.locator("#c-when").inputValue()}\n📍 Joy: onlayn\n\n💬 Mavzu: Backend #1 haqida maslahat kerak`;
+  const text = `☕ Qahva ustida suhbat\n\n👤 Ism: Ali & Vali\n📱 Aloqa: @ali_dev\n📅 Vaqt: ${await page.locator("#c-when").inputValue()}\n📍 Joy: onlayn\n\n💬 Mavzu: Backend #1 haqida maslahat kerak`;
   expect(url.searchParams.get("text")).toBe(text);
   await expect(page.locator("#sent")).toBeVisible();
   await page.bringToFront();
@@ -229,7 +232,7 @@ test("coffee form sends in one press when the bot is set up", async ({ page }) =
   await page.goto("/coffee");
   await expect(page.locator("#send")).toHaveText("Taklifni yuborish");
   await page.fill("#c-name", "Ali");
-  await page.fill("#c-email", "ali@example.com");
+  await page.fill("#c-contact", "@ali_dev");
   await page.fill("#c-place", "onlayn");
   await page.fill("#c-topic", "Backend haqida maslahat kerak");
   await page.locator("#cal-next").click();
@@ -244,6 +247,6 @@ test("coffee form sends in one press when the bot is set up", async ({ page }) =
   await expect(page.locator("#c-name")).toHaveValue("");
   expect(page.context().pages()).toHaveLength(1);
   expect(posts).toHaveLength(2);
-  expect(posts[1]).toMatchObject({ name: "Ali", email: "ali@example.com", place: "onlayn", website: "" });
+  expect(posts[1]).toMatchObject({ name: "Ali", contact: "@ali_dev", place: "onlayn", website: "" });
   expect(posts[1].when).toMatch(/^\d{4}-\d{2}-05 15:30$/);
 });

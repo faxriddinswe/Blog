@@ -119,14 +119,14 @@ test("phone: floating buttons step aside while scrolling down", async ({ page })
 });
 
 test("phone home: photo comes first and nothing covers the introduction", async ({ page }) => {
-  for (const [width, height] of [[360, 640], [393, 660], [430, 760]]) {
+  for (const [width, height, url] of [[360, 640, "/"], [360, 640, "/en"], [393, 660, "/"], [393, 660, "/en"], [430, 760, "/"], [430, 760, "/en"]] as const) {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto(url);
     const box = async (s: string) => (await page.locator(s).boundingBox())!;
     const [photo, name, social, mail] = [await box(".hero > img"), await box(".hero h1"), await box(".hero-social"), await box("#envelope")];
     expect(photo.y + photo.height).toBeLessThanOrEqual(name.y);
     expect(Math.abs(photo.x + photo.width / 2 - width / 2)).toBeLessThan(1);
-    expect(social.y + social.height, `${width}x${height}`).toBeLessThanOrEqual(mail.y);
+    expect(social.y + social.height, `${width}x${height} ${url}`).toBeLessThanOrEqual(mail.y);
   }
 });
 

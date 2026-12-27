@@ -7,8 +7,8 @@ import Icon from "@/components/Icon.astro";
 import { nav, site } from "@/data/site";
 import { href, type Lang } from "@/lib/i18n";
 
-interface Props { lang: Lang; path?: string; title?: string; description?: string; article?: boolean }
-const { lang, path = "", title, description, article = false } = Astro.props;
+interface Props { home?: boolean; lang: Lang; path?: string; title?: string; description?: string; article?: boolean }
+const { home = false, lang, path = "", title, description, article = false } = Astro.props;
 const uz = lang === "uz";
 const full = title ? `${title} | ${site.name}` : `${site.name}, Software Engineer`;
 const desc = description ?? (uz
@@ -49,7 +49,7 @@ const more = nav.some((n) => n.path === path);
     <a class="skip" href="#main">{uz ? "Asosiy qismga oʻtish" : "Skip to content"}</a>
     {article && <div class="progress" aria-hidden="true"></div>}
     <header class="col top">
-      <a class="brand" href={href(lang)}>{site.brand}</a>
+      {!home && <a class="brand" href={href(lang)}>{site.brand}</a>}
       <nav aria-label={uz ? "Asosiy menyu" : "Main menu"}>
         <a href={href(lang, "blog")} aria-current={path === "blog" ? "page" : undefined}>Blog</a>
         <div class="more">

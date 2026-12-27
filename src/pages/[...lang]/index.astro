@@ -33,12 +33,18 @@ const labels = cells
   .map((c) => ({ col: c.col, name: months[lang][c.month - 1].slice(0, 3) }))
   .filter((l, i, all) => l.col <= weeks - 2 && (!all[i + 1] || all[i + 1].col - l.col > 2));
 ---
-<Base lang={lang}>
+<Base lang={lang} home>
   <section class="hero col">
-    <div>
+    <div class="hero-text">
       <h1>{site.name}</h1>
       <p class="roles">Software Engineer<br />Forward Deployed Engineer</p>
       <p class="about-line">{uz ? "Toshkent. Backend, Telegram botlar va AI agentlar." : "Tashkent. Backend, Telegram bots and AI agents."}</p>
+    </div>
+    <div class="hero-links">
+      <p class="hero-btns">
+        <a class="btn" href={href(lang, "blog")}>{uz ? "Blogni oʻqish" : "Read the blog"}<Icon name="arrow" size={16} /></a>
+        <a class="btn soft" href={site.resume} target="_blank" rel="noopener">Resume<Icon name="out" size={16} /></a>
+      </p>
       <ul class="hero-social">{socials.map((s) => <li><a href={s.href} aria-label={s.label}><Icon name={s.id} size={20} /></a></li>)}</ul>
     </div>
     <Image src={photo} alt={uz ? "Faxriddin Baxtiyorovning surati" : "Portrait of Faxriddin Baxtiyorov"} width={400} height={400} loading="eager" fetchpriority="high" />

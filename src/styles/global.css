@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 /* shell */
 .top { margin-top: 72px; height: 50px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 5; }
 .brand { font-size: 22px; font-weight: 650; line-height: 50px; }
-.top nav { display: flex; gap: 4px; margin-right: -18px; }
+.top nav { display: flex; gap: 4px; margin: 0 -18px 0 auto; }
 .top nav > a, .more > button { display: block; padding: 11px 18px; border-radius: 14px; font-weight: 500; color: var(--soft); }
 .top nav > a:hover, .more > button:hover, .top [aria-current], .more > .on { color: var(--ink); }
 .more { position: relative; }
@@ -73,7 +73,9 @@ footer { padding: 108px 27px 54px; text-align: center; color: var(--soft); }
 .note-x { position: absolute; right: 9px; top: 9px; width: 50px; height: 50px; display: grid; place-items: center; color: var(--soft); }
 
 /* home */
-.hero { padding-top: 99px; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+.hero { padding-top: 80px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 36px; row-gap: 26px; }
+.hero > img { grid-area: 1 / 2 / 3 / 3; } .hero-text { align-self: end; } .hero-links { align-self: start; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 11px; }
 .hero h1 { font-size: 34px; line-height: 40px; font-weight: 700; }
 .roles { margin-top: 11px; font-size: 19px; line-height: 29px; font-weight: 550; }
 .about-line { margin-top: 9px; color: var(--soft); font-size: 17px; }
@@ -201,7 +203,7 @@ input, textarea { width: 100%; min-height: 54px; margin-bottom: 22px; padding: 1
 
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) {
-  .top { margin-top: 27px; } .page { padding-top: 72px; } .hero { padding-top: 54px; gap: 20px; } .hero h1 { font-size: 28px; line-height: 34px; } .roles { font-size: 17px; line-height: 26px; } .hero > img { width: 130px; height: 130px; align-self: start; } .hero-social { gap: 4px; } .panel { margin-top: 54px; } .cap-line { min-height: 54px; }
+  .top { margin-top: 27px; } .page { padding-top: 72px; } .hero { padding-top: 54px; gap: 24px 20px; } .hero > img { grid-area: 1 / 2; } .hero-links { grid-column: 1 / -1; } .hero-btns .btn { flex: 1; white-space: nowrap; } .hero h1 { font-size: 28px; line-height: 34px; } .roles { font-size: 17px; line-height: 26px; } .hero > img { width: 130px; height: 130px; align-self: start; } .hero-social { gap: 4px; } .panel { margin-top: 54px; } .cap-line { min-height: 54px; }
   .grid, .grid.two { grid-template-columns: minmax(0, 1fr); }
   .fan { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 40px; padding: 45px 0 0; }
   .card, .card.on { width: 100%; margin: 0; rotate: 0deg; scale: 1; translate: 0; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }

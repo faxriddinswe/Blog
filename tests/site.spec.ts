@@ -175,3 +175,11 @@ test("back to top appears while scrolling and scrolls up smoothly", async ({ pag
     await expect(page.locator("#up")).toBeHidden();
   }
 });
+
+test("activity panel shows on desktop only", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 760 });
+  await page.goto("/");
+  await expect(page.locator(".panel")).toBeVisible();
+  await page.setViewportSize({ width: 393, height: 760 });
+  await expect(page.locator(".panel")).toBeHidden();
+});

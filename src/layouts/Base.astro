@@ -100,16 +100,16 @@ const more = nav.some((n) => n.path === path);
       };
       const isOpen = (id: string) => $(id)?.getAttribute("aria-expanded") === "true";
 
-      // On phones the floating buttons step aside while reading down and return on the way up.
+      // On phones the envelope steps aside while reading down and returns on the way up.
       let lastY = 0;
       const onScroll = () => {
         if (Math.abs(scrollY - lastY) > 6) {
           document.documentElement.classList.toggle("away", scrollY > lastY && scrollY > 60 && !isOpen("envelope"));
           lastY = scrollY;
         }
-        $("up")?.classList.toggle("show", scrollY > 500);
         const bar = document.querySelector<HTMLElement>(".progress");
         const max = root.scrollHeight - innerHeight;
+        $("up")?.classList.toggle("show", scrollY > Math.min(200, max / 2) && max > 60);
         if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       };
 

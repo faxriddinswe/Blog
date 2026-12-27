@@ -257,8 +257,8 @@ time { white-space: nowrap; }
   footer { padding: 72px 20px calc(96px + env(safe-area-inset-bottom)); font-size: 16px; }
   .mail { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .tools { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   .round { width: 50px; height: 50px; } #envelope svg { width: 66px; height: 49px; } .note { width: calc(100vw - 32px); padding: 24px; }
-  .mail, .tools { transition: translate .25s, opacity .25s; }
-  .away .mail:not(:focus-within), .away .tools:not(:focus-within) { translate: 0 90px; opacity: 0; pointer-events: none; }
+  .mail { transition: translate .25s, opacity .25s; }
+  .away .mail:not(:focus-within) { translate: 0 90px; opacity: 0; pointer-events: none; }
 }
 @media (min-width: 440px) and (max-width: 680px) { .certs .pic { grid-template-columns: 170px minmax(0, 1fr); gap: 18px; } }
 @media (max-width: 380px) { .hero > img { width: 112px; height: 112px; } .filters button { padding-inline: 12px; font-size: 16px; } .hero-social { gap: 6px; } }

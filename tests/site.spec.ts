@@ -150,3 +150,28 @@ test("phone header uses a hamburger that opens the menu on screen", async ({ pag
   await page.locator("#more-menu a").first().click();
   await expect(page).toHaveURL(/\/about$/);
 });
+
+test("back to top appears while scrolling and scrolls up smoothly", async ({ page }) => {
+  for (const [width, url] of [[375, "/blog/jwt-mistakes"], [1280, "/en/blog/jwt-mistakes"]] as const) {
+    await page.setViewportSize({ width, height: 760 });
+    await page.goto(url);
+    await expect(page.locator("#up")).toBeHidden();
+    await page.mouse.move(180, 400);
+    await page.mouse.wheel(0, 1500);
+    await expect(page.locator("#up")).toBeVisible();
+    await expect(page.locator(".tools")).toHaveCSS("opacity", "1");
+    const box = (await page.locator("#up").boundingBox())!;
+    expect(box.x + box.width).toBeGreaterThan(width - 60);
+    await page.waitForTimeout(200);
+    const seen = await page.evaluate(async () => {
+      const ys: number[] = [];
+      document.getElementById("up")!.click();
+      const end = performance.now() + 3000;
+      while (scrollY > 0 && performance.now() < end) { ys.push(scrollY); await new Promise(requestAnimationFrame); }
+      return new Set(ys).size;
+    });
+    expect(seen).toBeGreaterThan(5);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    await expect(page.locator("#up")).toBeHidden();
+  }
+});

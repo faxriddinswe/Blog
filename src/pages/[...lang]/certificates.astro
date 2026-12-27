@@ -26,7 +26,6 @@ const sorted = await Promise.all(
           {c.photo && <a class="shot" href={c.full} aria-label={`${uz ? "Rasmni kattalashtirish" : "Enlarge image"}: ${c.name}`}><Image src={c.photo} alt="" width={440} /></a>}
           <div>
             <h2>{c.name}</h2><p>{c.issuer}{c.date && <>, <time datetime={c.date}>{formatDate(c.date, lang)}</time></>}</p><p>{c.description[lang]}</p>
-            {c.verify && <a href={c.verify} aria-label={`${uz ? "Haqiqiyligini tekshirish" : "Verify"}: ${c.name}`}>{uz ? "Haqiqiyligini tekshirish" : "Verify"}</a>}
           </div>
         </li>
       ))}

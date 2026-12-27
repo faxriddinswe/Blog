@@ -6,7 +6,6 @@
     "issuer": "Yoshlar Ventures · Debocha · UzCombinator",
     "date": "2026-09-05",
     "image": "../assets/certificates/startup-school.jpg",
-    "verify": "https://debocha.uz/certificate/CRT-2026-C49D6",
     "description": {
       "uz": "Gʻoyadan mahsulotgacha: startap qurish, bozorni tekshirish va investorlarga taqdimot boʻyicha kursni tamomladim.",
       "en": "Completed a course on building a startup — from idea to product, market validation and pitching to investors."
@@ -30,7 +29,6 @@
     "name": "Claude 101",
     "issuer": "Anthropic Academy",
     "image": "../assets/certificates/claude-101.jpg",
-    "verify": "https://verify.skilljar.com/c/dfepzuoue329",
     "description": {
       "uz": "Claude bilan ishlash asoslari: samarali promptlar va kundalik ishda AI’dan foydalanish.",
       "en": "The fundamentals of working with Claude: effective prompting and using AI in everyday work."

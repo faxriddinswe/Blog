@@ -3,7 +3,6 @@ import { render, type CollectionEntry } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import Cover from "@/components/Cover.astro";
 import Icon from "@/components/Icon.astro";
-import LangSwitch from "@/components/LangSwitch.astro";
 import Support from "@/components/Support.astro";
 import { formatDate, href, langPaths, type Lang } from "@/lib/i18n";
 import { getPosts } from "@/lib/posts";
@@ -31,7 +30,6 @@ const share = [
   <article class="page col post">
     <div class="post-top">
       <a class="back" href={href(lang, "blog")}>{uz ? "Barcha maqolalar" : "All writing"}</a>
-      <LangSwitch lang={lang} path={path} />
     </div>
     <h1>{title}</h1>
     <div class="meta">

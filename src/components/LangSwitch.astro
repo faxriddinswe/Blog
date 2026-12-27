@@ -2,7 +2,6 @@
 import { href, type Lang } from "@/lib/i18n";
 interface Props { lang: Lang; path: string }
 const { lang, path } = Astro.props;
+const other: Lang = lang === "uz" ? "en" : "uz";
 ---
-<div class="langs" role="group" aria-label={lang === "uz" ? "Til" : "Language"}>
-  {(["en", "uz"] as const).map((l) => <a href={href(l, path)} hreflang={l} data-lang data-astro-prefetch="load" aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</a>)}
-</div>
+<a class="nav-btn lang" href={href(other, path)} hreflang={other} data-lang data-astro-prefetch="load" aria-label={lang === "uz" ? "UZ, inglizchaga oʻtish" : "EN, switch to Uzbek"}>{lang.toUpperCase()}</a>

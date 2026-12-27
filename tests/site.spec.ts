@@ -65,14 +65,14 @@ test("every article is on this site, in both languages, with an image inside", a
 test("language switches in place without a reload", async ({ page }) => {
   await page.goto("/blog/jwt-mistakes");
   await page.evaluate(() => { (window as any).same = true; scrollTo(0, 900); });
-  await page.evaluate(() => document.querySelector<HTMLElement>(".langs [hreflang=en]")!.click());
+  await page.evaluate(() => document.querySelector<HTMLElement>(".lang[hreflang=en]")!.click());
   await expect(page).toHaveURL(/\/en\/blog\/jwt-mistakes$/);
   await expect(page.locator("h1")).toContainText("5 JWT Authentication Mistakes");
   expect(await page.evaluate(() => (window as any).same)).toBe(true);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
   await page.locator("#theme").click();
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
-  await page.evaluate(() => document.querySelector<HTMLElement>(".langs [hreflang=uz]")!.click());
+  await page.evaluate(() => document.querySelector<HTMLElement>(".lang[hreflang=uz]")!.click());
   await expect(page.locator("h1")).toContainText("JWT xatosi");
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
   await page.locator("#more-btn").click();
@@ -92,7 +92,7 @@ test("certificate images load and enlarge", async ({ page }) => {
 test("home has blog and resume buttons and the brand", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator(".brand")).toHaveText("Dasturchi kundaligi");
-  await expect(page.locator(".top nav > a")).toHaveCount(0);
+  await expect(page.locator(".top nav").getByText("Blog", { exact: true })).toHaveCount(0);
   await expect(page.locator(".hero-btns a").first()).toHaveAttribute("href", "/blog");
   const resume = page.getByRole("link", { name: "Resume" });
   await expect(resume).toHaveAttribute("target", "_blank");
@@ -123,4 +123,30 @@ test("phone home: photo comes first and nothing covers the introduction", async 
     expect(Math.abs(photo.x + photo.width / 2 - width / 2)).toBeLessThan(1);
     expect(social.y + social.height, `${width}x${height}`).toBeLessThanOrEqual(mail.y);
   }
+});
+
+test("header has one language button and the theme button on every page type", async ({ page }) => {
+  for (const [url, label, other] of [["/", "UZ", "/en"], ["/en/blog/jwt-mistakes", "EN", "/blog/jwt-mistakes"], ["/about", "UZ", "/en/about"]]) {
+    await page.goto(url);
+    await expect(page.locator("[data-lang]")).toHaveCount(1);
+    await expect(page.locator(".top .lang")).toHaveText(label);
+    await expect(page.locator(".top #theme")).toBeVisible();
+    await page.locator(".top .lang").click();
+    await expect(page).toHaveURL(new RegExp(other + "$"));
+    await expect(page.locator(".top .lang")).toHaveText(label === "UZ" ? "EN" : "UZ");
+  }
+});
+
+test("phone header uses a hamburger that opens the menu on screen", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".m-text")).toBeVisible();
+  await expect(page.locator(".m-open")).toBeHidden();
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(page.locator(".m-text")).toBeHidden();
+  await expect(page.locator(".m-open")).toBeVisible();
+  await page.locator("#more-btn").click();
+  await expect(page.locator(".m-close")).toBeVisible();
+  await expect(page.locator("#more-menu")).toBeInViewport({ ratio: 1 });
+  await page.locator("#more-menu a").first().click();
+  await expect(page).toHaveURL(/\/about$/);
 });

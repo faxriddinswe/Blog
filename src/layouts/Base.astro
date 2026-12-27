@@ -52,12 +52,17 @@ const more = nav.some((n) => n.path === path);
       <a class="brand" href={href(lang)}>{site.brand}</a>
       <nav aria-label={uz ? "Asosiy menyu" : "Main menu"}>
         <div class="more">
-          <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-menu" class:list={{ on: more }}>{uz ? "Yana" : "More"}</button>
+          <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-menu" aria-label={uz ? "Yana, menyu" : "More, menu"} class:list={{ on: more }}>
+            <span class="m-text">{uz ? "Yana" : "More"}</span><span class="m-open"><Icon name="menu" /></span><span class="m-close"><Icon name="close" /></span>
+          </button>
           <ul id="more-menu">
             {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={path === n.path ? "page" : undefined}>{n.label[lang]}</a></li>)}
           </ul>
         </div>
-        {!article && <LangSwitch lang={lang} path={path} />}
+        <LangSwitch lang={lang} path={path} />
+        <button type="button" id="theme" class="nav-btn" aria-label={uz ? "Mavzuni almashtirish" : "Switch theme"}>
+          <span class="i-sun"><Icon name="sun" /></span><span class="i-moon"><Icon name="moon" /></span>
+        </button>
       </nav>
     </header>
     <main id="main"><slot /></main>
@@ -83,9 +88,6 @@ const more = nav.some((n) => n.path === path);
     </div>
     <div class="tools">
       <button type="button" id="up" class="round" aria-label={uz ? "Tepaga qaytish" : "Back to top"}><Icon name="up" size={20} /></button>
-      <button type="button" id="theme" class="round" aria-label={uz ? "Mavzuni almashtirish" : "Switch theme"}>
-        <span class="i-sun"><Icon name="sun" /></span><span class="i-moon"><Icon name="moon" /></span>
-      </button>
     </div>
     <script>
       const root = document.documentElement;

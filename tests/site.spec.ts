@@ -243,10 +243,17 @@ test("coffee form sends in one press when the bot is set up", async ({ page }) =
   await expect(page.locator("#c-name")).toHaveValue("Ali");
   ok = true;
   await page.locator("form .btn").click();
-  await expect(page.locator("#sent")).toContainText("Yuborildi");
+  await expect(page.locator("form .btn")).toHaveText("Yuborildi! Tez orada aloqaga chiqaman");
+  await expect(page.locator("#sent")).toHaveCSS("width", "1px");
   await expect(page.locator("#c-name")).toHaveValue("");
   expect(page.context().pages()).toHaveLength(1);
   expect(posts).toHaveLength(2);
   expect(posts[1]).toMatchObject({ name: "Ali", contact: "@ali_dev", place: "onlayn", website: "" });
   expect(posts[1].when).toMatch(/^\d{4}-\d{2}-05 15:30$/);
+  await page.setViewportSize({ width: 360, height: 700 });
+  expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await page.locator("form .btn").screenshot({ path: "test-results/sent-button.png" });
+  await page.fill("#c-name", "Vali");
+  await expect(page.locator("form .btn")).toHaveText("Taklifni yuborish");
 });

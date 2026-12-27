@@ -12,7 +12,7 @@ const t = uz
       name: "Ismingiz", nameEx: "Ali Valiyev", contact: "Telefon raqam yoki Telegram username", contactEx: "+998 90 123 45 67, @username", contactBad: "Telefon raqamingizni yoki Telegram username’ingizni yozing.",
       when: "Qulay kun va vaqt", whenEx: "Kun va vaqtni tanlang", step1: "1. Kunni tanlang", step2: "2. Vaqtni tanlang", times: "Vaqtni tanlang (Toshkent vaqti)", back: "Kunni oʻzgartirish", prev: "Oldingi oy", next: "Keyingi oy", missing: "Kun va vaqtni tanlang.",
       place: "Uchrashuv joyi", placeEx: "https://maps.google.com/?q=Qahvaxona", placeHint: "Google Maps havolasi, manzil yoki “onlayn” deb yozing",
-      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "1–500 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada javob beraman.", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
+      topic: "Nima haqida gaplashamiz?", topicEx: "Men gaplashmoqchi boʻlgan mavzu…", limit: "1–500 ta belgi", send: "Taklifni Telegramda yuborish", direct: "Taklifni yuborish", sending: "Yuborilmoqda…", done: "Yuborildi! Tez orada aloqaga chiqaman", failed: "Yuborib boʻlmadi. Telegram orqali yuboring:", open: "Telegramni ochish",
       sent: "Telegram ochildi. Xabar maydoni boʻsh boʻlsa, START ni bosib, matnni joylang: u nusxalab qoʻyildi.",
       days: ["Du", "Se", "Cho", "Pa", "Ju", "Sha", "Ya"], labels: ["Qahva ustida suhbat", "Ism", "Aloqa", "Vaqt", "Joy", "Mavzu"],
     }
@@ -21,7 +21,7 @@ const t = uz
       name: "Your name", nameEx: "Jane Smith", contact: "Phone number or Telegram username", contactEx: "+998 90 123 45 67, @username", contactBad: "Enter your phone number or Telegram username.",
       when: "Date and time", whenEx: "Choose a date and time", step1: "1. Choose a date", step2: "2. Choose a time", times: "Choose a time (Tashkent time)", back: "Change date", prev: "Previous month", next: "Next month", missing: "Choose a date and time.",
       place: "Where to meet", placeEx: "https://maps.google.com/?q=Cafe", placeHint: "A Google Maps link, an address, or “online”",
-      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "1–500 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will reply soon.", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
+      topic: "What should we talk about?", topicEx: "I'd like to talk about…", limit: "1–500 characters", send: "Send the invitation on Telegram", direct: "Send the invitation", sending: "Sending…", done: "Sent! I will be in touch soon", failed: "That did not go through. Send it on Telegram instead:", open: "Open Telegram",
       sent: "Telegram is open. If the message box is empty, press START and paste: the text is copied.",
       days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], labels: ["Coffee chat", "Name", "Contact", "Time", "Place", "Topic"],
     };
@@ -60,7 +60,7 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
       <label for="c-topic">{t.topic}<i aria-hidden="true">*</i></label><textarea id="c-topic" name="topic" rows="5" maxlength="500" placeholder={t.topicEx} aria-describedby="topic-hint" required></textarea>
       <p class="under count"><span id="topic-hint">{t.limit}</span><span id="count" class="low">0/500</span></p>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <button class="btn" type="submit"><Icon name="telegram" size={18} /><span id="send">{t.send}</span></button>
+      <button class="btn" type="submit"><span class="b-send"><Icon name="telegram" size={18} /></span><span class="b-done"><Icon name="check" size={18} /></span><span id="send">{t.send}</span></button>
       <p class="hint" id="sent" role="status"></p>
       <p class="hint">Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
     </form>
@@ -158,9 +158,19 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
         if (direct) el("send").textContent = t.direct;
       }).catch(() => {});
 
+      // Starting a new invitation brings the normal button back.
+      const again = () => {
+        if (!f.classList.contains("done")) return;
+        f.classList.remove("done");
+        el("send").textContent = t.direct;
+        el("sent").textContent = "";
+      };
+      f.addEventListener("input", again);
+      for (const id of ["pick-date", "pick-time"]) el(id).addEventListener("click", again);
+
       f.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (busy) return;
+        if (busy || f.classList.contains("done")) return;
         if (!day || !time) {
           el("when-err").textContent = t.missing;
           el("c-when").scrollIntoView({ block: "center" });
@@ -186,6 +196,9 @@ const slots = Array.from({ length: 23 }, (_, i) => `${String(9 + Math.floor(i / 
             f.reset();
             day = time = "";
             step(1); draw(); show(); count();
+            // The button carries the result; the hidden status line reads it out to screen readers.
+            f.classList.add("done");
+            el("send").textContent = t.done;
             el("sent").textContent = t.done;
           } else {
             const a = document.createElement("a");

@@ -314,3 +314,6 @@ time { white-space: nowrap; }
 @media (max-width: 680px) { .follow { margin-top: 64px; } .picker { padding: 14px 10px; } #pick-time { padding: 18px 14px; } .cal-days { row-gap: 4px; } .slots { gap: 8px; } #coffee .btn { padding-inline: 10px; } }
 @media (max-width: 380px) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } #coffee .btn { font-size: 17px; } }
 #coffee .trap { position: absolute; left: -9999px; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; }
+.b-send, .b-done { display: grid; flex: none; } .b-done, .done .b-send { display: none; } .done .b-done { display: grid; }
+#coffee.done .btn { background: #15803d; color: #fff; animation: pop .25s ease-out; }
+.done #sent { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }

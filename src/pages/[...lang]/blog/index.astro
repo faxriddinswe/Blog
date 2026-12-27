@@ -39,11 +39,11 @@ const uz = lang === "uz";
       <button type="button" aria-pressed="true" data-f="">{uz ? "Barchasi" : "All"}</button>
       {Object.entries(categories).map(([id, name]) => <button type="button" aria-pressed="false" data-f={id}>{name[lang]}</button>)}
     </div>
-    <ul class="rows">
+    <ol class="rows">
       {items.map((p) => (
         <li data-k={p.category}><a href={p.url}><span>{p.title}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
       ))}
-    </ul>
+    </ol>
   </section>
   <Support lang={lang} />
   <script>

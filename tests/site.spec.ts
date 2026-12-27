@@ -293,3 +293,20 @@ test("blog sections filter the article list in both languages", async ({ page })
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
+
+test("articles and blog sections link to the matching Telegram channel and to coffee", async ({ page }) => {
+  const code = "https://t.me/faxriddinswe", thoughts = "https://t.me/dasturchi_hikoyasii";
+  const links = () => page.locator(".support a:visible").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+  for (const [url, channel] of [["blog/jwt-mistakes", code], ["blog/ai-thinking", thoughts], ["blog/naval", thoughts]]) {
+    await page.goto(`/${url}`);
+    expect(await links(), url).toEqual([channel, "/coffee"]);
+    await page.goto(`/en/${url}`);
+    expect(await links(), url).toEqual([channel, "/en/coffee"]);
+  }
+  await page.goto("/blog");
+  expect(await links()).toEqual([code, thoughts, "/coffee"]);
+  for (const [name, channel] of [["Fikrlarim", thoughts], ["Dasturlash", code], ["Shaxsiy rivojlanish", thoughts]]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    expect(await links(), name).toEqual([channel, "/coffee"]);
+  }
+});

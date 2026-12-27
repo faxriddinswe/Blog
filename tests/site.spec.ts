@@ -181,6 +181,12 @@ test("back to top appears while scrolling and scrolls up smoothly", async ({ pag
 test("activity panel shows on desktop only", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 760 });
   await page.goto("/");
+  for (const width of [700, 1280]) {
+    await page.setViewportSize({ width, height: 760 });
+    const [name, photo] = [(await page.locator(".hero h1").boundingBox())!, (await page.locator(".hero > img").boundingBox())!];
+    expect(name.height, "name on one line").toBeLessThan(60);
+    expect(await page.locator(".hero h1").evaluate((h) => { const r = document.createRange(); r.selectNodeContents(h); return r.getBoundingClientRect().right; })).toBeLessThan(photo.x);
+  }
   await expect(page.locator(".panel")).toBeVisible();
   await page.setViewportSize({ width: 393, height: 760 });
   await expect(page.locator(".panel")).toBeHidden();

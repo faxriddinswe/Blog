@@ -3,7 +3,7 @@ import type { L10n } from "@/lib/i18n";
 export const site = {
   name: "Faxriddin Baxtiyorov",
   brand: "Dasturchi kundaligi",
-  email: "faxriddinbaxtiyorov077@gmail.com",
+  email: "faxriddinswe@gmail.com",
   resume: "/resume.pdf",
   telegramBot: "https://t.me/faxriddin_askbot",
   channel: "https://t.me/faxriddinswe",

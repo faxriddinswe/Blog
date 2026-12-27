@@ -125,6 +125,8 @@ test("phone home: photo comes first and nothing covers the introduction", async 
     const box = async (s: string) => (await page.locator(s).boundingBox())!;
     const [photo, name, social, mail] = [await box(".hero > img"), await box(".hero h1"), await box(".hero-social"), await box("#envelope")];
     expect(photo.y + photo.height).toBeLessThanOrEqual(name.y);
+    const buttons = await box(".hero-btns");
+    expect(social.y - buttons.y - buttons.height, "space above the social icons").toBeGreaterThanOrEqual(20);
     expect(Math.abs(photo.x + photo.width / 2 - width / 2)).toBeLessThan(1);
     expect(social.y + social.height, `${width}x${height} ${url}`).toBeLessThanOrEqual(mail.y);
   }

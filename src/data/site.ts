@@ -10,6 +10,7 @@ export const site = {
 };
 
 export const nav: { path: string; label: L10n }[] = [
+  { path: "blog", label: { uz: "Blog", en: "Blog" } },
   { path: "about", label: { uz: "Men haqimda", en: "About me" } },
   { path: "projects", label: { uz: "Loyihalar", en: "Projects" } },
   { path: "talks", label: { uz: "Maʼruzalar", en: "Talks" } },

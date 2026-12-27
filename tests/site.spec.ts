@@ -94,7 +94,7 @@ test("certificate images load and enlarge", async ({ page }) => {
 test("home has blog and resume buttons and the brand", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator(".brand")).toHaveText("Dasturchi kundaligi");
-  await expect(page.locator(".top nav").getByText("Blog", { exact: true })).toHaveCount(0);
+  await expect(page.locator("#more-menu a").first()).toHaveAttribute("href", "/blog");
   await expect(page.locator(".hero-btns a").first()).toHaveAttribute("href", "/blog");
   await expect(page.locator(".roles")).toHaveText("Forward Deployed Engineer");
   const color = (sel: string) => page.locator(sel).evaluate((e) => getComputedStyle(e).color);
@@ -152,7 +152,7 @@ test("phone header uses a hamburger that opens the menu on screen", async ({ pag
   await page.locator("#more-btn").click();
   await expect(page.locator(".m-close")).toBeVisible();
   await expect(page.locator("#more-menu")).toBeInViewport({ ratio: 1 });
-  await page.locator("#more-menu a").first().click();
+  await page.locator("#more-menu a").nth(1).click();
   await expect(page).toHaveURL(/\/about$/);
 });
 

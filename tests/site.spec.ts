@@ -112,3 +112,15 @@ test("phone: floating buttons step aside while scrolling down", async ({ page })
   await page.locator("#envelope").click();
   await expect(page.locator("#note")).toBeInViewport({ ratio: 1 });
 });
+
+test("phone home: photo comes first and nothing covers the introduction", async ({ page }) => {
+  for (const [width, height] of [[360, 640], [393, 660], [430, 760]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const box = async (s: string) => (await page.locator(s).boundingBox())!;
+    const [photo, name, social, mail] = [await box(".hero > img"), await box(".hero h1"), await box(".hero-social"), await box("#envelope")];
+    expect(photo.y + photo.height).toBeLessThanOrEqual(name.y);
+    expect(Math.abs(photo.x + photo.width / 2 - width / 2)).toBeLessThan(1);
+    expect(social.y + social.height, `${width}x${height}`).toBeLessThanOrEqual(mail.y);
+  }
+});

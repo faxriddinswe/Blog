@@ -78,3 +78,13 @@ test("language switches in place without a reload", async ({ page }) => {
   await page.locator("#more-btn").click();
   await expect(page.locator("#more-btn")).toHaveAttribute("aria-expanded", "true");
 });
+
+test("certificate images load and enlarge", async ({ page }) => {
+  await page.goto("/certificates");
+  await expect(page.locator(".shot")).toHaveCount(10);
+  await page.locator(".shot").first().click();
+  await expect(page.locator("#zoom")).toBeVisible();
+  await expect.poll(() => page.locator("#zoom img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(400);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#zoom")).toBeHidden();
+});

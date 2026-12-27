@@ -169,6 +169,11 @@ footer { padding: 108px 27px 54px; text-align: center; color: var(--soft); }
 .certs h2, .certs h3 { font-size: 19px; font-weight: 600; }
 .certs p { color: var(--soft); } .certs p + p { margin-top: 6px; }
 .certs a { display: inline-block; padding: 11px 0 4px; }
+.certs .pic { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: start; }
+.certs .shot { display: block; padding: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--fill); }
+.shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; transition: scale .3s; } .shot:hover img { scale: 1.05; }
+#zoom { max-width: 94vw; max-height: 94vh; padding: 0; border: 0; border-radius: 16px; background: var(--raise); overflow: hidden; } #zoom::backdrop { background: rgb(0 0 0 / .75); }
+#zoom img { max-width: 94vw; max-height: 94vh; } #zoom form { position: absolute; right: 10px; top: 10px; margin: 0; }
 .cup { display: block; margin: 0 auto 27px; }
 .saucer { fill: #cfd8f5; } .mug { fill: var(--seal); } .mug-h { fill: none; stroke: #1f43cc; stroke-width: 11; } .mug-in { fill: #1f43cc; } .brew { fill: #5a3420; }
 .steam { fill: none; stroke: #aab4d6; stroke-width: 5; stroke-linecap: round; }
@@ -216,3 +221,4 @@ time { white-space: nowrap; }
 #envelope svg { width: 110px; height: 81px; }
 @media (max-width: 680px) { #envelope svg { width: 72px; height: 53px; } }
 @media (max-width: 400px) { .top nav > a, .more > button { padding-inline: 8px; } .top .langs a { padding-inline: 8px; } }
+@media (max-width: 520px) { .certs .pic { grid-template-columns: minmax(0, 1fr); gap: 14px; } }

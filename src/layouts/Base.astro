@@ -1,0 +1,124 @@
+---
+import "@fontsource-variable/figtree";
+import "@/styles/global.css";
+import Icon from "@/components/Icon.astro";
+import { nav, site } from "@/data/site";
+import { href, type Lang } from "@/lib/i18n";
+
+interface Props { lang: Lang; path?: string; title?: string; description?: string; contentLang?: Lang; article?: boolean }
+const { lang, path = "", title, description, contentLang, article = false } = Astro.props;
+const uz = lang === "uz";
+const full = title ? `${title} | ${site.name}` : `${site.name}, Software Engineer`;
+const desc = description ?? (uz
+  ? "Faxriddin Baxtiyorovning shaxsiy sayti: backend, Telegram botlar va AI agentlar haqida maqolalar va loyihalar."
+  : "Personal site of Faxriddin Baxtiyorov: writing and projects about backend, Telegram bots and AI agents.");
+const abs = (p: string) => new URL(p, Astro.site).href;
+const other: Lang = uz ? "en" : "uz";
+const more = nav.some((n) => n.path === path);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={abs(article ? href("uz", path) : href(lang, path))} />
+    {!article && <link rel="alternate" hreflang="uz" href={abs(href("uz", path))} />}
+    {!article && <link rel="alternate" hreflang="en" href={abs(href("en", path))} />}
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      {
+        let t = null;
+        try { t = localStorage.getItem("theme"); } catch {}
+        document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{uz ? "Asosiy qismga oʻtish" : "Skip to content"}</a>
+    {article && <div class="progress" aria-hidden="true"></div>}
+    <header class="col top">
+      <a class="brand" href={href(lang)}>{site.brand}</a>
+      <nav aria-label={uz ? "Asosiy menyu" : "Main menu"}>
+        <a href={href(lang, "blog")} aria-current={path === "blog" ? "page" : undefined}>Blog</a>
+        <div class="more">
+          <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-menu" class:list={{ on: more }}>{uz ? "Yana" : "More"}</button>
+          <ul id="more-menu">
+            {nav.map((n) => <li><a href={href(lang, n.path)} aria-current={path === n.path ? "page" : undefined}>{n.label[lang]}</a></li>)}
+          </ul>
+        </div>
+        <a class="lang" href={href(other, path)} hreflang={other} lang={other} aria-label={other === "en" ? "EN, switch to English" : "UZ, oʻzbekchaga oʻtish"}>{other.toUpperCase()}</a>
+      </nav>
+    </header>
+    <main id="main" lang={contentLang}><slot /></main>
+    <footer>© 2026 {site.name}</footer>
+
+    <div class="mail">
+      <div class="note" id="note" hidden>
+        <button type="button" class="note-x" aria-label={uz ? "Yopish" : "Close"}><Icon name="close" size={18} /></button>
+        <p class="note-t">{uz ? "Xat yozasizmi?" : "Want to say hi?"}</p>
+        <p>{uz ? "Loyiha, savol yoki shunchaki salom. Telegramda tezroq javob beraman." : "A project, a question or just hello. I reply faster on Telegram."}</p>
+        <a class="btn" href={site.telegramBot}><Icon name="telegram" size={18} />{uz ? "Telegramda yozish" : "Message on Telegram"}</a>
+        <a class="btn soft" href={`mailto:${site.email}`}><Icon name="mail" size={18} />Email</a>
+      </div>
+      <button type="button" id="envelope" aria-expanded="false" aria-controls="note" aria-label={uz ? "Xat yozish" : "Write to me"}>
+        <svg viewBox="0 0 98 72" width="98" height="72" aria-hidden="true">
+          <rect class="env" width="98" height="72" rx="6" />
+          <path class="fold" d="M3 69 38 36M95 69 60 36" />
+          <path class="flap" d="M2 3 44 39q5 4 10 0L96 3" />
+          <circle class="seal" cx="49" cy="37" r="17" />
+          <path class="seal-f" d="M44 46V29h11M44 37h9" />
+        </svg>
+      </button>
+    </div>
+    <div class="tools">
+      <button type="button" id="up" class="round" aria-label={uz ? "Tepaga qaytish" : "Back to top"}><Icon name="up" size={20} /></button>
+      <button type="button" id="theme" class="round" aria-label={uz ? "Mavzuni almashtirish" : "Switch theme"}>
+        <span class="i-sun"><Icon name="sun" /></span><span class="i-moon"><Icon name="moon" /></span>
+      </button>
+    </div>
+    <script>
+      const root = document.documentElement;
+      const $ = (id: string) => document.getElementById(id)!;
+      $("theme").addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch {}
+      });
+
+      const menu = $("more-btn");
+      const setMenu = (open: boolean) => menu.setAttribute("aria-expanded", String(open));
+      menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
+      const note = $("note");
+      const env = $("envelope");
+      const setNote = (open: boolean) => { note.hidden = !open; env.setAttribute("aria-expanded", String(open)); };
+      env.addEventListener("click", () => setNote(Boolean(note.hidden)));
+      note.querySelector(".note-x")!.addEventListener("click", () => { setNote(false); env.focus(); });
+      document.addEventListener("click", (e) => {
+        const t = e.target as Element;
+        if (!t.closest(".more")) setMenu(false);
+        if (!t.closest(".mail")) setNote(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (!note.hidden) { setNote(false); env.focus(); }
+        if (menu.getAttribute("aria-expanded") === "true") { setMenu(false); menu.focus(); }
+      });
+
+      const up = $("up");
+      const bar = document.querySelector<HTMLElement>(".progress");
+      const onScroll = () => {
+        up.classList.toggle("show", scrollY > 500);
+        const max = root.scrollHeight - innerHeight;
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+      };
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+      up.addEventListener("click", () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+const paths = ["", "blog", "blog/jwt-mistakes", "about", "projects", "talks", "certificates", "coffee"];
+const all = paths.flatMap((p) => [`/${p}`, p ? `/en/${p}` : "/en"]);
+
+for (const url of all)
+  test(`page ${url}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("response", (r) => { if (r.status() >= 400 && r.url().includes("localhost")) errors.push(`${r.status()} ${r.url()}`); });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const theme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(url);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${theme} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target + " " + n.failureSummary?.slice(0, 160)).join(" | ")}`)).toEqual([]);
+    }
+    for (const width of [360, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow ${width}`).toBeLessThanOrEqual(0);
+    }
+    const links = await page.evaluate(() => [...document.links].map((a) => a.href).filter((h) => h.startsWith(location.origin)));
+    for (const l of new Set(links)) expect((await page.request.get(l)).status(), l).toBe(200);
+    expect(errors).toEqual([]);
+  });
+
+test("interactions", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("a.tile").first().hover();
+  await expect(page.locator("#cap-title")).toContainText("Telegram Bot");
+  await page.locator("#theme").click();
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
+  await page.locator("#envelope").click();
+  await expect(page.locator("#note")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#note")).toBeHidden();
+  await page.locator("#more-btn").click();
+  await page.getByRole("link", { name: "Loyihalar" }).click();
+  await expect(page).toHaveURL(/projects$/);
+  await page.getByRole("button", { name: /Frilans/ }).click();
+  await expect(page.locator(".grid li:visible")).toHaveCount(3);
+  await page.goto("/blog");
+  await page.locator(".card").nth(3).focus();
+  await expect(page.locator(".detail:visible p").first()).toContainText("JWT");
+});

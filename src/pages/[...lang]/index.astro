@@ -1,0 +1,47 @@
+---
+import Base from "@/layouts/Base.astro";
+import { formatDate, langPaths, type Lang } from "@/lib/i18n";
+import { getActivityByYear, kinds, type Kind } from "@/lib/posts";
+import { site } from "@/data/site";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const years = await getActivityByYear(lang);
+const intro = lang === "uz" ? "Software Engineer, Toshkent. Backend, Telegram botlar va AI agentlar." : "Software Engineer in Tashkent. Backend, Telegram bots and AI agents.";
+---
+<Base lang={lang}>
+  <div class="home">
+    <div class="intro" id="intro">
+      <h1 id="cap-title">{site.name}</h1>
+      <p id="cap-text">{intro}</p>
+    </div>
+    {years.map(([year, items], y) => (
+      <section aria-label={year}>
+        <p class="year">{year}</p>
+        <div class="panel">
+          <div class="panel-top">
+            <h2>{lang === "uz" ? "Faoliyat" : "Activity"}</h2>
+            {y === 0 && <ul class="legend">{(Object.keys(kinds) as Kind[]).map((k) => <li class={k}>{kinds[k][lang]}</li>)}</ul>}
+          </div>
+          <ul class="tiles">
+            {items.map((a, i) => (
+              <li><a class:list={["tile", a.kind]} style={`--i:${i}`} href={a.url} aria-label={`${kinds[a.kind][lang]}: ${a.title}, ${formatDate(a.date, lang)}`} data-title={a.title} data-text={`${kinds[a.kind][lang]}, ${formatDate(a.date, lang)}`}></a></li>
+            ))}
+            {Array.from({ length: (7 - (items.length % 7)) % 7 }, () => <li class="tile empty" aria-hidden="true"></li>)}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+  <script>
+    const title = document.getElementById("cap-title")!;
+    const text = document.getElementById("cap-text")!;
+    const home = [title.textContent!, text.textContent!];
+    const show = ([a, b]: string[]) => { title.textContent = a; text.textContent = b; };
+    for (const t of document.querySelectorAll<HTMLElement>("a.tile")) {
+      const on = () => show([t.dataset.title!, t.dataset.text!]);
+      const off = () => show(home);
+      t.addEventListener("mouseenter", on); t.addEventListener("focus", on);
+      t.addEventListener("mouseleave", off); t.addEventListener("blur", off);
+    }
+  </script>
+</Base>

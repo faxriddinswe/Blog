@@ -1,48 +1,23 @@
 {
-  "name": "portfolio",
-  "version": "0.1.0",
+  "name": "faxriddin-blog",
   "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write .",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.22",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.1",
-    "lucide-react": "^1.94.0",
-    "motion": "^15.0.3",
-    "next": "16.5.3",
-    "next-intl": "^4.17.4",
-    "next-themes": "^0.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-hook-form": "^7.93.0",
-    "simple-icons": "^16.41.0",
-    "zod": "^4.6.7"
+    "@fontsource-variable/figtree": "^5.0.0",
+    "astro": "7.4.12"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "vitest": "^5.1.2"
-  },
-  "packageManager": "pnpm@12.18.0"
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.1",
+    "simple-icons": "16.37.0",
+    "typescript": "^6.0.3"
+  }
 }

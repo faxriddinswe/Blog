@@ -1,0 +1,25 @@
+---
+import Base from "@/layouts/Base.astro";
+import certificates from "@/data/certificates.json";
+import offers from "@/data/offers.json";
+import { formatDate, langPaths, type Lang } from "@/lib/i18n";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+const sorted = [...certificates].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+---
+<Base lang={lang} path="certificates" title={uz ? "Sertifikatlar" : "Certificates"}>
+  <section class="page col about">
+    <h1>{uz ? "Sertifikatlar" : "Certificates"}</h1>
+    <ul class="certs">
+      {sorted.map((c) => (
+        <li id={c.id}><h2>{c.name}</h2><p>{c.issuer}{c.date && <>, <time datetime={c.date}>{formatDate(c.date, lang)}</time></>}</p><p>{c.description[lang]}</p>
+          {c.verify && <a href={c.verify} aria-label={`${uz ? "Haqiqiyligini tekshirish" : "Verify"}: ${c.name}`}>{uz ? "Haqiqiyligini tekshirish" : "Verify"}</a>}</li>
+      ))}
+    </ul>
+    <h2 class="big">{uz ? "Amaliyot takliflari" : "Internship offers"}</h2>
+    <ul class="certs">
+      {offers.map((o) => <li id={o.id}><h3>{o.role[lang]}</h3><p>{o.company}, <time datetime={o.date}>{formatDate(o.date, lang)}</time></p><p>{o.description[lang]}</p></li>)}
+    </ul>
+  </section>
+</Base>

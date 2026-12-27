@@ -1,0 +1,38 @@
+---
+import Base from "@/layouts/Base.astro";
+import { site } from "@/data/site";
+import { langPaths, type Lang } from "@/lib/i18n";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+---
+<Base lang={lang} path="coffee" title={uz ? "Qahva ustida suhbat" : "Coffee chat"}>
+  <section class="page col about">
+    <svg class="cup" viewBox="0 0 160 130" width="150" height="122" aria-hidden="true">
+      <ellipse class="saucer" cx="76" cy="116" rx="68" ry="11" />
+      <path class="mug-h" d="M116 58c34-6 32 38-8 34" />
+      <path class="mug" d="M28 46h96c0 40-14 66-48 66S28 86 28 46Z" />
+      <ellipse class="mug-in" cx="76" cy="46" rx="48" ry="11" /><ellipse class="brew" cx="76" cy="48" rx="40" ry="7" />
+      <path class="steam" d="M60 30c-8-9 8-13 0-24M88 30c-8-9 8-13 0-24" />
+    </svg>
+    <h1>{uz ? "Qahva ustida suhbat" : "Coffee chat"}</h1>
+    <p>{uz ? "Gʻoya, loyiha yoki karyera haqida gaplashmoqchimisiz? Formani toʻldiring, pochta ilovangizda tayyor xat ochiladi." : "Got an idea, a project or a career question? Fill this in and your mail app opens with the message ready."}</p>
+    <form id="coffee" data-to={site.email} data-subject={uz ? "Qahva ustida suhbat" : "Coffee chat"} data-labels={JSON.stringify(uz ? ["Ism", "Vaqt", "Mavzu"] : ["Name", "Time", "Topic"])}>
+      <label for="c-name">{uz ? "Ismingiz" : "Your name"}</label><input id="c-name" name="name" autocomplete="name" required />
+      <label for="c-when">{uz ? "Qulay vaqt" : "A time that suits you"}</label><input id="c-when" name="when" type="datetime-local" required />
+      <label for="c-topic">{uz ? "Nima haqida gaplashamiz?" : "What should we talk about?"}</label><textarea id="c-topic" name="topic" rows="4" required></textarea>
+      <button class="btn" type="submit">{uz ? "Xatni ochish" : "Open the email"}</button>
+      <p class="hint">{uz ? "Pochta ishlatmaysizmi?" : "Not an email person?"} <a href={site.telegramBot}>{uz ? "Telegramda yozing" : "Message me on Telegram"}</a></p>
+    </form>
+  </section>
+  <script>
+    const f = document.getElementById("coffee") as HTMLFormElement;
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const l: string[] = JSON.parse(f.dataset.labels!);
+      const body = [`${l[0]}: ${d.get("name")}`, `${l[1]}: ${String(d.get("when")).replace("T", " ")}`, "", `${l[2]}:`, d.get("topic")].join("\r\n");
+      location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(f.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Base>

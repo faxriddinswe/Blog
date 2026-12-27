@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait.jpg";
+import Base from "@/layouts/Base.astro";
+import Icon from "@/components/Icon.astro";
+import { journey, site, socials, stack } from "@/data/site";
+import { href, langPaths, type Lang } from "@/lib/i18n";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+---
+<Base lang={lang} path="about" title={uz ? "Men haqimda" : "About me"}>
+  <section class="page col about">
+    <h1>{uz ? "Men haqimda" : "About me"}</h1>
+    {uz
+      ? <p>Salom, men <strong>Faxriddin Baxtiyorov</strong>, Toshkentda yashovchi Software Engineerman. Backend tizimlar, Telegram botlar va AI agentlar quraman. Bu ishda 2 yildan ortiq tajribam bor.</p>
+      : <p>Hi, I’m <strong>Faxriddin Baxtiyorov</strong>, a Software Engineer living in Tashkent. I build backend systems, Telegram bots and AI agents, and I have more than 2 years of experience doing it.</p>}
+    <Image src={portrait} alt={uz ? "Faxriddin Baxtiyorovning surati" : "Portrait of Faxriddin Baxtiyorov"} width={1024} loading="eager" />
+    {uz
+      ? <p>Hozir PDP Universityda Software Engineering yoʻnalishida oʻqiyman. Oʻrganganlarimni <a href={href(lang, "blog")}>maqolalarda</a> va <a href={href(lang, "talks")}>maʼruzalarda</a> ulashaman, qurganlarim esa <a href={href(lang, "projects")}>loyihalar</a> sahifasida.</p>
+      : <p>I’m studying Software Engineering at PDP University. I share what I learn in my <a href={href(lang, "blog")}>writing</a> and <a href={href(lang, "talks")}>talks</a>, and what I build is on the <a href={href(lang, "projects")}>projects</a> page.</p>}
+    <h2>{uz ? "Yoʻlim" : "My path"}</h2>
+    <dl>{journey.map((j) => <div><dt>{j.title[lang]}</dt><dd>{j.date[lang]}</dd></div>)}</dl>
+    <h2>{uz ? "Nimalar bilan ishlayman" : "What I work with"}</h2>
+    <dl>{stack.map((s) => <div><dt>{s.label[lang]}</dt><dd>{s.items}</dd></div>)}</dl>
+    <p><a class="btn" href={site.resume}>{uz ? "Rezyumeni koʻrish" : "View my CV"}<Icon name="arrow" size={16} /></a></p>
+    <h2 class="center">{uz ? "Meni kuzating" : "Find me online"}</h2>
+    <ul class="socials">{socials.map((s) => <li><a class={s.id} href={s.href} aria-label={s.label}><Icon name={s.id} size={24} /></a></li>)}</ul>
+  </section>
+</Base>

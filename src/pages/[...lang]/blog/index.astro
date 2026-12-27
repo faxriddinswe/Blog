@@ -1,0 +1,57 @@
+---
+import Base from "@/layouts/Base.astro";
+import Cover from "@/components/Cover.astro";
+import Icon from "@/components/Icon.astro";
+import { formatDate, langPaths, type Lang } from "@/lib/i18n";
+import { getItems } from "@/lib/posts";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const items = await getItems(lang);
+const recent = items.slice(0, 4);
+const rest = items.slice(4);
+const uz = lang === "uz";
+---
+<Base lang={lang} path="blog" title="Blog">
+  <section class="page wide">
+    <h1 class="h-sm">{uz ? "Soʻnggi maqolalar" : "Latest writing"}</h1>
+    <div class="fan">
+      {recent.map((p, i) => (
+        <a href={p.url} class:list={["card", { on: i === 0 }]} data-i={i} aria-label={p.title}><Cover name={p.cover} eager /></a>
+      ))}
+    </div>
+    <div class="details col">
+      {recent.map((p, i) => (
+        <div class="detail" data-i={i} hidden={i !== 0}>
+          <div>
+            <h2>{uz ? "Maqola" : "Article"}</h2><p>{p.title}</p>
+            <h2>{uz ? "Sana" : "Date"}</h2><p><time datetime={p.date}>{formatDate(p.date, lang)}</time></p>
+          </div>
+          <div>
+            <h2>{uz ? "Qisqacha" : "In short"}</h2><p>{p.description}</p>
+            <a class="btn" href={p.url} aria-label={`${uz ? "Oʻqish" : "Read"}: ${p.title}`}>{uz ? "Oʻqish" : "Read"}<Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="col rest">
+    <h2 class="h-sm">{uz ? "Barchasi" : "Everything else"}</h2>
+    <ul class="rows">
+      {rest.map((p) => (
+        <li><a href={p.url}><span>{p.title}{p.platform && <small>{p.platform}<Icon name="out" size={13} /></small>}</span><time datetime={p.date}>{formatDate(p.date, lang)}</time></a></li>
+      ))}
+    </ul>
+  </section>
+  <script>
+    const cards = [...document.querySelectorAll<HTMLElement>(".card")];
+    const details = [...document.querySelectorAll<HTMLElement>(".detail")];
+    const pick = (i: number) => {
+      cards.forEach((c, n) => c.classList.toggle("on", n === i));
+      details.forEach((d, n) => (d.hidden = n !== i));
+    };
+    cards.forEach((c, i) => {
+      c.addEventListener("mouseenter", () => pick(i));
+      c.addEventListener("focus", () => pick(i));
+    });
+  </script>
+</Base>

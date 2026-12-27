@@ -1,0 +1,11 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+interface Props { name: string; alt?: string; width?: number; eager?: boolean; class?: string }
+const { name, alt = "", width = 640, eager = false, class: cls } = Astro.props;
+const photos = import.meta.glob<{ default: ImageMetadata }>("/src/assets/covers/*.jpg", { eager: true });
+const photo = photos[`/src/assets/covers/${name}.jpg`]?.default;
+---
+{photo
+  ? <Image src={photo} alt={alt} width={width} class={cls} loading={eager ? "eager" : "lazy"} />
+  : <img src={`/covers/${name}.svg`} alt={alt} width="640" height="480" class={cls} loading={eager ? "eager" : "lazy"} />}

@@ -1,0 +1,32 @@
+---
+import Base from "@/layouts/Base.astro";
+import Cover from "@/components/Cover.astro";
+import projects from "@/data/projects.json";
+import { langPaths, type Lang } from "@/lib/i18n";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+const type: Record<string, string> = uz ? { personal: "Shaxsiy", freelance: "Frilans" } : { personal: "Personal", freelance: "Freelance" };
+const count = (t: string) => projects.filter((p) => p.type === t).length;
+---
+<Base lang={lang} path="projects" title={uz ? "Loyihalar" : "Projects"}>
+  <section class="page wide">
+    <h1>{uz ? "Loyihalar" : "Projects"}</h1>
+    <p class="sub">{uz ? "Mijozlar uchun va oʻzim uchun qurganlarim" : "Things I built for clients and for myself"}</p>
+    <div class="filters" data-filters>
+      <button type="button" aria-pressed="true" data-f="">{uz ? "Hammasi" : "All"}</button>
+      {Object.keys(type).map((t) => <button type="button" aria-pressed="false" data-f={t}>{type[t]} <span>{count(t)}</span></button>)}
+    </div>
+    <ul class="grid">
+      {projects.map((p) => (
+        <li data-k={p.type}><a class="media" href={p.github}>
+          <span class="thumb"><Cover name={p.id} width={810} /></span>
+          <span class="tag-row"><span class:list={["tag", p.type]}>{type[p.type]}</span>{p.stack.slice(0, 3).join(", ")}</span>
+          <strong>{p.name}</strong>
+          <span class="desc">{p.description[lang]}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  <script>import "@/lib/filter";</script>
+</Base>

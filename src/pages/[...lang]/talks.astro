@@ -1,0 +1,25 @@
+---
+import Base from "@/layouts/Base.astro";
+import talks from "@/data/lectures.json";
+import { langPaths, type Lang } from "@/lib/i18n";
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const uz = lang === "uz";
+---
+<Base lang={lang} path="talks" title={uz ? "Maʼruzalar" : "Talks"}>
+  <section class="page wide">
+    <h1>{uz ? "Maʼruzalar" : "Talks"}</h1>
+    <p class="sub">{uz ? "“Tengdosh Ustoz” kanalidagi chiqishlarim" : "My talks on the “Tengdosh Ustoz” channel, in Uzbek"}</p>
+    <ul class="grid two">
+      {talks.map((t) => (
+        <li><a class="media" href={`https://www.youtube.com/watch?v=${t.youtubeId}`}>
+          <span class="thumb"><img src={`https://i.ytimg.com/vi/${t.youtubeId}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" />
+            <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15l13-7.500z" /></svg></span>
+            <span class="time">{t.duration}</span></span>
+          <span class="tag-row"><span class="tag video">YouTube</span></span>
+          <strong>{t.title[lang]}</strong>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

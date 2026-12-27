@@ -25,8 +25,10 @@ for (const url of all)
 
 test("interactions", async ({ page }) => {
   await page.goto("/");
-  await page.locator("a.tile").first().hover();
-  await expect(page.locator("#cap-title")).toContainText("Telegram bot");
+  await expect(page.locator(".day")).not.toHaveCount(0);
+  await page.locator("a.day.article").last().hover();
+  await expect(page.locator("#cap")).toContainText("Telegram bot");
+  await expect(page.locator(".hero-social a")).toHaveCount(5);
   await page.locator("#theme").click();
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.reload();

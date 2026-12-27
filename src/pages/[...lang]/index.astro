@@ -1,50 +1,79 @@
 ---
+import { Image } from "astro:assets";
+import photo from "@/assets/profile.jpg";
 import Base from "@/layouts/Base.astro";
-import { formatDate, langPaths, type Lang } from "@/lib/i18n";
-import { getActivityByYear, kinds, type Kind } from "@/lib/posts";
-import { site } from "@/data/site";
+import Icon from "@/components/Icon.astro";
+import { site, socials } from "@/data/site";
+import { getContributions } from "@/lib/contributions";
+import { formatDate, href, langPaths, months, type Lang } from "@/lib/i18n";
+import { getActivity, kinds, type Kind } from "@/lib/posts";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const years = await getActivityByYear(lang);
-const intro = lang === "uz" ? "Software Engineer, Toshkent. Backend, Telegram botlar va AI agentlar." : "Software Engineer in Tashkent. Backend, Telegram bots and AI agents.";
+const uz = lang === "uz";
+const [days, activity] = await Promise.all([getContributions(), getActivity(lang)]);
+const total = days.reduce((n, d) => n + d[2], 0);
+const summary = uz ? `Oxirgi bir yilda GitHub’da ${total} ta hissa` : `${total} GitHub contributions in the last year`;
+
+// Weeks run Sunday to Saturday, like GitHub.
+const offset = new Date(`${days[0][0]}T00:00Z`).getUTCDay();
+const cells = days.map(([date, level, count], i) => {
+  const items = activity.filter((a) => a.date === date);
+  const first = items[0];
+  const git = count ? (uz ? `GitHub’da ${count} ta hissa` : `${count} contribution${count > 1 ? "s" : ""}`) : (uz ? "Hissa yoʻq" : "No contributions");
+  const more = items.length > 1 ? (uz ? ` va yana ${items.length - 1} ta` : ` and ${items.length - 1} more`) : "";
+  return {
+    level, first, url: items.length > 1 && first.kind === "article" ? href(lang, "blog") : first?.url,
+    text: `${formatDate(date, lang)}: ${first ? `${kinds[first.kind][lang]}, ${first.title}${more}` : git}`,
+    col: Math.floor((i + offset) / 7) + 1, row: ((i + offset) % 7) + 1, month: Number(date.slice(5, 7)),
+  };
+});
+const weeks = cells[cells.length - 1].col;
+const labels = cells
+  .filter((c, i) => i === 0 || c.month !== cells[i - 1].month)
+  .map((c) => ({ col: c.col, name: months[lang][c.month - 1].slice(0, 3) }))
+  .filter((l, i, all) => l.col <= weeks - 2 && (!all[i + 1] || all[i + 1].col - l.col > 2));
 ---
 <Base lang={lang}>
-  <div class="home">
-    <div class="intro" id="intro">
-      <h1 id="cap-title">{site.name}</h1>
-      <p id="cap-text">{intro}</p>
+  <section class="hero col">
+    <div>
+      <h1>{site.name}</h1>
+      <p class="roles">Software Engineer<br />Forward Deployed Engineer</p>
+      <p class="about-line">{uz ? "Toshkent. Backend, Telegram botlar va AI agentlar." : "Tashkent. Backend, Telegram bots and AI agents."}</p>
+      <ul class="hero-social">{socials.map((s) => <li><a href={s.href} aria-label={s.label}><Icon name={s.id} size={20} /></a></li>)}</ul>
     </div>
-    {years.map(([year, items], y) => (
-      <section aria-label={year}>
-        <p class="year">{year}</p>
-        <div class="panel">
-          <div class="panel-top">
-            <h2>{lang === "uz" ? "Faoliyat" : "Activity"}</h2>
-            {y === 0 && <ul class="legend">{(Object.keys(kinds) as Kind[]).map((k) => <li class={k}>{kinds[k][lang]}</li>)}</ul>}
-          </div>
-          <ul class="tiles">
-            {items.map((a, i) => (
-              <li><a class:list={["tile", a.kind]} style={`--i:${i}`} href={a.url} aria-label={`${kinds[a.kind][lang]}: ${a.title}, ${formatDate(a.date, lang)}`} data-title={a.title} data-text={`${kinds[a.kind][lang]}, ${formatDate(a.date, lang)}`}></a></li>
-            ))}
-            {Array.from({ length: (7 - (items.length % 7)) % 7 }, () => <li class="tile empty" aria-hidden="true"></li>)}
-          </ul>
-        </div>
-      </section>
-    ))}
-  </div>
+    <Image src={photo} alt={uz ? "Faxriddin Baxtiyorovning surati" : "Portrait of Faxriddin Baxtiyorov"} width={400} height={400} loading="eager" fetchpriority="high" />
+  </section>
+  <section class="panel" aria-labelledby="act">
+    <div class="panel-top">
+      <h2 id="act">{uz ? "Faoliyat" : "Activity"}</h2>
+      <ul class="legend">
+        <li class="git">GitHub</li>
+        {(Object.keys(kinds) as Kind[]).map((k) => <li class={k}>{kinds[k][lang]}</li>)}
+      </ul>
+    </div>
+    <div class="graph-wrap">
+      <div class="graph" style={`--weeks:${weeks}`}>
+        {labels.map((l) => <span class="mon" aria-hidden="true" style={`grid-area:1/${l.col}/2/span 3`}>{l.name}</span>)}
+        {cells.map((c) => c.first
+          ? <a class:list={["day", c.first.kind]} style={`grid-area:${c.row + 1}/${c.col}`} href={c.url} aria-label={c.text} data-t={c.text}></a>
+          : <i class={`day l${c.level}`} style={`grid-area:${c.row + 1}/${c.col}`} data-t={c.text}></i>)}
+      </div>
+    </div>
+    <p class="cap-line" id="cap">{summary}</p>
+  </section>
   <script>
     document.addEventListener("astro:page-load", () => {
-      const title = document.getElementById("cap-title");
-      const text = document.getElementById("cap-text");
-      if (!title || !text) return;
-      const home = [title.textContent!, text.textContent!];
-      const show = ([a, b]: string[]) => { title.textContent = a; text.textContent = b; };
-      for (const t of document.querySelectorAll<HTMLElement>("a.tile")) {
-        const on = () => show([t.dataset.title!, t.dataset.text!]);
-        const off = () => show(home);
-        t.addEventListener("mouseenter", on); t.addEventListener("focus", on);
-        t.addEventListener("mouseleave", off); t.addEventListener("blur", off);
-      }
+      const cap = document.getElementById("cap");
+      const wrap = document.querySelector<HTMLElement>(".graph-wrap");
+      if (!cap || !wrap) return;
+      wrap.scrollLeft = wrap.scrollWidth; // phones start at the latest weeks
+      const home = cap.textContent;
+      const show = (e: Event) => (cap.textContent = (e.target as HTMLElement).dataset?.t ?? home);
+      const reset = () => (cap.textContent = home);
+      wrap.addEventListener("mouseover", show);
+      wrap.addEventListener("focusin", show);
+      wrap.addEventListener("mouseleave", reset);
+      wrap.addEventListener("focusout", reset);
     });
   </script>
 </Base>

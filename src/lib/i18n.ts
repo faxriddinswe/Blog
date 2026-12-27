@@ -13,7 +13,7 @@ export const href = (lang: Lang, path = "") => {
   return p ? `/en/${p}` : "/en";
 };
 
-const months: Record<Lang, string[]> = {
+export const months: Record<Lang, string[]> = {
   uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };

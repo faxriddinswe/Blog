@@ -27,14 +27,11 @@ export const kinds: Record<Kind, L10n> = {
 };
 export interface Activity { kind: Kind; title: string; url: string; date: string }
 
-/** Everything with a real date, newest first, grouped by year for the home page. */
-export async function getActivityByYear(lang: Lang): Promise<[string, Activity[]][]> {
-  const all: Activity[] = [
+/** Everything with a real date, for the activity graph on the home page. */
+export async function getActivity(lang: Lang): Promise<Activity[]> {
+  return [
     ...(await getItems(lang)).map((i) => ({ kind: "article" as const, title: i.title, url: i.url, date: i.date })),
     ...certificates.flatMap((c) => (c.date ? [{ kind: "certificate" as const, title: `${c.name}, ${c.issuer}`, url: href(lang, `certificates#${c.id}`), date: c.date }] : [])),
     ...offers.map((o) => ({ kind: "offer" as const, title: `${o.role[lang]}, ${o.company}`, url: href(lang, `certificates#${o.id}`), date: o.date })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
-  const years = new Map<string, Activity[]>();
-  for (const a of all) years.set(a.date.slice(0, 4), [...(years.get(a.date.slice(0, 4)) ?? []), a]);
-  return [...years];
+  ];
 }

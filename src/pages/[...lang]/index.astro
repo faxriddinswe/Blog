@@ -6,7 +6,7 @@ import Icon from "@/components/Icon.astro";
 import { site, socials } from "@/data/site";
 import { getContributions } from "@/lib/contributions";
 import { formatDate, href, langPaths, months, type Lang } from "@/lib/i18n";
-import { getActivity, kinds, type Kind } from "@/lib/posts";
+import { getActivity, kinds } from "@/lib/posts";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const uz = lang === "uz";
@@ -52,10 +52,6 @@ const labels = cells
   <section class="panel" aria-labelledby="act">
     <div class="panel-top">
       <h2 id="act">{uz ? "Faoliyat" : "Activity"}</h2>
-      <ul class="legend">
-        <li class="git">GitHub</li>
-        {(Object.keys(kinds) as Kind[]).map((k) => <li class={k}>{kinds[k][lang]}</li>)}
-      </ul>
     </div>
     <div class="graph-wrap">
       <div class="graph" style={`--weeks:${weeks}`}>

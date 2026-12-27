@@ -86,9 +86,7 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 .panel { width: min(990px, 100% - 59px); margin: 89px auto 0; padding: 28px 35px 24px; border-radius: 35px; background: var(--panel); box-shadow: var(--shadow); }
 .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
 .panel h2 { font-size: 19px; line-height: 24px; font-weight: 700; color: #e4e4e7; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 16px; color: #b4b4bd; }
-.legend li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; background: var(--c); }
-.git { --c: #26a641; } .article { --c: var(--article); } .certificate { --c: var(--certificate); } .offer { --c: var(--offer); }
+.article { --c: var(--article); } .certificate { --c: var(--certificate); } .offer { --c: var(--offer); }
 .graph-wrap { overflow-x: auto; margin: 0 -35px; padding: 4px 35px 10px; scrollbar-width: none; }
 .graph { display: grid; grid-template-columns: repeat(var(--weeks), minmax(14px, 1fr)); gap: 3px; }
 .mon { font-size: 16px; line-height: 24px; color: #b4b4bd; }
@@ -240,7 +238,7 @@ time { white-space: nowrap; }
   .hero { padding-top: 44px; } .hero > img { width: 128px; height: 128px; margin-right: 7px; } .about-line { font-size: 17px; }
   .hero-btns .btn { padding-inline: 10px; } .hero-social { gap: 8px; margin-left: 0; }
   .panel { margin-top: 48px; padding: 22px 20px 16px; border-radius: 28px; } .graph-wrap { margin-inline: -20px; padding-inline: 20px; }
-  .legend { font-size: 15px; gap: 4px 14px; } .cap-line { font-size: 16px; line-height: 25px; min-height: 50px; }
+  .cap-line { font-size: 16px; line-height: 25px; min-height: 50px; }
   .fan { gap: 34px; padding-top: 32px; } .card img { aspect-ratio: 4 / 3; border-radius: 26px; } .cap { padding: 16px 6px 0; } .cap b { line-height: 28px; } .cap time { font-size: 16px; line-height: 24px; }
   .rest { padding-top: 72px; } .rows { margin-top: 20px; } .rows a { padding: 18px 0; } .rows time { font-size: 16px; }
   .page.post h1 { margin: 36px 0 28px; font-size: clamp(30px, 8.6vw, 38px); }

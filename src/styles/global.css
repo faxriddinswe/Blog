@@ -285,7 +285,7 @@ time { white-space: nowrap; }
 .hero-social .telegram { --b: #1b8fc9; } .hero-social .linkedin { --b: #0a66c2; } .hero-social .github { --b: #6e40c9; } .hero-social .medium { --b: #1a8917; }
 .hero-social .x { --b: var(--ink); } .hero-social .x, .hero-social .x:hover { color: var(--bg); }
 #sent:empty { display: none; }
-@media (max-width: 680px) { main:has(#coffee) ~ .mail { display: none; } }
+@media (max-width: 1000px) { main:has(#coffee) ~ .mail { display: none; } }
 
 /* follow block and coffee form */
 .follow { margin-top: 90px; text-align: center; } .follow h2 { margin-bottom: 18px; font-size: 24px; line-height: 35px; font-weight: 600; }

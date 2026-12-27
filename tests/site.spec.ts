@@ -92,6 +92,7 @@ test("certificate images load and enlarge", async ({ page }) => {
 test("home has blog and resume buttons and the brand", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator(".brand")).toHaveText("Dasturchi kundaligi");
+  await expect(page.locator(".top nav > a")).toHaveCount(0);
   await expect(page.locator(".hero-btns a").first()).toHaveAttribute("href", "/blog");
   const resume = page.getByRole("link", { name: "Resume" });
   await expect(resume).toHaveAttribute("target", "_blank");

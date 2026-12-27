@@ -51,7 +51,6 @@ const more = nav.some((n) => n.path === path);
     <header class="col top">
       <a class="brand" href={href(lang)}>{site.brand}</a>
       <nav aria-label={uz ? "Asosiy menyu" : "Main menu"}>
-        <a href={href(lang, "blog")} aria-current={path === "blog" ? "page" : undefined}>Blog</a>
         <div class="more">
           <button type="button" id="more-btn" aria-expanded="false" aria-controls="more-menu" class:list={{ on: more }}>{uz ? "Yana" : "More"}</button>
           <ul id="more-menu">

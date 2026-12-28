@@ -336,3 +336,15 @@ test.describe("first visit", () => {
     }
   });
 });
+
+test("follow tiles stay on one row and end with coffee", async ({ page }) => {
+  for (const width of [320, 375, 1000]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/en/about");
+    const tiles = page.locator(".follow .socials a");
+    await expect(tiles).toHaveCount(6);
+    await expect(tiles.last()).toHaveAttribute("href", "/en/coffee");
+    expect(new Set(await tiles.evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().top)))).size, String(width)).toBe(1);
+    expect((await tiles.first().boundingBox())!.width, String(width)).toBeGreaterThanOrEqual(38);
+  }
+});

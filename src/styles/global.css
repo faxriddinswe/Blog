@@ -335,3 +335,13 @@ time { white-space: nowrap; }
 .rows a { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; column-gap: 14px; }
 .rows a::before { content: counter(row) "."; color: var(--soft); font-variant-numeric: tabular-nums; }
 @media (max-width: 680px) { .rows a { grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; } .rows time { grid-column: 2; } }
+
+/* follow tiles: light tint and brand-coloured icon in both themes */
+.follow h2 { font-size: 22px; font-weight: 500; }
+.follow .socials { gap: 16px; } .follow .socials > * { flex: 0 0 auto; }
+.follow .socials a { width: 64px; height: 64px; border: 1px solid var(--edge); border-radius: 9px; background: var(--tile); color: var(--s); }
+.follow .socials svg { width: 27px; height: 27px; scale: none; }
+.follow .telegram { --s: #229ed9; --tile: #eff6ff; --edge: #bfdbfe; } .follow .linkedin { --s: #0a7cab; --tile: #eff6ff; --edge: #bfdbfe; }
+.follow .github, .follow .x, .follow .medium { --s: #1f2937; --tile: #f9fafb; --edge: #e5e7eb; } .follow .coffee { --s: #e0a800; --tile: #fefce8; --edge: #fde68a; }
+.follow .linkedin svg { padding: 6px; border-radius: 50%; background: var(--s); color: #fff; }
+@media (max-width: 480px) { .follow .socials { gap: 9px; } .follow .socials > * { flex: 0 1 52px; } .follow .socials a { width: 100%; height: auto; aspect-ratio: 1; } .follow .socials svg { width: 24px; height: 24px; } }

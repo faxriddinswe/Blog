@@ -1,6 +1,6 @@
 ---
 import Icon from "@/components/Icon.astro";
-import { channels } from "@/data/site";
+import { channels, site } from "@/data/site";
 import { href, type Lang } from "@/lib/i18n";
 import type { Category } from "@/lib/posts";
 /** With a category only its channel is shown; without one, both. */
@@ -14,5 +14,6 @@ const uz = lang === "uz";
   <div>
     {shown.map((c) => <a href={c.href} data-channel={c.id}><span class="ic tg"><Icon name="telegram" size={24} /></span><span><strong>{c.name[lang]}</strong>{c.text[lang]}</span></a>)}
     <a href={href(lang, "coffee")}><span class="ic cf"><Icon name="cup" size={24} /></span><span><strong>{uz ? "Qahva" : "Coffee"}</strong>{uz ? "Uchrashib, gaplashib olaylik" : "Pick a time and let’s talk"}</span></a>
+    <a href={site.donate}><span class="ic dn"><Icon name="heart" size={24} /></span><span><strong>{uz ? "Donat" : "Donate"}</strong>{uz ? "Ishimni qoʻllab-quvvatlang" : "Support my work"}</span></a>
   </div>
 </aside>

@@ -6,6 +6,7 @@ export const site = {
   email: "faxriddinswe@gmail.com",
   resume: "/resume.pdf",
   telegramBot: "https://t.me/faxriddin_askbot",
+  donate: "https://taps.so/faxriddin_baxtiyorov",
 };
 
 /** Telegram channels: programming articles link to the first, every other section to the second. */

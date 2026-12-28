@@ -293,20 +293,20 @@ test("blog sections filter the article list in both languages", async ({ page })
   }
 });
 
-test("articles and blog sections link to the matching Telegram channel and to coffee", async ({ page }) => {
-  const code = "https://t.me/faxriddinswe", thoughts = "https://t.me/dasturchi_hikoyasii";
+test("articles and blog sections link to the matching Telegram channel, coffee and donations", async ({ page }) => {
+  const donate = "https://taps.so/faxriddin_baxtiyorov", code = "https://t.me/faxriddinswe", thoughts = "https://t.me/dasturchi_hikoyasii";
   const links = () => page.locator(".support a:visible").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
   for (const [url, channel] of [["blog/fundamentals", code], ["blog/ai-thinking", thoughts], ["blog/naval", thoughts]]) {
     await page.goto(`/${url}`);
-    expect(await links(), url).toEqual([channel, "/coffee"]);
+    expect(await links(), url).toEqual([channel, "/coffee", donate]);
     await page.goto(`/en/${url}`);
-    expect(await links(), url).toEqual([channel, "/en/coffee"]);
+    expect(await links(), url).toEqual([channel, "/en/coffee", donate]);
   }
   await page.goto("/blog");
-  expect(await links()).toEqual([code, thoughts, "/coffee"]);
+  expect(await links()).toEqual([code, thoughts, "/coffee", donate]);
   for (const [name, channel] of [["Fikrlarim", thoughts], ["Dasturlash", code], ["Shaxsiy rivojlanish", thoughts]]) {
     await page.getByRole("button", { name, exact: true }).click();
-    expect(await links(), name).toEqual([channel, "/coffee"]);
+    expect(await links(), name).toEqual([channel, "/coffee", donate]);
   }
 });
 
@@ -342,6 +342,7 @@ test("follow tiles stay on one row and end with coffee", async ({ page }) => {
     const tiles = page.locator(".follow .socials a");
     await expect(tiles).toHaveCount(6);
     await expect(tiles.last()).toHaveAttribute("href", "/en/coffee");
+    await expect(page.locator(".follow .donate")).toHaveAttribute("href", "https://taps.so/faxriddin_baxtiyorov");
     expect(new Set(await tiles.evaluateAll((a) => a.map((x) => Math.round(x.getBoundingClientRect().top)))).size, String(width)).toBe(1);
     expect((await tiles.first().boundingBox())!.width, String(width)).toBeGreaterThanOrEqual(38);
   }

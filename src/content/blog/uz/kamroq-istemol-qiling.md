@@ -10,7 +10,7 @@ Katta korporatsiyalar marketingdan foydalanib, barcha muammolarimizni hal qilish
 
 Haqiqiy echim koʻpincha buning aksi: u **kamroq isteʼmol qilishdan** iborat, koʻp emas.
 
-![Qator turgan xarid sumkalari](../../../assets/covers/consume-less.jpg)
+![Yonib turgan lampochka va “Create more, consume less” yozuvi](../../../assets/covers/consume-less.jpg)
 
 ## Muammo va uning yechimi
 

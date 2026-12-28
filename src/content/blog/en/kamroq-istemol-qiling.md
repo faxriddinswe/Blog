@@ -10,7 +10,7 @@ Big corporations use marketing to convince us that solving every problem means b
 
 The real solution is often the opposite: **consuming less**, not more.
 
-![Shopping bags in a row](../../../assets/covers/consume-less.jpg)
+![A glowing light bulb with the words “Create more, consume less”](../../../assets/covers/consume-less.jpg)
 
 ## The problem and its solution
 

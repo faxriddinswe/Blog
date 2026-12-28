@@ -83,6 +83,7 @@ test("language switches in place without a reload", async ({ page }) => {
 
 test("certificate images load and enlarge", async ({ page }) => {
   await page.goto("/certificates");
+  await expect(page.locator("main")).not.toContainText("Amaliyot");
   await expect(page.locator(".shot")).toHaveCount(11);
   await page.locator(".shot").first().click();
   await expect(page.locator("#zoom")).toBeVisible();

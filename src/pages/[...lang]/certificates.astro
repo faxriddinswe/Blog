@@ -5,7 +5,6 @@ import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
 import Icon from "@/components/Icon.astro";
 import certificates from "@/data/certificates.json";
-import offers from "@/data/offers.json";
 import { formatDate, langPaths, type Lang } from "@/lib/i18n";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -30,10 +29,6 @@ const sorted = await Promise.all(
           </div>
         </li>
       ))}
-    </ul>
-    <h2 class="big">{uz ? "Amaliyot takliflari" : "Internship offers"}</h2>
-    <ul class="certs">
-      {offers.map((o) => <li id={o.id}><h3>{o.role[lang]}</h3><p>{o.company}, <time datetime={o.date}>{formatDate(o.date, lang)}</time></p><p>{o.description[lang]}</p></li>)}
     </ul>
     <Follow lang={lang} />
   </section>

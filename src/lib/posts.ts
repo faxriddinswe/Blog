@@ -1,6 +1,5 @@
 import { getCollection } from "astro:content";
 import certificates from "@/data/certificates.json";
-import offers from "@/data/offers.json";
 import { href, type L10n, type Lang } from "./i18n";
 
 export interface Item { title: string; description: string; url: string; date: string; cover: string; category: Category }
@@ -27,11 +26,10 @@ export async function getItems(lang: Lang): Promise<Item[]> {
   }));
 }
 
-export type Kind = "article" | "certificate" | "offer";
+export type Kind = "article" | "certificate";
 export const kinds: Record<Kind, L10n> = {
   article: { uz: "Maqola", en: "Article" },
   certificate: { uz: "Sertifikat", en: "Certificate" },
-  offer: { uz: "Amaliyot taklifi", en: "Internship offer" },
 };
 export interface Activity { kind: Kind; title: string; url: string; date: string }
 
@@ -40,6 +38,5 @@ export async function getActivity(lang: Lang): Promise<Activity[]> {
   return [
     ...(await getItems(lang)).map((i) => ({ kind: "article" as const, title: i.title, url: i.url, date: i.date })),
     ...certificates.flatMap((c) => (c.date ? [{ kind: "certificate" as const, title: `${c.name}, ${c.issuer}`, url: href(lang, `certificates#${c.id}`), date: c.date }] : [])),
-    ...offers.map((o) => ({ kind: "offer" as const, title: `${o.role[lang]}, ${o.company}`, url: href(lang, `certificates#${o.id}`), date: o.date })),
   ];
 }

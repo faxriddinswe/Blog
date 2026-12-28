@@ -3,7 +3,7 @@
   --bg: #fff; --ink: #27272a; --soft: #52525b; --line: #d4d4d8; --rule: #3f3f46; --fill: #f4f4f5; --raise: #fff;
   --accent: #2448d8; --seal: #2f5bff; --panel: #27272a; --cell: #36363c; --on: #fff;
   --shadow: 0 20px 35px -10px rgb(0 0 0 / .18);
-  --article: #6c8cff; --certificate: #ffc23d; --offer: #ff7ab8;
+  --article: #6c8cff; --certificate: #ffc23d;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -86,7 +86,7 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 .panel { width: min(990px, 100% - 59px); margin: 89px auto 0; padding: 28px 35px 24px; border-radius: 35px; background: var(--panel); box-shadow: var(--shadow); }
 .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
 .panel h2 { font-size: 19px; line-height: 24px; font-weight: 700; color: #e4e4e7; }
-.article { --c: var(--article); } .certificate { --c: var(--certificate); } .offer { --c: var(--offer); }
+.article { --c: var(--article); } .certificate { --c: var(--certificate); }
 .graph-wrap { overflow-x: auto; margin: 0 -35px; padding: 4px 35px 10px; scrollbar-width: none; }
 .graph { display: grid; grid-template-columns: repeat(var(--weeks), minmax(14px, 1fr)); gap: 3px; }
 .mon { font-size: 16px; line-height: 24px; color: #b4b4bd; }

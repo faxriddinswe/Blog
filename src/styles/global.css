@@ -193,7 +193,7 @@ input, textarea { width: 100%; min-height: 59px; margin-bottom: 24px; padding: 1
 .media strong { font-size: 21px; font-weight: 600; }
 .desc, .tag-row { color: var(--soft); font-size: 19px; } .tag-row { font-size: 18px; }
 .tag { margin-right: 10px; padding: 3px 12px; border-radius: 15px; font-size: 16px; font-weight: 600; background: #dfe6ff; color: #1d3bb8; }
-.tag.freelance { background: #d5f5e6; color: #0a5c3b; } .tag.video { background: #ffe0de; color: #a3170d; }
+.tag.video { background: #ffe0de; color: #a3170d; }
 .play { position: absolute; inset: 0; margin: auto; width: 69px; height: 69px; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .94); color: #1c1e26; }
 .time { position: absolute; right: 10px; bottom: 10px; padding: 2px 7px; border-radius: 6px; background: rgb(0 0 0 / .8); color: #fff; font-size: 16px; font-weight: 600; }
 

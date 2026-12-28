@@ -365,7 +365,7 @@ time { white-space: nowrap; }
 .media:hover .view, .media:focus-visible .view { background: var(--ink); color: var(--bg); }
 
 /* about page: text and pictures take turns, then a window onto the Telegram channel */
-.about > img { height: auto; } .about > img.poster { width: min(100%, 440px); margin-inline: auto; }
+.about > img { height: auto; }
 .about .tg-window + p { margin-top: 56px; }
 .tg-window { --tg: #17212b; position: relative; width: min(100%, 540px); margin: 34px auto 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #2f3e4d; border-radius: 14px; background: #0e1621; color: #f1f5f8; box-shadow: 0 24px 50px rgb(0 0 0 / .28); transition: translate .15s; }
 .tg-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 30px; background: #1f2c38; color: #b4c1cc; font-size: 14px; font-weight: 600; }

@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import laptop from "@/assets/profile.jpg";
 import portrait from "@/assets/portrait.jpg";
-import talk from "@/assets/talk.jpg";
 import Channel from "@/components/Channel.astro";
 import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
@@ -23,7 +22,6 @@ const [code, thoughts] = channels;
     {uz
       ? <p>Bilganimni boshqalarga tushuntirib berishni yaxshi koʻraman. “Tengdosh Ustoz” YouTube kanalida <strong>negativ bilimlar</strong> va <strong>miya bloklari</strong> haqida gapirganman, ikkalasini <a href={href(lang, "talks")}>maʼruzalar</a> sahifasida koʻrish mumkin. Tadbiringizga taklif qilmoqchi boʻlsangiz, <a href={href(lang, "coffee")}>menga yozing</a>.</p>
       : <p>I like explaining what I know to other people. I spoke about <strong>negative knowledge</strong> and <strong>mental blocks</strong> on the “Tengdosh Ustoz” YouTube channel, and you can watch both on the <a href={href(lang, "talks")}>talks</a> page. If you would like me at your event, <a href={href(lang, "coffee")}>drop me a line</a>.</p>}
-    <Image src={talk} class="poster" alt={uz ? "Faxriddin Baxtiyorov maʼruzasining afishasi" : "Poster of Faxriddin Baxtiyorov’s talk"} width={534} />
     {uz
       ? <p>Koʻp vaqtim kod yozish bilan oʻtadi. Ingliz tili ustozi uchun platforma, AI yordamida yozma ishni tekshiruvchi xizmat va talabalar uchun qoʻllanma qurdim. Hammasi <a href={href(lang, "projects")}>loyihalar</a> sahifasida, ish tajribam esa <a href={site.resume} target="_blank" rel="noopener">rezyumeda</a>.</p>
       : <p>Most of my time goes into writing code. I have built a platform for an English teacher, a service that checks exam writing with AI and a guide for students. They are all on the <a href={href(lang, "projects")}>projects</a> page, and my experience is in my <a href={site.resume} target="_blank" rel="noopener">resume</a>.</p>}

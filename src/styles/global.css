@@ -336,13 +336,13 @@ time { white-space: nowrap; }
 .rows a::before { content: counter(row) "."; color: var(--soft); font-variant-numeric: tabular-nums; }
 @media (max-width: 680px) { .rows a { grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; } .rows time { grid-column: 2; } }
 
-/* follow tiles: light tint and brand-coloured icon in both themes */
+/* follow tiles: white with the logo in its own colour, in both themes */
 .follow h2 { font-size: 22px; font-weight: 500; }
 .follow .socials { gap: 16px; } .follow .socials > * { flex: 0 0 auto; }
 .follow .socials a { width: 64px; height: 64px; border: 1px solid var(--edge); border-radius: 9px; background: var(--tile); color: var(--s); }
 .follow .socials svg { width: 27px; height: 27px; scale: none; }
-.follow .telegram { --s: #0f86c1; --tile: #bfe6fb; --edge: #7cc8f0; } .follow .linkedin { --s: #0a5fb8; --tile: #c3d7ff; --edge: #8fb4fa; }
-.follow .github { --s: #5b2fb3; --tile: #dccdfb; --edge: #b99cf3; } .follow .x { --s: #15171c; --tile: #cfd4de; --edge: #a4acbb; }
-.follow .medium { --s: #11702a; --tile: #bdebc8; --edge: #84d49a; } .follow .coffee { --s: #8a5a00; --tile: #ffdf7a; --edge: #f2bf33; }
+.follow .socials a { --tile: #fff; --edge: #d5d8de; }
+.follow .telegram { --s: #1c93d1; } .follow .linkedin { --s: #0a66c2; } .follow .github, .follow .x, .follow .medium { --s: #000; }
+.follow .socials .coffee { --s: #8a5a00; --tile: #ffdf7a; --edge: #f2bf33; }
 .follow .linkedin svg { padding: 6px; border-radius: 50%; background: var(--s); color: #fff; }
 @media (max-width: 480px) { .follow .socials { gap: 9px; } .follow .socials > * { flex: 0 1 52px; } .follow .socials a { width: 100%; height: auto; aspect-ratio: 1; } .follow .socials svg { width: 24px; height: 24px; } }

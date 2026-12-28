@@ -7,5 +7,5 @@ const { lang } = Astro.props;
 ---
 <section class="follow">
   <h2>{lang === "uz" ? "Meni kuzating" : "Follow me on"}</h2>
-  <ul class="socials">{socials.map((s) => <li><a class={s.id} href={s.href} aria-label={s.label}><Icon name={s.id} size={24} /></a></li>)}<li><a class="coffee" href={href(lang, "coffee")} aria-label={lang === "uz" ? "Qahva" : "Coffee"}><Icon name="togo" size={24} /></a></li></ul>
+  <ul class="socials">{socials.map((s) => <li><a class={s.id} href={s.href} aria-label={s.label}><Icon name={s.id === "medium" ? "medium-m" : s.id} size={24} /></a></li>)}<li><a class="coffee" href={href(lang, "coffee")} aria-label={lang === "uz" ? "Qahva" : "Coffee"}><Icon name="togo" size={24} /></a></li></ul>
 </section>

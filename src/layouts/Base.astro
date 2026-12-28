@@ -11,9 +11,14 @@ interface Props { lang: Lang; path?: string; title?: string; description?: strin
 const { lang, path = "", title, description, article = false } = Astro.props;
 const uz = lang === "uz";
 const full = title ? `${title} | ${site.name}` : `${site.name}, Forward Deployed Engineer`;
-const desc = description ?? (uz
-  ? "Faxriddin Baxtiyorovning shaxsiy sayti: backend, Telegram botlar va AI agentlar haqida maqolalar va loyihalar."
-  : "Personal site of Faxriddin Baxtiyorov: writing and projects about backend, Telegram bots and AI agents.");
+const intro = {
+  uz: "Forward Deployed Engineer. Kengayadigan yirik tizimlar va AI avtomatlashtirish mahsulotlarini quraman.",
+  en: "Forward Deployed Engineer. I build scalable, large-scale systems and AI automation products.",
+};
+const desc = description ?? intro[lang];
+// The bare domain opens in English on a first visit, so its share preview is English too (messengers do not run the redirect).
+const shareLang: Lang = path === "" ? "en" : lang;
+const shareDesc = description ?? intro[shareLang];
 const abs = (p: string) => new URL(p, Astro.site).href;
 const more = nav.some((n) => n.path === path);
 ---
@@ -29,12 +34,12 @@ const more = nav.some((n) => n.path === path);
     <link rel="alternate" hreflang="en" href={abs(href("en", path))} />
     <link rel="alternate" hreflang="x-default" href={abs(href("en", path))} />
     <meta property="og:title" content={title ?? site.name} />
-    <meta property="og:description" content={desc} />
+    <meta property="og:description" content={shareDesc} />
     <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:url" content={abs(href(lang, path))} />
     <meta property="og:site_name" content={site.name} />
     <!-- A picture of the home page (1200x630). Raise ?v= when it changes: messengers cache it. -->
-    <meta property="og:image" content={abs(`/og-${lang}.jpg?v=2`)} />
+    <meta property="og:image" content={abs(`/og-${shareLang}.jpg?v=2`)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${site.name}, Forward Deployed Engineer`} />

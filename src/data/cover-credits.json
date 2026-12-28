@@ -1,9 +1,9 @@
 {
   "consume-less": {
-    "title": "Paint brushes on canvas",
+    "title": "Create more, consume less",
     "creator": null,
-    "license": "Unsplash License",
-    "source": "https://images.unsplash.com/photo-1513364776144-60967b0f800f"
+    "license": null,
+    "source": "Supplied by the site owner"
   },
   "naval": {
     "title": "Woman holding stack old books",
@@ -18,16 +18,16 @@
     "source": "Supplied by the site owner"
   },
   "andrew-ng": {
-    "title": "Person meditating at sunrise",
-    "creator": null,
-    "license": "Unsplash License",
-    "source": "https://images.unsplash.com/photo-1506126613408-eca07ce68773"
+    "title": "Don't Panic! The 2026 AI Survival Guide",
+    "creator": "Joshua Young",
+    "license": null,
+    "source": "Supplied by the site owner"
   },
   "https": {
-    "title": "Network cables in a patch panel",
-    "creator": null,
-    "license": "Unsplash License",
-    "source": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8"
+    "title": "How HTTPS works, title page",
+    "creator": "howhttps.works",
+    "license": null,
+    "source": "Supplied by the site owner"
   },
   "fundamentals": {
     "title": "Macro shot of a circuit board",

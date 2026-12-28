@@ -26,7 +26,7 @@ const share = [
 ];
 ---
 <Base lang={lang} path={path} title={title} description={description} article>
-  <div class="wash" aria-hidden="true"><Cover name={cover} width={1280} eager /></div>
+  <div class="wash" data-cover={cover} aria-hidden="true"><Cover name={cover} width={1280} eager /></div>
   <article class="page col post">
     <div class="post-top">
       <a class="back" href={href(lang, "blog")}>{uz ? "Barcha maqolalar" : "All writing"}</a>

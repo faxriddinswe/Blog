@@ -29,6 +29,8 @@ const more = nav.some((n) => n.path === path);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{full}</title>
     <meta name="description" content={desc} />
+    <!-- Proves to Google Search Console that the site is ours; removing it ends the access. -->
+    <meta name="google-site-verification" content="pYUxz-mxMFuLKrVqoov1YVhwVih13SA-RtgePziTxs4" />
     <link rel="canonical" href={abs(href(lang, path))} />
     <link rel="alternate" hreflang="uz" href={abs(href("uz", path))} />
     <link rel="alternate" hreflang="en" href={abs(href("en", path))} />

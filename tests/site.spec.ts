@@ -348,3 +348,12 @@ test("follow tiles stay on one row and end with coffee", async ({ page }) => {
     expect((await tiles.first().boundingBox())!.width, String(width)).toBeGreaterThanOrEqual(38);
   }
 });
+
+test("pages carry their own styles, so a missing CSS file cannot break them", async ({ page }) => {
+  await page.route("**/*.css", (route) => route.abort());
+  for (const url of ["/en", "/blog", "/en/about"]) {
+    await page.goto(url);
+    await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0);
+    await expect(page.locator("body")).toHaveCSS("margin-top", "0px");
+  }
+});

@@ -354,3 +354,7 @@ time { white-space: nowrap; }
 
 /* projects: link to the rest of the work on GitHub */
 .more-work { margin-top: 56px; text-align: center; }
+/* the whole card is the link; .view is its visible button, level across a row */
+.media:has(.view) { height: 100%; display: flex; flex-direction: column; align-items: stretch; }
+.view { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-top: auto; padding: 6px 16px; border-radius: 12px; background: var(--fill); color: var(--ink); font-size: 16px; font-weight: 600; transition: background .15s, color .15s; }
+.media:hover .view, .media:focus-visible .view { background: var(--ink); color: var(--bg); }

@@ -21,6 +21,7 @@ const type: Record<string, string> = uz ? { personal: "Shaxsiy", freelance: "Fri
           <span class="tag-row"><span class:list={["tag", p.type]}>{type[p.type]}</span>{p.stack.slice(0, 3).join(", ")}</span>
           <strong>{p.name}</strong>
           <span class="desc">{p.description[lang]}</span>
+          <span class="view">{uz ? "Koʻrish" : "View"}<Icon name="out" size={16} /></span>
         </a></li>
       ))}
     </ul>

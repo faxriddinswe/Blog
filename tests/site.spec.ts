@@ -361,6 +361,8 @@ test("projects show the four live sites and lead to GitHub", async ({ page }) =>
   const cards = page.locator(".grid li a");
   await expect(cards).toHaveCount(4);
   await expect(page.locator("[data-filters]")).toHaveCount(0);
+  await expect(cards.locator(".view")).toHaveText(["View", "View", "View", "View"]);
+  await page.route("https://writoo.pages.dev/**", (route) => route.fulfill({ body: "ok" }));
   expect(await cards.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).host))).toEqual([
     "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-production-3d1034f4.up.railway.app",
   ]);
@@ -369,4 +371,6 @@ test("projects show the four live sites and lead to GitHub", async ({ page }) =>
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   }
   await expect(page.locator(".more-work a")).toHaveAttribute("href", "https://github.com/faxriddinswe?tab=repositories");
+  await cards.nth(1).locator(".view").click();
+  await expect(page).toHaveURL("https://writoo.pages.dev/");
 });

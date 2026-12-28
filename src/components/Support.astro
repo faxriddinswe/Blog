@@ -14,6 +14,6 @@ const uz = lang === "uz";
   <div>
     {shown.map((c) => <a href={c.href} data-channel={c.id}><span class="ic tg"><Icon name="telegram" size={24} /></span><span><strong>{c.name[lang]}</strong>{c.text[lang]}</span></a>)}
     <a href={href(lang, "coffee")}><span class="ic cf"><Icon name="cup" size={24} /></span><span><strong>{uz ? "Qahva" : "Coffee"}</strong>{uz ? "Uchrashib, gaplashib olaylik" : "Pick a time and let’s talk"}</span></a>
-    <a href={site.donate}><span class="ic dn"><Icon name="heart" size={24} /></span><span><strong>{uz ? "Donat" : "Donate"}</strong>{uz ? "Ishimni qoʻllab-quvvatlang" : "Support my work"}</span></a>
+    <a href={site.donate}><span class="ic dn"><Icon name="heart" size={24} /></span><span><strong>{uz ? "Donat" : "Donate"}</strong>{uz ? "Foydali boʻlgan boʻlsa, qoʻllab-quvvatlang!" : "If it was useful, support my work!"}</span></a>
   </div>
 </aside>

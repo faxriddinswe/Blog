@@ -399,3 +399,15 @@ test("shared links carry a picture of the home page", async ({ page, request }) 
     expect(res.headers()["content-type"]).toBe("image/jpeg");
   }
 });
+
+test("sitemap lists every page once and all of them open", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://www.faxriddinswe.uz/sitemap.xml");
+  const xml = await (await request.get("/sitemap.xml")).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]));
+  expect(new Set(urls.map(String)).size).toBe(urls.length);
+  expect(urls.map((u) => u.pathname)).toEqual(expect.arrayContaining(["/", "/en", "/about", "/en/projects", "/blog/naval", "/en/blog/naval"]));
+  for (const u of urls) {
+    expect(u.host).toBe("www.faxriddinswe.uz");
+    expect((await request.get(u.pathname)).status(), u.pathname).toBe(200);
+  }
+});

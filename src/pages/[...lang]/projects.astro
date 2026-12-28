@@ -2,6 +2,7 @@
 import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
 import Cover from "@/components/Cover.astro";
+import Icon from "@/components/Icon.astro";
 import projects from "@/data/projects.json";
 import { langPaths, type Lang } from "@/lib/i18n";
 export const getStaticPaths = langPaths;
@@ -18,9 +19,9 @@ const count = (t: string) => projects.filter((p) => p.type === t).length;
       <button type="button" aria-pressed="true" data-f="">{uz ? "Hammasi" : "All"}</button>
       {Object.keys(type).map((t) => <button type="button" aria-pressed="false" data-f={t}>{type[t]} <span>{count(t)}</span></button>)}
     </div>
-    <ul class="grid">
+    <ul class="grid two">
       {projects.map((p) => (
-        <li data-k={p.type}><a class="media" href={p.github}>
+        <li data-k={p.type}><a class="media" href={p.url}>
           <span class="thumb"><Cover name={p.id} width={810} /></span>
           <span class="tag-row"><span class:list={["tag", p.type]}>{type[p.type]}</span>{p.stack.slice(0, 3).join(", ")}</span>
           <strong>{p.name}</strong>
@@ -28,6 +29,7 @@ const count = (t: string) => projects.filter((p) => p.type === t).length;
         </a></li>
       ))}
     </ul>
+    <p class="more-work"><a class="btn" href="https://github.com/faxriddinswe?tab=repositories"><Icon name="github" size={20} />{uz ? "Koʻproq loyihalarim GitHub’da" : "See more of my projects on GitHub"}</a></p>
     <Follow lang={lang} />
   </section>
   <script>import "@/lib/filter";</script>

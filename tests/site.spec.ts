@@ -43,7 +43,7 @@ test("interactions", async ({ page }) => {
   await page.getByRole("link", { name: "Loyihalar" }).click();
   await expect(page).toHaveURL(/projects$/);
   await page.getByRole("button", { name: /Frilans/ }).click();
-  await expect(page.locator(".grid li:visible")).toHaveCount(3);
+  await expect(page.locator(".grid li:visible")).toHaveCount(1);
   await page.goto("/blog");
   await page.locator(".card").nth(3).focus();
   await expect(page.locator(".detail:visible p").first()).toContainText("JWT");
@@ -356,4 +356,18 @@ test("pages carry their own styles, so a missing CSS file cannot break them", as
     await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(0);
     await expect(page.locator("body")).toHaveCSS("margin-top", "0px");
   }
+});
+
+test("projects show the four live sites and lead to GitHub", async ({ page }) => {
+  await page.goto("/en/projects");
+  const cards = page.locator(".grid li a");
+  await expect(cards).toHaveCount(4);
+  expect(await cards.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).host))).toEqual([
+    "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-production-3d1034f4.up.railway.app",
+  ]);
+  for (const img of await cards.locator("img").all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator(".more-work a")).toHaveAttribute("href", "https://github.com/faxriddinswe?tab=repositories");
 });

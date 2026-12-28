@@ -351,3 +351,6 @@ time { white-space: nowrap; }
 
 /* home page a touch smaller on desktop */
 @media (min-width: 681px) { .hero, .panel { zoom: .92; } .hero.col { width: calc(min(634px, 100vw - 40px) / .92); } }
+
+/* projects: link to the rest of the work on GitHub */
+.more-work { margin-top: 56px; text-align: center; }

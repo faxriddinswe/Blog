@@ -280,10 +280,6 @@ time { white-space: nowrap; }
 @media (max-width: 340px) { .hero-btns .btn { gap: 5px; font-size: 16px; } }
 @media (max-width: 680px) { .panel { display: none; } main:has(.hero) + footer { padding-top: 12px; } }
 
-/* brand colours for the home page socials */
-.hero-social a, .hero-social a:hover { background: var(--b); color: #fff; }
-.hero-social .telegram { --b: #1b8fc9; } .hero-social .linkedin { --b: #0a66c2; } .hero-social .github { --b: #6e40c9; } .hero-social .medium { --b: #1a8917; }
-.hero-social .x { --b: var(--ink); } .hero-social .x, .hero-social .x:hover { color: var(--bg); }
 #sent:empty { display: none; }
 @media (max-width: 1000px) { main:has(#coffee) ~ .mail { display: none; } }
 
@@ -336,13 +332,15 @@ time { white-space: nowrap; }
 .rows a::before { content: counter(row) "."; color: var(--soft); font-variant-numeric: tabular-nums; }
 @media (max-width: 680px) { .rows a { grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; } .rows time { grid-column: 2; } }
 
-/* follow tiles: white with the logo in its own colour, X inverted, in both themes */
+/* social tiles (follow block and home): white with the logo in its own colour, GitHub and X inverted, in both themes */
 .follow h2 { font-size: 22px; font-weight: 500; }
 .follow .socials { gap: 16px; } .follow .socials > * { flex: 0 0 auto; }
-.follow .socials a { width: 64px; height: 64px; border: 1px solid var(--edge); border-radius: 9px; background: var(--tile); color: var(--s); }
+.follow .socials a { width: 64px; height: 64px; }
 .follow .socials svg { width: 27px; height: 27px; scale: none; }
-.follow .socials a { --tile: #fff; --edge: #d5d8de; }
-.follow .telegram { --s: #1c93d1; } .follow .linkedin { --s: #0a66c2; } .follow .github, .follow .medium { --s: #000; } .follow .socials .x { --s: #fff; --tile: #000; --edge: #3a3d44; }
-.follow .socials .coffee { --s: #8a5a00; --tile: #ffdf7a; --edge: #f2bf33; }
-.follow .linkedin svg { padding: 6px; border-radius: 50%; background: var(--s); color: #fff; }
+:is(.follow .socials, .hero-social) a, :is(.follow .socials, .hero-social) a:hover { border: 1px solid var(--edge, #d5d8de); border-radius: 9px; background: var(--tile, #fff); color: var(--s); }
+:is(.follow .socials, .hero-social) .telegram { --s: #1c93d1; } :is(.follow .socials, .hero-social) .linkedin { --s: #0a66c2; } :is(.follow .socials, .hero-social) .medium { --s: #000; }
+:is(.follow .socials, .hero-social) :is(.github, .x) { --s: #fff; --tile: #000; --edge: #3a3d44; }
+:is(.follow .socials, .hero-social) .coffee { --s: #8a5a00; --tile: #ffdf7a; --edge: #f2bf33; }
+:is(.follow .socials, .hero-social) .linkedin svg { padding: var(--pad, 6px); border-radius: 50%; background: var(--s); color: #fff; }
+.hero-social { --pad: 4px; }
 @media (max-width: 480px) { .follow .socials { gap: 9px; } .follow .socials > * { flex: 0 1 52px; } .follow .socials a { width: 100%; height: auto; aspect-ratio: 1; } .follow .socials svg { width: 24px; height: 24px; } }

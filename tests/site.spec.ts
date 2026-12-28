@@ -412,3 +412,19 @@ test("sitemap lists every page once and all of them open", async ({ request }) =
     expect((await request.get(u.pathname)).status(), u.pathname).toBe(200);
   }
 });
+
+test("talks play on the page, one at a time", async ({ page }) => {
+  await page.route(/youtube-nocookie\.com/, (r) => r.fulfill({ contentType: "text/html", body: "player" }));
+  await page.goto("/en/talks");
+  const cards = page.locator("a[data-video]");
+  await expect(cards).toHaveCount(2);
+  const [first, second] = await cards.evaluateAll((a) => a.map((c) => (c as HTMLElement).dataset.video!));
+  await cards.first().click();
+  await expect(page.locator(".thumb iframe")).toHaveAttribute("src", new RegExp(`/embed/${first}\\?autoplay=1`));
+  await expect(page).toHaveURL(/\/en\/talks$/);
+  await expect(page.locator(".media .tag[href]")).toHaveAttribute("href", `https://www.youtube.com/watch?v=${first}`);
+  await cards.first().click();
+  await expect(page.locator(".thumb iframe")).toHaveCount(1);
+  await expect(page.locator(".thumb iframe")).toHaveAttribute("src", new RegExp(second));
+  await expect(cards).toHaveCount(1);
+});

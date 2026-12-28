@@ -13,7 +13,7 @@ const uz = lang === "uz";
     <p class="sub">{uz ? "“Tengdosh Ustoz” kanalidagi chiqishlarim" : "My talks on the “Tengdosh Ustoz” channel, in Uzbek"}</p>
     <ul class="grid two">
       {talks.map((t) => (
-        <li><a class="media" href={`https://www.youtube.com/watch?v=${t.youtubeId}`}>
+        <li><a class="media" data-video={t.youtubeId} href={`https://www.youtube.com/watch?v=${t.youtubeId}`}>
           <span class="thumb"><img src={`https://i.ytimg.com/vi/${t.youtubeId}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" />
             <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15l13-7.500z" /></svg></span>
             <span class="time">{t.duration}</span></span>
@@ -24,4 +24,34 @@ const uz = lang === "uz";
     </ul>
     <Follow lang={lang} />
   </section>
+  <script>
+    // The card is a plain YouTube link; a normal click plays the video here instead.
+    let stop = () => {};
+    document.addEventListener("click", (e) => {
+      const card = (e.target as Element).closest<HTMLAnchorElement>("a[data-video]");
+      if (!card || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      stop();
+      const title = card.querySelector("strong")!.textContent!;
+      const frame = Object.assign(document.createElement("iframe"), {
+        src: `https://www.youtube-nocookie.com/embed/${card.dataset.video}?autoplay=1&playsinline=1&rel=0`,
+        title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true,
+        referrerPolicy: "strict-origin-when-cross-origin",
+      });
+      const player = document.createElement("div");
+      player.className = "media";
+      const box = document.createElement("div");
+      box.className = "thumb";
+      box.append(frame);
+      const tag = Object.assign(document.createElement("a"), { className: "tag video", href: card.href, target: "_blank", rel: "noopener", textContent: "YouTube" });
+      const row = document.createElement("span");
+      row.className = "tag-row";
+      row.append(tag);
+      player.append(box, row, Object.assign(document.createElement("strong"), { textContent: title }));
+      card.replaceWith(player);
+      frame.focus();
+      // one video at a time: the next click puts this card back
+      stop = () => player.replaceWith(card);
+    });
+  </script>
 </Base>

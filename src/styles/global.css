@@ -191,6 +191,7 @@ input, textarea { width: 100%; min-height: 59px; margin-bottom: 24px; padding: 1
 .media { display: grid; gap: 10px; }
 .thumb { position: relative; display: block; margin-bottom: 4px; overflow: hidden; border-radius: 20px; background: var(--fill); }
 .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: scale .3s; }
+.thumb iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .media:hover img { scale: 1.04; }
 .media strong { font-size: 21px; font-weight: 600; }
 .desc, .tag-row { color: var(--soft); font-size: 19px; } .tag-row { font-size: 18px; }

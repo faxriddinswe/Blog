@@ -348,3 +348,6 @@ time { white-space: nowrap; }
 .hero-social .linkedin { --b: #0a66c2; } .hero-social :is(.github, .x) { --b: #000; box-shadow: 0 0 0 1px #3a3d44; } .hero-social .x svg { width: 22px; height: 22px; }
 .hero-social .medium, .hero-social .medium:hover { background: #fff; color: #000; box-shadow: 0 0 0 1px #d5d8de; }
 @media (max-width: 480px) { .follow .socials { gap: 9px; } .follow .socials > * { flex: 0 1 52px; } .follow .socials a { width: 100%; height: auto; aspect-ratio: 1; } .follow .socials svg { width: 24px; height: 24px; } }
+
+/* home page a touch smaller on desktop */
+@media (min-width: 681px) { .hero, .panel { zoom: .92; } .hero.col { width: calc(min(634px, 100vw - 40px) / .92); } }

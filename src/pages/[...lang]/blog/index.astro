@@ -13,7 +13,7 @@ const uz = lang === "uz";
 ---
 <Base lang={lang} path="blog" title="Blog">
   <section class="page wide">
-    <h1 class="h-sm">{uz ? "Soʻnggi maqolalar" : "Latest writing"}</h1>
+    <h1 class="h-sm">{uz ? "Soʻnggi maqolalar" : "Latest Articles"}</h1>
     <div class="fan">
       {recent.map((p, i) => (
         <a href={p.url} class:list={["card", { on: i === 0 }]} data-i={i} aria-label={p.title}><Cover name={p.cover} eager /><span class="cap" aria-hidden="true"><b>{p.title}</b><time datetime={p.date}>{formatDate(p.date, lang)}</time></span></a>

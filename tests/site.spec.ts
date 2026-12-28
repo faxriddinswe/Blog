@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const paths = ["", "blog", "blog/jwt-mistakes", "blog/andrew-ng", "about", "projects", "talks", "certificates", "coffee"];
+const paths = ["", "blog", "blog/fundamentals", "blog/andrew-ng", "about", "projects", "talks", "certificates", "coffee"];
 const all = paths.flatMap((p) => [`/${p}`, p ? `/en/${p}` : "/en"]);
 
 for (const url of all)
@@ -29,7 +29,7 @@ test("interactions", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".day")).not.toHaveCount(0);
   await page.locator("a.day.article").last().hover();
-  await expect(page.locator("#cap")).toContainText("Telegram bot");
+  await expect(page.locator("#cap")).toContainText("AI inson tafakkuriga");
   await expect(page.locator(".hero-social a")).toHaveCount(5);
   await page.locator("#theme").click();
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
@@ -42,18 +42,16 @@ test("interactions", async ({ page }) => {
   await page.locator("#more-btn").click();
   await page.getByRole("link", { name: "Loyihalar" }).click();
   await expect(page).toHaveURL(/projects$/);
-  await page.getByRole("button", { name: /Frilans/ }).click();
-  await expect(page.locator(".grid li:visible")).toHaveCount(1);
   await page.goto("/blog");
   await page.locator(".card").nth(3).focus();
-  await expect(page.locator(".detail:visible p").first()).toContainText("JWT");
+  await expect(page.locator(".detail:visible p").first()).toContainText("Kamroq");
 });
 
 test("every article is on this site, in both languages, with an image inside", async ({ page }) => {
   for (const [list, prefix] of [["/blog", "/blog/"], ["/en/blog", "/en/blog/"]]) {
     await page.goto(list);
     const hrefs = await page.locator(".rows a").evaluateAll((a) => a.map((x) => x.getAttribute("href")!));
-    expect(hrefs).toHaveLength(12);
+    expect(hrefs).toHaveLength(7);
     for (const h of hrefs) {
       expect(h.startsWith(prefix), h).toBe(true);
       const html = await (await page.request.get(h)).text();
@@ -65,17 +63,17 @@ test("every article is on this site, in both languages, with an image inside", a
 });
 
 test("language switches in place without a reload", async ({ page }) => {
-  await page.goto("/blog/jwt-mistakes");
+  await page.goto("/blog/fundamentals");
   await page.evaluate(() => { (window as any).same = true; scrollTo(0, 900); });
   await page.evaluate(() => document.querySelector<HTMLElement>(".lang[hreflang=en]")!.click());
-  await expect(page).toHaveURL(/\/en\/blog\/jwt-mistakes$/);
-  await expect(page.locator("h1")).toContainText("5 JWT Authentication Mistakes");
+  await expect(page).toHaveURL(/\/en\/blog\/fundamentals$/);
+  await expect(page.locator("h1")).toContainText("Why fundamentals matter");
   expect(await page.evaluate(() => (window as any).same)).toBe(true);
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500);
   await page.locator("#theme").click();
   const theme = await page.evaluate(() => document.documentElement.dataset.theme);
   await page.evaluate(() => document.querySelector<HTMLElement>(".lang[hreflang=uz]")!.click());
-  await expect(page.locator("h1")).toContainText("JWT xatosi");
+  await expect(page.locator("h1")).toContainText("fundamental bilimlar");
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(theme);
   await page.locator("#more-btn").click();
   await expect(page.locator("#more-btn")).toHaveAttribute("aria-expanded", "true");
@@ -108,7 +106,7 @@ test("home has blog and resume buttons and the brand", async ({ page, request })
 
 test("phone: floating buttons step aside while scrolling down", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/blog/jwt-mistakes");
+  await page.goto("/blog/fundamentals");
   await expect(page.locator(".mail")).toHaveCSS("opacity", "1");
   await page.mouse.move(180, 400);
   await page.mouse.wheel(0, 900);
@@ -134,7 +132,7 @@ test("phone home: photo comes first and nothing covers the introduction", async 
 });
 
 test("header has one language button and the theme button on every page type", async ({ page }) => {
-  for (const [url, label, other] of [["/", "UZ", "/en"], ["/en/blog/jwt-mistakes", "EN", "/blog/jwt-mistakes"], ["/about", "UZ", "/en/about"]]) {
+  for (const [url, label, other] of [["/", "UZ", "/en"], ["/en/blog/fundamentals", "EN", "/blog/fundamentals"], ["/about", "UZ", "/en/about"]]) {
     await page.goto(url);
     await expect(page.locator("[data-lang]")).toHaveCount(1);
     await expect(page.locator(".top .lang")).toHaveText(label);
@@ -160,7 +158,7 @@ test("phone header uses a hamburger that opens the menu on screen", async ({ pag
 });
 
 test("back to top appears while scrolling and scrolls up smoothly", async ({ page }) => {
-  for (const [width, url] of [[375, "/blog/jwt-mistakes"], [1280, "/en/blog/jwt-mistakes"]] as const) {
+  for (const [width, url] of [[375, "/blog/fundamentals"], [1280, "/en/blog/fundamentals"]] as const) {
     await page.setViewportSize({ width, height: 760 });
     await page.goto(url);
     await expect(page.locator("#up")).toBeHidden();
@@ -280,9 +278,9 @@ test("site icons and the home screen manifest load", async ({ page, request }) =
 
 test("blog sections filter the article list in both languages", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 700 });
-  for (const [url, sections] of [["/blog", { "Dasturlash": 7, "Shaxsiy rivojlanish": 3, "Fikrlarim": 2, "Barchasi": 12 }], ["/en/blog", { "Programming": 7, "Personal growth": 3, "My thoughts": 2, "All": 12 }]] as const) {
+  for (const [url, sections] of [["/blog", { "Dasturlash": 2, "Shaxsiy rivojlanish": 3, "Fikrlarim": 2, "Barchasi": 7 }], ["/en/blog", { "Programming": 2, "Personal growth": 3, "My thoughts": 2, "All": 7 }]] as const) {
     await page.goto(url);
-    await expect(page.locator(".rows li:visible")).toHaveCount(12);
+    await expect(page.locator(".rows li:visible")).toHaveCount(7);
     const [title, date] = await page.locator(".rows li").last().evaluate((li) => ["span", "time"].map((s) => getComputedStyle(li.querySelector(s)!).color));
     expect(title, "title stands out from the date").not.toBe(date);
     for (const [name, count] of Object.entries(sections)) {
@@ -298,7 +296,7 @@ test("blog sections filter the article list in both languages", async ({ page })
 test("articles and blog sections link to the matching Telegram channel and to coffee", async ({ page }) => {
   const code = "https://t.me/faxriddinswe", thoughts = "https://t.me/dasturchi_hikoyasii";
   const links = () => page.locator(".support a:visible").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
-  for (const [url, channel] of [["blog/jwt-mistakes", code], ["blog/ai-thinking", thoughts], ["blog/naval", thoughts]]) {
+  for (const [url, channel] of [["blog/fundamentals", code], ["blog/ai-thinking", thoughts], ["blog/naval", thoughts]]) {
     await page.goto(`/${url}`);
     expect(await links(), url).toEqual([channel, "/coffee"]);
     await page.goto(`/en/${url}`);
@@ -329,7 +327,7 @@ test.describe("first visit", () => {
     expect(await theme()).toBe("light");
   });
   test("a shared Uzbek link stays Uzbek", async ({ page }) => {
-    for (const url of ["/?uz", "/blog/jwt-mistakes"]) {
+    for (const url of ["/?uz", "/blog/fundamentals"]) {
       await page.goto(url);
       await page.waitForLoadState("networkidle");
       await expect(page.locator("html"), url).toHaveAttribute("lang", "uz");
@@ -362,6 +360,7 @@ test("projects show the four live sites and lead to GitHub", async ({ page }) =>
   await page.goto("/en/projects");
   const cards = page.locator(".grid li a");
   await expect(cards).toHaveCount(4);
+  await expect(page.locator("[data-filters]")).toHaveCount(0);
   expect(await cards.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).host))).toEqual([
     "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-production-3d1034f4.up.railway.app",
   ]);

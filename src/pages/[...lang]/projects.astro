@@ -9,19 +9,14 @@ export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const uz = lang === "uz";
 const type: Record<string, string> = uz ? { personal: "Shaxsiy", freelance: "Frilans" } : { personal: "Personal", freelance: "Freelance" };
-const count = (t: string) => projects.filter((p) => p.type === t).length;
 ---
 <Base lang={lang} path="projects" title={uz ? "Loyihalar" : "Projects"}>
   <section class="page wide">
     <h1>{uz ? "Loyihalar" : "Projects"}</h1>
     <p class="sub">{uz ? "Mijozlar uchun va oʻzim uchun qurganlarim" : "Things I built for clients and for myself"}</p>
-    <div class="filters" data-filters>
-      <button type="button" aria-pressed="true" data-f="">{uz ? "Hammasi" : "All"}</button>
-      {Object.keys(type).map((t) => <button type="button" aria-pressed="false" data-f={t}>{type[t]} <span>{count(t)}</span></button>)}
-    </div>
     <ul class="grid two">
       {projects.map((p) => (
-        <li data-k={p.type}><a class="media" href={p.url}>
+        <li><a class="media" href={p.url}>
           <span class="thumb"><Cover name={p.id} width={810} /></span>
           <span class="tag-row"><span class:list={["tag", p.type]}>{type[p.type]}</span>{p.stack.slice(0, 3).join(", ")}</span>
           <strong>{p.name}</strong>
@@ -32,5 +27,4 @@ const count = (t: string) => projects.filter((p) => p.type === t).length;
     <p class="more-work"><a class="btn" href="https://github.com/faxriddinswe?tab=repositories"><Icon name="github" size={20} />{uz ? "Koʻproq loyihalarim GitHub’da" : "See more of my projects on GitHub"}</a></p>
     <Follow lang={lang} />
   </section>
-  <script>import "@/lib/filter";</script>
 </Base>

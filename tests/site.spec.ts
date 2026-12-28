@@ -12,7 +12,7 @@ for (const url of all)
     page.on("response", (r) => { if (r.status() >= 400 && r.url().includes("localhost")) errors.push(`${r.status()} ${r.url()}`); });
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const theme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: theme });
+      await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
       await page.goto(url);
       expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${theme} ${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target + " " + n.failureSummary?.slice(0, 160)).join(" | ")}`)).toEqual([]);
     }
@@ -83,7 +83,7 @@ test("language switches in place without a reload", async ({ page }) => {
 
 test("certificate images load and enlarge", async ({ page }) => {
   await page.goto("/certificates");
-  await expect(page.locator(".shot")).toHaveCount(10);
+  await expect(page.locator(".shot")).toHaveCount(11);
   await page.locator(".shot").first().click();
   await expect(page.locator("#zoom")).toBeVisible();
   await expect.poll(() => page.locator("#zoom img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(400);
@@ -309,4 +309,29 @@ test("articles and blog sections link to the matching Telegram channel and to co
     await page.getByRole("button", { name, exact: true }).click();
     expect(await links(), name).toEqual([channel, "/coffee"]);
   }
+});
+
+test.describe("first visit", () => {
+  test.use({ storageState: { cookies: [], origins: [] }, colorScheme: "light" });
+  test("opens dark and in English, then remembers the reader's choice", async ({ page }) => {
+    const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/en$/);
+    expect(await theme()).toBe("dark");
+    await page.locator(".top .lang").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "uz");
+    await expect(page).toHaveURL(/4328\/$/);
+    await page.locator("#theme").click();
+    await page.reload();
+    await expect(page).toHaveURL(/4328\/$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "uz");
+    expect(await theme()).toBe("light");
+  });
+  test("a shared Uzbek link stays Uzbek", async ({ page }) => {
+    for (const url of ["/?uz", "/blog/jwt-mistakes"]) {
+      await page.goto(url);
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("html"), url).toHaveAttribute("lang", "uz");
+    }
+  });
 });

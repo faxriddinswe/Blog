@@ -125,8 +125,8 @@
     "issuer": "HarvardX · edX",
     "image": "../assets/certificates/harvardx-cs50.jpg",
     "description": {
-      "uz": "Harvard universitetining CS50 kompyuter fanlari asoslari kursi (HarvardX, edX).",
-      "en": "Harvard University's CS50 introduction to computer science course (HarvardX on edX)."
+      "uz": "Harvard universitetining CS50 kompyuter fanlari asoslari kursi (HarvardX, edX). Rasm edX namunasi (preview), rasmiy sertifikat emas.",
+      "en": "Harvard University's CS50 introduction to computer science course (HarvardX on edX). The image is an edX preview sample, not the official certificate."
     }
   }
 ]

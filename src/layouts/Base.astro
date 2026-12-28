@@ -18,7 +18,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
 const more = nav.some((n) => n.path === path);
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -27,6 +27,7 @@ const more = nav.some((n) => n.path === path);
     <link rel="canonical" href={abs(href(lang, path))} />
     <link rel="alternate" hreflang="uz" href={abs(href("uz", path))} />
     <link rel="alternate" hreflang="en" href={abs(href("en", path))} />
+    <link rel="alternate" hreflang="x-default" href={abs(href("en", path))} />
     <meta property="og:title" content={title ?? site.name} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content={article ? "article" : "website"} />
@@ -38,10 +39,15 @@ const more = nav.some((n) => n.path === path);
     <meta name="apple-mobile-web-app-title" content="Faxriddin" />
     <script is:inline>
       {
+        // First visit to the home page opens in English; after that the last language used is kept. /?uz always stays Uzbek.
+        const saved = () => { try { return localStorage.getItem("lang"); } catch { return null; } };
+        const leave = location.pathname === "/" && document.documentElement.lang === "uz" && saved() !== "uz" && location.search !== "?uz";
+        if (leave) { document.documentElement.style.visibility = "hidden"; location.replace("/en" + location.hash); }
         const apply = (doc) => {
+          if (!leave) try { localStorage.setItem("lang", doc.documentElement.lang); } catch {}
           let t = null;
           try { t = localStorage.getItem("theme"); } catch {}
-          doc.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          doc.documentElement.dataset.theme = t || "dark";
         };
         apply(document);
         // Client-side navigation swaps <html> attributes, so set the theme on the incoming page too.

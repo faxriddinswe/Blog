@@ -7,7 +7,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/uz", "destination": "/", "permanent": false },
+    { "source": "/uz", "destination": "/?uz", "permanent": false },
     { "source": "/uz/lectures", "destination": "/talks", "permanent": false },
     { "source": "/uz/:path*", "destination": "/:path*", "permanent": false },
     { "source": "/en/lectures", "destination": "/en/talks", "permanent": false },

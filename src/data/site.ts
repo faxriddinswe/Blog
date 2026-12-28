@@ -30,16 +30,3 @@ export const socials = [
   { id: "x", label: "X", href: "https://x.com/faxriddinswe" },
   { id: "medium", label: "Medium", href: "https://medium.com/@faxriddinswe" },
 ] as const;
-
-export const stack: { label: L10n; items: string }[] = [
-  { label: { uz: "Tillar", en: "Languages" }, items: "Python, SQL, JavaScript, HTML/CSS" },
-  { label: { uz: "Backend", en: "Backend" }, items: "FastAPI, Django, PostgreSQL, Redis, REST API" },
-  { label: { uz: "Botlar va AI", en: "Bots and AI" }, items: "Telegram bots, LLM, RAG, MCP, AI agents" },
-  { label: { uz: "Vositalar", en: "Tools" }, items: "Docker, Linux, Git" },
-];
-
-export const journey: { title: L10n; date: L10n }[] = [
-  { title: { uz: "Forward Deployed Engineer", en: "Forward Deployed Engineer" }, date: { uz: "2026-yil oktabrdan", en: "Since October 2026" } },
-  { title: { uz: "PDP University, Software Engineering", en: "PDP University, BSc Software Engineering" }, date: { uz: "2025–2029", en: "2025–2029" } },
-  { title: { uz: "Frilans va masofaviy backend ishlar", en: "Freelance and remote backend work" }, date: { uz: "2024-yildan", en: "Since 2024" } },
-];

@@ -152,11 +152,7 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 .about h1 { margin-bottom: 20px; }
 .about > p + p, .about > img + p { margin-top: 24px; }
 .about > img { width: 100%; margin-top: 24px; border-radius: 30px; }
-.about > h2 { margin: 59px 0 15px; font-size: 24px; line-height: 35px; font-weight: 600; }
 .about .center { text-align: center; }
-.about dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.about dt { font-weight: 550; } .about dd { color: var(--soft); }
-.about dl + p { margin-top: 35px; }
 .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
 .socials a { width: 79px; height: 79px; display: grid; place-items: center; border-radius: 22px; color: var(--s); background: color-mix(in srgb, var(--s) 11%, var(--bg)); transition: translate .15s; }
 .socials a:hover { translate: 0 -3px; }
@@ -249,7 +245,7 @@ time { white-space: nowrap; }
   .post .support { width: 100%; }
   .filters { gap: 8px; margin-top: 24px; } .filters button { min-height: 46px; padding: 8px 15px; font-size: 17px; }
   .grid { gap: 36px; margin-top: 30px; } .desc { font-size: 17px; line-height: 26px; } .tag-row { font-size: 16px; }
-  .about > h2 { margin-top: 48px; } .socials { gap: 10px; flex-wrap: nowrap; } .socials > * { flex: 0 1 60px; } .socials a { width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; }
+  .socials { gap: 10px; flex-wrap: nowrap; } .socials > * { flex: 0 1 60px; } .socials a { width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; }
   .certs p { font-size: 17px; }
   footer { padding: 72px 20px calc(96px + env(safe-area-inset-bottom)); font-size: 16px; }
   .mail { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); } .tools { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
@@ -358,3 +354,18 @@ time { white-space: nowrap; }
 .media:has(.view) { height: 100%; display: flex; flex-direction: column; align-items: stretch; }
 .view { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-top: auto; padding: 6px 16px; border-radius: 12px; background: var(--fill); color: var(--ink); font-size: 16px; font-weight: 600; transition: background .15s, color .15s; }
 .media:hover .view, .media:focus-visible .view { background: var(--ink); color: var(--bg); }
+
+/* about page: text and pictures take turns, then a window onto the Telegram channel */
+.about > img { height: auto; } .about > img.poster { width: min(100%, 440px); margin-inline: auto; }
+.about .tg-window + p { margin-top: 56px; }
+.tg-window { --tg: #17212b; position: relative; width: min(100%, 540px); margin: 34px auto 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #2f3e4d; border-radius: 14px; background: #0e1621; color: #f1f5f8; box-shadow: 0 24px 50px rgb(0 0 0 / .28); transition: translate .15s; }
+.tg-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 30px; background: #1f2c38; color: #b4c1cc; font-size: 14px; font-weight: 600; }
+.tg-bar i { position: absolute; left: 12px; width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .tg-bar i + i { left: 30px; background: #febc2e; } .tg-bar i + i + i { left: 48px; background: #28c840; }
+.tg-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--tg); border-bottom: 1px solid #0a1018; } .tg-head > svg { color: #6ab3f3; }
+.tg-head img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; } .tg-head > span { display: grid; line-height: 21px; } .tg-head b { font-size: 16px; font-weight: 600; } .tg-head small { font-size: 14px; color: #93a6b6; }
+.tg-feed { display: grid; justify-items: start; gap: 12px; padding: 14px 12px 18px; }
+.tg-day { justify-self: center; padding: 2px 12px; border-radius: 12px; background: #1f2c38; color: #d5dee6; font-size: 14px; line-height: 22px; }
+.tg-post { max-width: 94%; padding: 10px 14px; border-radius: 4px 14px 14px 14px; background: #182533; font-size: 15px; line-height: 22px; white-space: pre-line; overflow-wrap: anywhere; } .tg-post b { display: block; margin-bottom: 8px; font-weight: 650; }
+.tg-join::after { content: ""; position: absolute; inset: 0; } /* the whole window opens the channel */
+.tg-join { padding: 13px; background: var(--tg); border-top: 1px solid #0a1018; color: #6ab3f3; font-size: 16px; font-weight: 600; text-align: center; }
+@media (hover: hover) { .tg-window:hover { translate: 0 -3px; } }

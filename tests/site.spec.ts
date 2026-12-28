@@ -374,3 +374,16 @@ test("projects show the four live sites and lead to GitHub", async ({ page }) =>
   await cards.nth(1).locator(".view").click();
   await expect(page).toHaveURL("https://writoo.pages.dev/");
 });
+
+test("about page alternates text and pictures and ends with the channel window", async ({ page }) => {
+  for (const url of ["/about", "/en/about"]) {
+    await page.goto(url);
+    const order = await page.locator(".about > *").evaluateAll((all) => all.map((e) => e.matches(".tg-window") ? "window" : e.matches(".follow") ? "follow" : e.localName));
+    expect(order, url).toEqual(["h1", "p", "img", "p", "img", "p", "img", "p", "window", "p", "p", "follow"]);
+    await expect(page.locator(".tg-join")).toHaveAttribute("href", "https://t.me/faxriddinswe");
+    for (const img of await page.locator(".about > img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    }
+  }
+});

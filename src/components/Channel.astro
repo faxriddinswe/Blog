@@ -1,0 +1,20 @@
+---
+import { Image } from "astro:assets";
+import profile from "@/assets/profile.jpg";
+import Icon from "@/components/Icon.astro";
+import { channels, site } from "@/data/site";
+import posts from "@/data/channel-posts.json";
+import { formatDate, type Lang } from "@/lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const uz = lang === "uz";
+const channel = channels[0];
+---
+<div class="tg-window">
+  <span class="tg-bar" aria-hidden="true"><i></i><i></i><i></i>Telegram</span>
+  <span class="tg-head"><Icon name="left" size={18} /><Image src={profile} alt="" width={80} height={80} /><span><b>{site.brand}</b><small>@{channel.href.split("/").pop()}</small></span></span>
+  <span class="tg-feed" lang="uz">
+    {posts.map((p) => <><span class="tg-day" lang={lang}>{formatDate(p.date, lang)}</span><span class="tg-post"><b>{p.title}</b>{p.text}</span></>)}
+  </span>
+  <a class="tg-join" href={channel.href}>{uz ? "Kanalga qoʻshilish" : "Join the channel"}</a>
+</div>

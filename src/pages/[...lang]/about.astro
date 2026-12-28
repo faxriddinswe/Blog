@@ -1,30 +1,43 @@
 ---
 import { Image } from "astro:assets";
+import laptop from "@/assets/profile.jpg";
 import portrait from "@/assets/portrait.jpg";
+import talk from "@/assets/talk.jpg";
+import Channel from "@/components/Channel.astro";
 import Follow from "@/components/Follow.astro";
 import Base from "@/layouts/Base.astro";
-import Icon from "@/components/Icon.astro";
-import { journey, site, stack } from "@/data/site";
+import { channels, site } from "@/data/site";
 import { href, langPaths, type Lang } from "@/lib/i18n";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const uz = lang === "uz";
+const [code, thoughts] = channels;
 ---
 <Base lang={lang} path="about" title={uz ? "Men haqimda" : "About me"}>
   <section class="page col about">
     <h1>{uz ? "Men haqimda" : "About me"}</h1>
     {uz
-      ? <p>Salom, men <strong>Faxriddin Baxtiyorov</strong>, Toshkentda yashovchi Forward Deployed Engineerman. Backend tizimlar, Telegram botlar va AI agentlar quraman. Bu ishda 2 yildan ortiq tajribam bor.</p>
-      : <p>Hi, I’m <strong>Faxriddin Baxtiyorov</strong>, a Forward Deployed Engineer living in Tashkent. I build backend systems, Telegram bots and AI agents, and I have more than 2 years of experience doing it.</p>}
-    <Image src={portrait} alt={uz ? "Faxriddin Baxtiyorovning surati" : "Portrait of Faxriddin Baxtiyorov"} width={1024} loading="eager" />
+      ? <p>Salom, men <strong>Faxriddin Baxtiyorov</strong>, Toshkentda yashovchi <strong>Forward Deployed Engineer</strong>man. Backend tizimlar, Telegram botlar va AI agentlar quraman, asosan Python, FastAPI va PostgreSQL bilan. 2024-yildan beri frilans va masofaviy loyihalarda ishlayman, hozir <strong>PDP University</strong>da Software Engineering yoʻnalishida oʻqiyman.</p>
+      : <p>Hi, I’m <strong>Faxriddin Baxtiyorov</strong>, a <strong>Forward Deployed Engineer</strong> living in Tashkent. I build backend systems, Telegram bots and AI agents, mostly with Python, FastAPI and PostgreSQL. I have worked on freelance and remote projects since 2024, and I’m studying Software Engineering at <strong>PDP University</strong>.</p>}
+    <Image src={portrait} alt={uz ? "Faxriddin Baxtiyorovning surati" : "Portrait of Faxriddin Baxtiyorov"} width={1268} loading="eager" />
     {uz
-      ? <p>Hozir PDP Universityda Software Engineering yoʻnalishida oʻqiyman. Oʻrganganlarimni <a href={href(lang, "blog")}>maqolalarda</a> va <a href={href(lang, "talks")}>maʼruzalarda</a> ulashaman, qurganlarim esa <a href={href(lang, "projects")}>loyihalar</a> sahifasida.</p>
-      : <p>I’m studying Software Engineering at PDP University. I share what I learn in my <a href={href(lang, "blog")}>writing</a> and <a href={href(lang, "talks")}>talks</a>, and what I build is on the <a href={href(lang, "projects")}>projects</a> page.</p>}
-    <h2>{uz ? "Yoʻlim" : "My path"}</h2>
-    <dl>{journey.map((j) => <div><dt>{j.title[lang]}</dt><dd>{j.date[lang]}</dd></div>)}</dl>
-    <h2>{uz ? "Nimalar bilan ishlayman" : "What I work with"}</h2>
-    <dl>{stack.map((s) => <div><dt>{s.label[lang]}</dt><dd>{s.items}</dd></div>)}</dl>
-    <p><a class="btn" href={site.resume} target="_blank" rel="noopener">{uz ? "Rezyumeni koʻrish" : "View my CV"}<Icon name="arrow" size={16} /></a></p>
+      ? <p>Bilganimni boshqalarga tushuntirib berishni yaxshi koʻraman. “Tengdosh Ustoz” YouTube kanalida <strong>negativ bilimlar</strong> va <strong>miya bloklari</strong> haqida gapirganman, ikkalasini <a href={href(lang, "talks")}>maʼruzalar</a> sahifasida koʻrish mumkin. Tadbiringizga taklif qilmoqchi boʻlsangiz, <a href={href(lang, "coffee")}>menga yozing</a>.</p>
+      : <p>I like explaining what I know to other people. I spoke about <strong>negative knowledge</strong> and <strong>mental blocks</strong> on the “Tengdosh Ustoz” YouTube channel, and you can watch both on the <a href={href(lang, "talks")}>talks</a> page. If you would like me at your event, <a href={href(lang, "coffee")}>drop me a line</a>.</p>}
+    <Image src={talk} class="poster" alt={uz ? "Faxriddin Baxtiyorov maʼruzasining afishasi" : "Poster of Faxriddin Baxtiyorov’s talk"} width={534} />
+    {uz
+      ? <p>Koʻp vaqtim kod yozish bilan oʻtadi. Ingliz tili ustozi uchun platforma, AI yordamida yozma ishni tekshiruvchi xizmat va talabalar uchun qoʻllanma qurdim. Hammasi <a href={href(lang, "projects")}>loyihalar</a> sahifasida, ish tajribam esa <a href={site.resume} target="_blank" rel="noopener">rezyumeda</a>.</p>
+      : <p>Most of my time goes into writing code. I have built a platform for an English teacher, a service that checks exam writing with AI and a guide for students. They are all on the <a href={href(lang, "projects")}>projects</a> page, and my experience is in my <a href={site.resume} target="_blank" rel="noopener">resume</a>.</p>}
+    <Image src={laptop} alt={uz ? "Faxriddin noutbuk oldida ishlayapti" : "Faxriddin working at a laptop"} width={1268} />
+    {uz
+      ? <p>Ikkita Telegram kanalim bor. <a href={code.href}>Birinchisida</a> dasturlash haqida yozaman, <a href={thoughts.href}>ikkinchisida</a> esa shaxsiy fikrlarimni. Yangi postlarni oʻtkazib yubormaslik uchun qoʻshilib oling.</p>
+      : <p>I run two Telegram channels. In <a href={code.href}>the first</a> I write about programming, and in <a href={thoughts.href}>the second</a> I keep my own thoughts. Join them if you don’t want to miss new posts.</p>}
+    <Channel lang={lang} />
+    {uz
+      ? <p>Vaqtingiz boʻlsa, <a href={href(lang, "blog")}>maqolalarimni</a> ham oʻqib koʻring. Savol, taklif yoki tanqid boʻlsa, bemalol yozing, hammasiga ochiqman.</p>
+      : <p>If you have a minute, take a look at my <a href={href(lang, "blog")}>writing</a> too. Questions, ideas and criticism are all welcome, so feel free to write to me.</p>}
+    {uz
+      ? <p>Xullas, <strong>Faxriddin shu</strong>. Kirganingiz uchun rahmat, ishlaringizga omad!</p>
+      : <p>In short, <strong>that’s Faxriddin</strong>. Thank you for visiting, and I wish you luck with whatever you are building!</p>}
     <Follow lang={lang} />
   </section>
 </Base>

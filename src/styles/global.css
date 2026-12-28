@@ -98,6 +98,7 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 
 /* pages */
 .page { padding-top: 139px; }
+@media (min-width: 681px) { .page:has(> .fan) { padding-top: 64px; } }
 .wide { width: min(1422px, 100% - 59px); margin-inline: auto; }
 .page h1 { text-align: center; font-size: 37px; line-height: 44px; font-weight: 650; }
 .page h1.h-sm, .h-sm { font-size: 24px; line-height: 35px; font-weight: 550; text-align: center; }
@@ -111,11 +112,11 @@ footer { padding: 119px 30px 59px; text-align: center; color: var(--soft); }
 .cap { display: none; }
 .card.on { rotate: 0deg; scale: 1.1; z-index: 2; translate: 0 -10px; }
 .card:focus-visible { border-radius: 30px; }
-.details { min-height: 287px; }
+.details { min-height: 236px; }
 .detail { display: grid; grid-template-columns: 2fr 3fr; gap: 30px; }
 .detail h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
 .detail p { color: var(--soft); font-size: 19px; margin-bottom: 24px; }
-.rest { padding-top: 109px; }
+.rest { padding-top: 14px; }
 .rows { margin-top: 40px; }
 .rows a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); font-weight: 500; color: var(--ink); }
 .rows a:hover span { color: var(--accent); }

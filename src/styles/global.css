@@ -319,7 +319,7 @@ time { white-space: nowrap; }
 /* room for the longer description on phones */
 @media (min-width: 681px) { .role-text { font-size: 18px; line-height: 27px; text-wrap: pretty; } }
 @media (max-width: 680px) { .hero > img { width: clamp(168px, 29svh, 250px); } .role-text { font-size: 15.5px; line-height: 22px; } }
-@media (max-width: 680px) and (max-height: 700px) { .hero { gap: 11px; } .hero > img { width: clamp(156px, 26svh, 200px); margin: 7px 0 4px; } .role-text { font-size: 15px; line-height: 20px; } .hero-social { margin-top: 22px; } }
+@media (max-width: 680px) and (max-height: 700px) { .hero { gap: 11px; } .hero > img { width: clamp(140px, 23.4svh, 180px); margin: 7px 0 4px; } .role-text { font-size: 15px; line-height: 20px; } .hero-social { margin-top: 22px; } }
 .support div { grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); } .support a[hidden] { display: none; }
 @media (max-width: 680px) { .support div { grid-template-columns: minmax(0, 1fr); } }
 /* numbered article list; hidden rows are not counted, so every section starts at 1 */

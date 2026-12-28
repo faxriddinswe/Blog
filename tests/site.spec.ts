@@ -392,7 +392,7 @@ test("shared links carry a picture of the home page", async ({ page, request }) 
   for (const [url, lang] of [["/", "uz"], ["/en", "en"], ["/en/projects", "en"], ["/blog/naval", "uz"]]) {
     await page.goto(url);
     const image = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
-    expect(image.href, url).toBe(`https://www.faxriddinswe.uz/og-${lang}.jpg?v=1`);
+    expect(image.href, url).toBe(`https://www.faxriddinswe.uz/og-${lang}.jpg?v=2`);
     const res = await request.get(image.pathname);
     expect(res.headers()["content-type"]).toBe("image/jpeg");
   }

@@ -365,7 +365,7 @@ test("projects show the four live sites and lead to GitHub", async ({ page }) =>
   await expect(cards.locator(".view")).toHaveText(["View", "View", "View", "View"]);
   await page.route("https://writoo.pages.dev/**", (route) => route.fulfill({ body: "ok" }));
   expect(await cards.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).host))).toEqual([
-    "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-production-3d1034f4.up.railway.app",
+    "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-7mo.pages.dev",
   ]);
   for (const img of await cards.locator("img").all()) {
     await img.scrollIntoViewIfNeeded();

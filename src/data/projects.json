@@ -53,5 +53,19 @@
       "Telegram Bot API"
     ],
     "url": "https://postflow-7mo.pages.dev/"
+  },
+  {
+    "id": "karvon-city",
+    "name": "Karvon City",
+    "description": {
+      "uz": "Sherobod shahridagi restoran uchun buyurtma tizimi: taomga saytda yoki Telegram botda buyurtma beriladi, xodimlar uni admin panelda boshqaradi.",
+      "en": "An ordering system for a restaurant in Sherobod: customers order on the website or in a Telegram bot, and staff handle the orders in an admin panel."
+    },
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    "url": "https://karvon-city.swedencentral.cloudapp.azure.com/"
   }
 ]

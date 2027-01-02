@@ -357,15 +357,16 @@ test("pages carry their own styles, so a missing CSS file cannot break them", as
   }
 });
 
-test("projects show the four live sites and lead to GitHub", async ({ page }) => {
+test("projects show the five live sites and lead to GitHub", async ({ page }) => {
   await page.goto("/en/projects");
   const cards = page.locator(".grid li a");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(5);
   await expect(page.locator("[data-filters], .grid .tag")).toHaveCount(0);
-  await expect(cards.locator(".view")).toHaveText(["View", "View", "View", "View"]);
+  await expect(cards.locator(".view")).toHaveText(["View", "View", "View", "View", "View"]);
   await page.route("https://writoo.pages.dev/**", (route) => route.fulfill({ body: "ok" }));
   expect(await cards.evaluateAll((all) => all.map((a) => new URL((a as HTMLAnchorElement).href).host))).toEqual([
     "sherzod-english.uz", "writoo.pages.dev", "helpernote.vercel.app", "postflow-7mo.pages.dev",
+    "karvon-city.swedencentral.cloudapp.azure.com",
   ]);
   for (const img of await cards.locator("img").all()) {
     await img.scrollIntoViewIfNeeded();
